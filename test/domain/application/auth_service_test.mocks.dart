@@ -3,19 +3,21 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i8;
 
-import 'package:cloud_functions/cloud_functions.dart' as _i7;
+import 'dart:async' as _i9;
+
+import 'package:cloud_functions/cloud_functions.dart' as _i8;
 import 'package:cloud_functions_platform_interface/cloud_functions_platform_interface.dart'
-    as _i6;
+    as _i7;
 import 'package:firebase_auth/firebase_auth.dart' as _i4;
 import 'package:firebase_auth_platform_interface/firebase_auth_platform_interface.dart'
     as _i3;
 import 'package:firebase_core/firebase_core.dart' as _i2;
 import 'package:google_sign_in/google_sign_in.dart' as _i5;
-import 'package:google_sign_in/src/event_types.dart' as _i10;
+import 'package:google_sign_in/src/event_types.dart' as _i11;
+import 'package:google_sign_in/src/token_types.dart' as _i6;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i9;
+import 'package:mockito/src/dummies.dart' as _i10;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -30,6 +32,7 @@ import 'package:mockito/src/dummies.dart' as _i9;
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
+// ignore_for_file: invalid_use_of_internal_member
 
 class _FakeFirebaseApp_0 extends _i1.SmartFake implements _i2.FirebaseApp {
   _FakeFirebaseApp_0(Object parent, Invocation parentInvocation)
@@ -94,26 +97,40 @@ class _FakeGoogleSignInAccount_10 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
-class _FakeFirebaseFunctionsPlatform_11 extends _i1.SmartFake
-    implements _i6.FirebaseFunctionsPlatform {
-  _FakeFirebaseFunctionsPlatform_11(Object parent, Invocation parentInvocation)
+class _FakeGoogleSignInAuthentication_11 extends _i1.SmartFake
+    implements _i6.GoogleSignInAuthentication {
+  _FakeGoogleSignInAuthentication_11(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallable_12 extends _i1.SmartFake implements _i7.HttpsCallable {
-  _FakeHttpsCallable_12(Object parent, Invocation parentInvocation)
+class _FakeGoogleSignInClientAuthorization_12 extends _i1.SmartFake
+    implements _i6.GoogleSignInClientAuthorization {
+  _FakeGoogleSignInClientAuthorization_12(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(parent, parentInvocation);
+}
+
+class _FakeFirebaseFunctionsPlatform_13 extends _i1.SmartFake
+    implements _i7.FirebaseFunctionsPlatform {
+  _FakeFirebaseFunctionsPlatform_13(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallablePlatform_13 extends _i1.SmartFake
-    implements _i6.HttpsCallablePlatform {
-  _FakeHttpsCallablePlatform_13(Object parent, Invocation parentInvocation)
+class _FakeHttpsCallable_14 extends _i1.SmartFake implements _i8.HttpsCallable {
+  _FakeHttpsCallable_14(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeHttpsCallableResult_14<T1> extends _i1.SmartFake
-    implements _i7.HttpsCallableResult<T1> {
-  _FakeHttpsCallableResult_14(Object parent, Invocation parentInvocation)
+class _FakeHttpsCallablePlatform_15 extends _i1.SmartFake
+    implements _i7.HttpsCallablePlatform {
+  _FakeHttpsCallablePlatform_15(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
+}
+
+class _FakeHttpsCallableResult_16<T1> extends _i1.SmartFake
+    implements _i8.HttpsCallableResult<T1> {
+  _FakeHttpsCallableResult_16(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
@@ -134,8 +151,8 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
           as _i2.FirebaseApp);
 
   @override
-  set app(_i2.FirebaseApp? _app) => super.noSuchMethod(
-    Invocation.setter(#app, _app),
+  set app(_i2.FirebaseApp? value) => super.noSuchMethod(
+    Invocation.setter(#app, value),
     returnValueForMissingStub: null,
   );
 
@@ -161,7 +178,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
           as Map<dynamic, dynamic>);
 
   @override
-  _i8.Future<void> useAuthEmulator(
+  _i9.Future<void> useAuthEmulator(
     String? host,
     int? port, {
     bool? automaticHostMapping = true,
@@ -172,41 +189,41 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               [host, port],
               {#automaticHostMapping: automaticHostMapping},
             ),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> applyActionCode(String? code) =>
+  _i9.Future<void> applyActionCode(String? code) =>
       (super.noSuchMethod(
             Invocation.method(#applyActionCode, [code]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i3.ActionCodeInfo> checkActionCode(String? code) =>
+  _i9.Future<_i3.ActionCodeInfo> checkActionCode(String? code) =>
       (super.noSuchMethod(
             Invocation.method(#checkActionCode, [code]),
-            returnValue: _i8.Future<_i3.ActionCodeInfo>.value(
+            returnValue: _i9.Future<_i3.ActionCodeInfo>.value(
               _FakeActionCodeInfo_1(
                 this,
                 Invocation.method(#checkActionCode, [code]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i3.ActionCodeInfo>.value(
+            returnValueForMissingStub: _i9.Future<_i3.ActionCodeInfo>.value(
               _FakeActionCodeInfo_1(
                 this,
                 Invocation.method(#checkActionCode, [code]),
               ),
             ),
           )
-          as _i8.Future<_i3.ActionCodeInfo>);
+          as _i9.Future<_i3.ActionCodeInfo>);
 
   @override
-  _i8.Future<void> confirmPasswordReset({
+  _i9.Future<void> confirmPasswordReset({
     required String? code,
     required String? newPassword,
   }) =>
@@ -215,13 +232,13 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #code: code,
               #newPassword: newPassword,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i4.UserCredential> createUserWithEmailAndPassword({
+  _i9.Future<_i4.UserCredential> createUserWithEmailAndPassword({
     required String? email,
     required String? password,
   }) =>
@@ -230,7 +247,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #email: email,
               #password: password,
             }),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#createUserWithEmailAndPassword, [], {
@@ -239,7 +256,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
                 }),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#createUserWithEmailAndPassword, [], {
@@ -249,26 +266,26 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> getRedirectResult() =>
+  _i9.Future<_i4.UserCredential> getRedirectResult() =>
       (super.noSuchMethod(
             Invocation.method(#getRedirectResult, []),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#getRedirectResult, []),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#getRedirectResult, []),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
   bool isSignInWithEmailLink(String? emailLink) =>
@@ -280,34 +297,34 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
           as bool);
 
   @override
-  _i8.Stream<_i4.User?> authStateChanges() =>
+  _i9.Stream<_i4.User?> authStateChanges() =>
       (super.noSuchMethod(
             Invocation.method(#authStateChanges, []),
-            returnValue: _i8.Stream<_i4.User?>.empty(),
-            returnValueForMissingStub: _i8.Stream<_i4.User?>.empty(),
+            returnValue: _i9.Stream<_i4.User?>.empty(),
+            returnValueForMissingStub: _i9.Stream<_i4.User?>.empty(),
           )
-          as _i8.Stream<_i4.User?>);
+          as _i9.Stream<_i4.User?>);
 
   @override
-  _i8.Stream<_i4.User?> idTokenChanges() =>
+  _i9.Stream<_i4.User?> idTokenChanges() =>
       (super.noSuchMethod(
             Invocation.method(#idTokenChanges, []),
-            returnValue: _i8.Stream<_i4.User?>.empty(),
-            returnValueForMissingStub: _i8.Stream<_i4.User?>.empty(),
+            returnValue: _i9.Stream<_i4.User?>.empty(),
+            returnValueForMissingStub: _i9.Stream<_i4.User?>.empty(),
           )
-          as _i8.Stream<_i4.User?>);
+          as _i9.Stream<_i4.User?>);
 
   @override
-  _i8.Stream<_i4.User?> userChanges() =>
+  _i9.Stream<_i4.User?> userChanges() =>
       (super.noSuchMethod(
             Invocation.method(#userChanges, []),
-            returnValue: _i8.Stream<_i4.User?>.empty(),
-            returnValueForMissingStub: _i8.Stream<_i4.User?>.empty(),
+            returnValue: _i9.Stream<_i4.User?>.empty(),
+            returnValueForMissingStub: _i9.Stream<_i4.User?>.empty(),
           )
-          as _i8.Stream<_i4.User?>);
+          as _i9.Stream<_i4.User?>);
 
   @override
-  _i8.Future<void> sendPasswordResetEmail({
+  _i9.Future<void> sendPasswordResetEmail({
     required String? email,
     _i3.ActionCodeSettings? actionCodeSettings,
   }) =>
@@ -316,13 +333,13 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #email: email,
               #actionCodeSettings: actionCodeSettings,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> sendSignInLinkToEmail({
+  _i9.Future<void> sendSignInLinkToEmail({
     required String? email,
     required _i3.ActionCodeSettings? actionCodeSettings,
   }) =>
@@ -331,22 +348,22 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #email: email,
               #actionCodeSettings: actionCodeSettings,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> setLanguageCode(String? languageCode) =>
+  _i9.Future<void> setLanguageCode(String? languageCode) =>
       (super.noSuchMethod(
             Invocation.method(#setLanguageCode, [languageCode]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> setSettings({
+  _i9.Future<void> setSettings({
     bool? appVerificationDisabledForTesting = false,
     String? userAccessGroup,
     bool? migrateCurrentUser = false,
@@ -364,81 +381,81 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #smsCode: smsCode,
               #forceRecaptchaFlow: forceRecaptchaFlow,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> setPersistence(_i3.Persistence? persistence) =>
+  _i9.Future<void> setPersistence(_i3.Persistence? persistence) =>
       (super.noSuchMethod(
             Invocation.method(#setPersistence, [persistence]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInAnonymously() =>
+  _i9.Future<_i4.UserCredential> signInAnonymously() =>
       (super.noSuchMethod(
             Invocation.method(#signInAnonymously, []),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInAnonymously, []),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInAnonymously, []),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithCredential(
+  _i9.Future<_i4.UserCredential> signInWithCredential(
     _i3.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithCredential, [credential]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithCredential, [credential]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithCredential, [credential]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithCustomToken(String? token) =>
+  _i9.Future<_i4.UserCredential> signInWithCustomToken(String? token) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithCustomToken, [token]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithCustomToken, [token]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithCustomToken, [token]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithEmailAndPassword({
+  _i9.Future<_i4.UserCredential> signInWithEmailAndPassword({
     required String? email,
     required String? password,
   }) =>
@@ -447,7 +464,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #email: email,
               #password: password,
             }),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithEmailAndPassword, [], {
@@ -456,7 +473,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
                 }),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithEmailAndPassword, [], {
@@ -466,10 +483,10 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithEmailLink({
+  _i9.Future<_i4.UserCredential> signInWithEmailLink({
     required String? email,
     required String? emailLink,
   }) =>
@@ -478,7 +495,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #email: email,
               #emailLink: emailLink,
             }),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithEmailLink, [], {
@@ -487,7 +504,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
                 }),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithEmailLink, [], {
@@ -497,37 +514,37 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithProvider(
+  _i9.Future<_i4.UserCredential> signInWithProvider(
     _i3.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithProvider, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithProvider, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithProvider, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.ConfirmationResult> signInWithPhoneNumber(
+  _i9.Future<_i4.ConfirmationResult> signInWithPhoneNumber(
     String? phoneNumber, [
     _i4.RecaptchaVerifier? verifier,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithPhoneNumber, [phoneNumber, verifier]),
-            returnValue: _i8.Future<_i4.ConfirmationResult>.value(
+            returnValue: _i9.Future<_i4.ConfirmationResult>.value(
               _FakeConfirmationResult_3(
                 this,
                 Invocation.method(#signInWithPhoneNumber, [
@@ -536,7 +553,7 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
                 ]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.ConfirmationResult>.value(
+            returnValueForMissingStub: _i9.Future<_i4.ConfirmationResult>.value(
               _FakeConfirmationResult_3(
                 this,
                 Invocation.method(#signInWithPhoneNumber, [
@@ -546,57 +563,57 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               ),
             ),
           )
-          as _i8.Future<_i4.ConfirmationResult>);
+          as _i9.Future<_i4.ConfirmationResult>);
 
   @override
-  _i8.Future<_i4.UserCredential> signInWithPopup(_i3.AuthProvider? provider) =>
+  _i9.Future<_i4.UserCredential> signInWithPopup(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithPopup, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithPopup, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#signInWithPopup, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<void> signInWithRedirect(_i3.AuthProvider? provider) =>
+  _i9.Future<void> signInWithRedirect(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#signInWithRedirect, [provider]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<String> verifyPasswordResetCode(String? code) =>
+  _i9.Future<String> verifyPasswordResetCode(String? code) =>
       (super.noSuchMethod(
             Invocation.method(#verifyPasswordResetCode, [code]),
-            returnValue: _i8.Future<String>.value(
-              _i9.dummyValue<String>(
+            returnValue: _i9.Future<String>.value(
+              _i10.dummyValue<String>(
                 this,
                 Invocation.method(#verifyPasswordResetCode, [code]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<String>.value(
-              _i9.dummyValue<String>(
+            returnValueForMissingStub: _i9.Future<String>.value(
+              _i10.dummyValue<String>(
                 this,
                 Invocation.method(#verifyPasswordResetCode, [code]),
               ),
             ),
           )
-          as _i8.Future<String>);
+          as _i9.Future<String>);
 
   @override
-  _i8.Future<void> verifyPhoneNumber({
+  _i9.Future<void> verifyPhoneNumber({
     String? phoneNumber,
     _i3.PhoneMultiFactorInfo? multiFactorInfo,
     required _i3.PhoneVerificationCompleted? verificationCompleted,
@@ -621,73 +638,73 @@ class MockitoFirebaseAuth extends _i1.Mock implements _i4.FirebaseAuth {
               #forceResendingToken: forceResendingToken,
               #multiFactorSession: multiFactorSession,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> revokeTokenWithAuthorizationCode(
+  _i9.Future<void> revokeTokenWithAuthorizationCode(
     String? authorizationCode,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#revokeTokenWithAuthorizationCode, [
               authorizationCode,
             ]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> revokeAccessToken(String? accessToken) =>
+  _i9.Future<void> revokeAccessToken(String? accessToken) =>
       (super.noSuchMethod(
             Invocation.method(#revokeAccessToken, [accessToken]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> signOut() =>
+  _i9.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> initializeRecaptchaConfig() =>
+  _i9.Future<void> initializeRecaptchaConfig() =>
       (super.noSuchMethod(
             Invocation.method(#initializeRecaptchaConfig, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i3.PasswordValidationStatus> validatePassword(
+  _i9.Future<_i3.PasswordValidationStatus> validatePassword(
     _i4.FirebaseAuth? auth,
     String? password,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#validatePassword, [auth, password]),
-            returnValue: _i8.Future<_i3.PasswordValidationStatus>.value(
+            returnValue: _i9.Future<_i3.PasswordValidationStatus>.value(
               _FakePasswordValidationStatus_4(
                 this,
                 Invocation.method(#validatePassword, [auth, password]),
               ),
             ),
             returnValueForMissingStub:
-                _i8.Future<_i3.PasswordValidationStatus>.value(
+                _i9.Future<_i3.PasswordValidationStatus>.value(
                   _FakePasswordValidationStatus_4(
                     this,
                     Invocation.method(#validatePassword, [auth, password]),
                   ),
                 ),
           )
-          as _i8.Future<_i3.PasswordValidationStatus>);
+          as _i9.Future<_i3.PasswordValidationStatus>);
 }
 
 /// A class which mocks [User].
@@ -740,8 +757,8 @@ class MockitoUser extends _i1.Mock implements _i4.User {
   String get uid =>
       (super.noSuchMethod(
             Invocation.getter(#uid),
-            returnValue: _i9.dummyValue<String>(this, Invocation.getter(#uid)),
-            returnValueForMissingStub: _i9.dummyValue<String>(
+            returnValue: _i10.dummyValue<String>(this, Invocation.getter(#uid)),
+            returnValueForMissingStub: _i10.dummyValue<String>(
               this,
               Invocation.getter(#uid),
             ),
@@ -764,171 +781,171 @@ class MockitoUser extends _i1.Mock implements _i4.User {
           as _i4.MultiFactor);
 
   @override
-  _i8.Future<void> delete() =>
+  _i9.Future<void> delete() =>
       (super.noSuchMethod(
             Invocation.method(#delete, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<String?> getIdToken([bool? forceRefresh = false]) =>
+  _i9.Future<String?> getIdToken([bool? forceRefresh = false]) =>
       (super.noSuchMethod(
             Invocation.method(#getIdToken, [forceRefresh]),
-            returnValue: _i8.Future<String?>.value(),
-            returnValueForMissingStub: _i8.Future<String?>.value(),
+            returnValue: _i9.Future<String?>.value(),
+            returnValueForMissingStub: _i9.Future<String?>.value(),
           )
-          as _i8.Future<String?>);
+          as _i9.Future<String?>);
 
   @override
-  _i8.Future<_i3.IdTokenResult> getIdTokenResult([
+  _i9.Future<_i3.IdTokenResult> getIdTokenResult([
     bool? forceRefresh = false,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#getIdTokenResult, [forceRefresh]),
-            returnValue: _i8.Future<_i3.IdTokenResult>.value(
+            returnValue: _i9.Future<_i3.IdTokenResult>.value(
               _FakeIdTokenResult_7(
                 this,
                 Invocation.method(#getIdTokenResult, [forceRefresh]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i3.IdTokenResult>.value(
+            returnValueForMissingStub: _i9.Future<_i3.IdTokenResult>.value(
               _FakeIdTokenResult_7(
                 this,
                 Invocation.method(#getIdTokenResult, [forceRefresh]),
               ),
             ),
           )
-          as _i8.Future<_i3.IdTokenResult>);
+          as _i9.Future<_i3.IdTokenResult>);
 
   @override
-  _i8.Future<_i4.UserCredential> linkWithCredential(
+  _i9.Future<_i4.UserCredential> linkWithCredential(
     _i3.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithCredential, [credential]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithCredential, [credential]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithCredential, [credential]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> linkWithProvider(_i3.AuthProvider? provider) =>
+  _i9.Future<_i4.UserCredential> linkWithProvider(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithProvider, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithProvider, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithProvider, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> reauthenticateWithProvider(
+  _i9.Future<_i4.UserCredential> reauthenticateWithProvider(
     _i3.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithProvider, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithProvider, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithProvider, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<_i4.UserCredential> reauthenticateWithPopup(
+  _i9.Future<_i4.UserCredential> reauthenticateWithPopup(
     _i3.AuthProvider? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithPopup, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithPopup, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithPopup, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<void> reauthenticateWithRedirect(_i3.AuthProvider? provider) =>
+  _i9.Future<void> reauthenticateWithRedirect(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithRedirect, [provider]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i4.UserCredential> linkWithPopup(_i3.AuthProvider? provider) =>
+  _i9.Future<_i4.UserCredential> linkWithPopup(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithPopup, [provider]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithPopup, [provider]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#linkWithPopup, [provider]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<void> linkWithRedirect(_i3.AuthProvider? provider) =>
+  _i9.Future<void> linkWithRedirect(_i3.AuthProvider? provider) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithRedirect, [provider]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i4.ConfirmationResult> linkWithPhoneNumber(
+  _i9.Future<_i4.ConfirmationResult> linkWithPhoneNumber(
     String? phoneNumber, [
     _i4.RecaptchaVerifier? verifier,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#linkWithPhoneNumber, [phoneNumber, verifier]),
-            returnValue: _i8.Future<_i4.ConfirmationResult>.value(
+            returnValue: _i9.Future<_i4.ConfirmationResult>.value(
               _FakeConfirmationResult_3(
                 this,
                 Invocation.method(#linkWithPhoneNumber, [
@@ -937,7 +954,7 @@ class MockitoUser extends _i1.Mock implements _i4.User {
                 ]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.ConfirmationResult>.value(
+            returnValueForMissingStub: _i9.Future<_i4.ConfirmationResult>.value(
               _FakeConfirmationResult_3(
                 this,
                 Invocation.method(#linkWithPhoneNumber, [
@@ -947,114 +964,114 @@ class MockitoUser extends _i1.Mock implements _i4.User {
               ),
             ),
           )
-          as _i8.Future<_i4.ConfirmationResult>);
+          as _i9.Future<_i4.ConfirmationResult>);
 
   @override
-  _i8.Future<_i4.UserCredential> reauthenticateWithCredential(
+  _i9.Future<_i4.UserCredential> reauthenticateWithCredential(
     _i3.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#reauthenticateWithCredential, [credential]),
-            returnValue: _i8.Future<_i4.UserCredential>.value(
+            returnValue: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithCredential, [credential]),
               ),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.UserCredential>.value(
+            returnValueForMissingStub: _i9.Future<_i4.UserCredential>.value(
               _FakeUserCredential_2(
                 this,
                 Invocation.method(#reauthenticateWithCredential, [credential]),
               ),
             ),
           )
-          as _i8.Future<_i4.UserCredential>);
+          as _i9.Future<_i4.UserCredential>);
 
   @override
-  _i8.Future<void> reload() =>
+  _i9.Future<void> reload() =>
       (super.noSuchMethod(
             Invocation.method(#reload, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> sendEmailVerification([
+  _i9.Future<void> sendEmailVerification([
     _i3.ActionCodeSettings? actionCodeSettings,
   ]) =>
       (super.noSuchMethod(
             Invocation.method(#sendEmailVerification, [actionCodeSettings]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i4.User> unlink(String? providerId) =>
+  _i9.Future<_i4.User> unlink(String? providerId) =>
       (super.noSuchMethod(
             Invocation.method(#unlink, [providerId]),
-            returnValue: _i8.Future<_i4.User>.value(
+            returnValue: _i9.Future<_i4.User>.value(
               _FakeUser_8(this, Invocation.method(#unlink, [providerId])),
             ),
-            returnValueForMissingStub: _i8.Future<_i4.User>.value(
+            returnValueForMissingStub: _i9.Future<_i4.User>.value(
               _FakeUser_8(this, Invocation.method(#unlink, [providerId])),
             ),
           )
-          as _i8.Future<_i4.User>);
+          as _i9.Future<_i4.User>);
 
   @override
-  _i8.Future<void> updatePassword(String? newPassword) =>
+  _i9.Future<void> updatePassword(String? newPassword) =>
       (super.noSuchMethod(
             Invocation.method(#updatePassword, [newPassword]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> updatePhoneNumber(
+  _i9.Future<void> updatePhoneNumber(
     _i3.PhoneAuthCredential? phoneCredential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#updatePhoneNumber, [phoneCredential]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> updateDisplayName(String? displayName) =>
+  _i9.Future<void> updateDisplayName(String? displayName) =>
       (super.noSuchMethod(
             Invocation.method(#updateDisplayName, [displayName]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> updatePhotoURL(String? photoURL) =>
+  _i9.Future<void> updatePhotoURL(String? photoURL) =>
       (super.noSuchMethod(
             Invocation.method(#updatePhotoURL, [photoURL]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> updateProfile({String? displayName, String? photoURL}) =>
+  _i9.Future<void> updateProfile({String? displayName, String? photoURL}) =>
       (super.noSuchMethod(
             Invocation.method(#updateProfile, [], {
               #displayName: displayName,
               #photoURL: photoURL,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> verifyBeforeUpdateEmail(
+  _i9.Future<void> verifyBeforeUpdateEmail(
     String? newEmail, [
     _i3.ActionCodeSettings? actionCodeSettings,
   ]) =>
@@ -1063,10 +1080,10 @@ class MockitoUser extends _i1.Mock implements _i4.User {
               newEmail,
               actionCodeSettings,
             ]),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 }
 
 /// A class which mocks [UserCredential].
@@ -1079,15 +1096,15 @@ class MockitoUserCredential extends _i1.Mock implements _i4.UserCredential {}
 /// See the documentation for Mockito's code generation for more information.
 class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
   @override
-  _i8.Stream<_i10.GoogleSignInAuthenticationEvent> get authenticationEvents =>
+  _i9.Stream<_i11.GoogleSignInAuthenticationEvent> get authenticationEvents =>
       (super.noSuchMethod(
             Invocation.getter(#authenticationEvents),
             returnValue:
-                _i8.Stream<_i10.GoogleSignInAuthenticationEvent>.empty(),
+                _i9.Stream<_i11.GoogleSignInAuthenticationEvent>.empty(),
             returnValueForMissingStub:
-                _i8.Stream<_i10.GoogleSignInAuthenticationEvent>.empty(),
+                _i9.Stream<_i11.GoogleSignInAuthenticationEvent>.empty(),
           )
-          as _i8.Stream<_i10.GoogleSignInAuthenticationEvent>);
+          as _i9.Stream<_i11.GoogleSignInAuthenticationEvent>);
 
   @override
   _i5.GoogleSignInAuthorizationClient get authorizationClient =>
@@ -1105,7 +1122,7 @@ class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
           as _i5.GoogleSignInAuthorizationClient);
 
   @override
-  _i8.Future<void> initialize({
+  _i9.Future<void> initialize({
     String? clientId,
     String? serverClientId,
     String? nonce,
@@ -1118,13 +1135,13 @@ class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
               #nonce: nonce,
               #hostedDomain: hostedDomain,
             }),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<_i5.GoogleSignInAccount?>? attemptLightweightAuthentication({
+  _i9.Future<_i5.GoogleSignInAccount?>? attemptLightweightAuthentication({
     bool? reportAllExceptions = false,
   }) =>
       (super.noSuchMethod(
@@ -1133,7 +1150,7 @@ class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
             }),
             returnValueForMissingStub: null,
           )
-          as _i8.Future<_i5.GoogleSignInAccount?>?);
+          as _i9.Future<_i5.GoogleSignInAccount?>?);
 
   @override
   bool supportsAuthenticate() =>
@@ -1154,19 +1171,19 @@ class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
           as bool);
 
   @override
-  _i8.Future<_i5.GoogleSignInAccount> authenticate({
+  _i9.Future<_i5.GoogleSignInAccount> authenticate({
     List<String>? scopeHint = const [],
   }) =>
       (super.noSuchMethod(
             Invocation.method(#authenticate, [], {#scopeHint: scopeHint}),
-            returnValue: _i8.Future<_i5.GoogleSignInAccount>.value(
+            returnValue: _i9.Future<_i5.GoogleSignInAccount>.value(
               _FakeGoogleSignInAccount_10(
                 this,
                 Invocation.method(#authenticate, [], {#scopeHint: scopeHint}),
               ),
             ),
             returnValueForMissingStub:
-                _i8.Future<_i5.GoogleSignInAccount>.value(
+                _i9.Future<_i5.GoogleSignInAccount>.value(
                   _FakeGoogleSignInAccount_10(
                     this,
                     Invocation.method(#authenticate, [], {
@@ -1175,31 +1192,191 @@ class MockGoogleSignIn extends _i1.Mock implements _i5.GoogleSignIn {
                   ),
                 ),
           )
-          as _i8.Future<_i5.GoogleSignInAccount>);
+          as _i9.Future<_i5.GoogleSignInAccount>);
 
   @override
-  _i8.Future<void> signOut() =>
+  _i9.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
 
   @override
-  _i8.Future<void> disconnect() =>
+  _i9.Future<void> disconnect() =>
       (super.noSuchMethod(
             Invocation.method(#disconnect, []),
-            returnValue: _i8.Future<void>.value(),
-            returnValueForMissingStub: _i8.Future<void>.value(),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
           )
-          as _i8.Future<void>);
+          as _i9.Future<void>);
+}
+
+/// A class which mocks [GoogleSignInAccount].
+///
+/// See the documentation for Mockito's code generation for more information.
+// ignore: must_be_immutable
+class MockGoogleSignInAccount extends _i1.Mock
+    implements _i5.GoogleSignInAccount {
+  @override
+  String get email =>
+      (super.noSuchMethod(
+            Invocation.getter(#email),
+            returnValue: _i10.dummyValue<String>(
+              this,
+              Invocation.getter(#email),
+            ),
+            returnValueForMissingStub: _i10.dummyValue<String>(
+              this,
+              Invocation.getter(#email),
+            ),
+          )
+          as String);
+
+  @override
+  String get id =>
+      (super.noSuchMethod(
+            Invocation.getter(#id),
+            returnValue: _i10.dummyValue<String>(this, Invocation.getter(#id)),
+            returnValueForMissingStub: _i10.dummyValue<String>(
+              this,
+              Invocation.getter(#id),
+            ),
+          )
+          as String);
+
+  @override
+  _i6.GoogleSignInAuthentication get authentication =>
+      (super.noSuchMethod(
+            Invocation.getter(#authentication),
+            returnValue: _FakeGoogleSignInAuthentication_11(
+              this,
+              Invocation.getter(#authentication),
+            ),
+            returnValueForMissingStub: _FakeGoogleSignInAuthentication_11(
+              this,
+              Invocation.getter(#authentication),
+            ),
+          )
+          as _i6.GoogleSignInAuthentication);
+
+  @override
+  _i5.GoogleSignInAuthorizationClient get authorizationClient =>
+      (super.noSuchMethod(
+            Invocation.getter(#authorizationClient),
+            returnValue: _FakeGoogleSignInAuthorizationClient_9(
+              this,
+              Invocation.getter(#authorizationClient),
+            ),
+            returnValueForMissingStub: _FakeGoogleSignInAuthorizationClient_9(
+              this,
+              Invocation.getter(#authorizationClient),
+            ),
+          )
+          as _i5.GoogleSignInAuthorizationClient);
+}
+
+/// A class which mocks [GoogleSignInAuthorizationClient].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockGoogleSignInAuthorizationClient extends _i1.Mock
+    implements _i5.GoogleSignInAuthorizationClient {
+  @override
+  _i9.Future<_i6.GoogleSignInClientAuthorization?> authorizationForScopes(
+    List<String>? scopes,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#authorizationForScopes, [scopes]),
+            returnValue:
+                _i9.Future<_i6.GoogleSignInClientAuthorization?>.value(),
+            returnValueForMissingStub:
+                _i9.Future<_i6.GoogleSignInClientAuthorization?>.value(),
+          )
+          as _i9.Future<_i6.GoogleSignInClientAuthorization?>);
+
+  @override
+  _i9.Future<_i6.GoogleSignInClientAuthorization> authorizeScopes(
+    List<String>? scopes,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#authorizeScopes, [scopes]),
+            returnValue: _i9.Future<_i6.GoogleSignInClientAuthorization>.value(
+              _FakeGoogleSignInClientAuthorization_12(
+                this,
+                Invocation.method(#authorizeScopes, [scopes]),
+              ),
+            ),
+            returnValueForMissingStub:
+                _i9.Future<_i6.GoogleSignInClientAuthorization>.value(
+                  _FakeGoogleSignInClientAuthorization_12(
+                    this,
+                    Invocation.method(#authorizeScopes, [scopes]),
+                  ),
+                ),
+          )
+          as _i9.Future<_i6.GoogleSignInClientAuthorization>);
+
+  @override
+  _i9.Future<Map<String, String>?> authorizationHeaders(
+    List<String>? scopes, {
+    bool? promptIfNecessary = false,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(
+              #authorizationHeaders,
+              [scopes],
+              {#promptIfNecessary: promptIfNecessary},
+            ),
+            returnValue: _i9.Future<Map<String, String>?>.value(),
+            returnValueForMissingStub: _i9.Future<Map<String, String>?>.value(),
+          )
+          as _i9.Future<Map<String, String>?>);
+
+  @override
+  _i9.Future<_i6.GoogleSignInServerAuthorization?> authorizeServer(
+    List<String>? scopes,
+  ) =>
+      (super.noSuchMethod(
+            Invocation.method(#authorizeServer, [scopes]),
+            returnValue:
+                _i9.Future<_i6.GoogleSignInServerAuthorization?>.value(),
+            returnValueForMissingStub:
+                _i9.Future<_i6.GoogleSignInServerAuthorization?>.value(),
+          )
+          as _i9.Future<_i6.GoogleSignInServerAuthorization?>);
+
+  @override
+  _i9.Future<void> clearAuthorizationToken({required String? accessToken}) =>
+      (super.noSuchMethod(
+            Invocation.method(#clearAuthorizationToken, [], {
+              #accessToken: accessToken,
+            }),
+            returnValue: _i9.Future<void>.value(),
+            returnValueForMissingStub: _i9.Future<void>.value(),
+          )
+          as _i9.Future<void>);
 }
 
 /// A class which mocks [FirebaseFunctions].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
+class MockFirebaseFunctions extends _i1.Mock implements _i8.FirebaseFunctions {
+  @override
+  _i7.FirebaseFunctionsPlatform get delegate =>
+      (super.noSuchMethod(
+            Invocation.getter(#delegate),
+            returnValue: _FakeFirebaseFunctionsPlatform_13(
+              this,
+              Invocation.getter(#delegate),
+            ),
+            returnValueForMissingStub: _FakeFirebaseFunctionsPlatform_13(
+              this,
+              Invocation.getter(#delegate),
+            ),
+          )
+          as _i7.FirebaseFunctionsPlatform);
+
   @override
   _i2.FirebaseApp get app =>
       (super.noSuchMethod(
@@ -1213,21 +1390,6 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
           as _i2.FirebaseApp);
 
   @override
-  _i6.FirebaseFunctionsPlatform get delegate =>
-      (super.noSuchMethod(
-            Invocation.getter(#delegate),
-            returnValue: _FakeFirebaseFunctionsPlatform_11(
-              this,
-              Invocation.getter(#delegate),
-            ),
-            returnValueForMissingStub: _FakeFirebaseFunctionsPlatform_11(
-              this,
-              Invocation.getter(#delegate),
-            ),
-          )
-          as _i6.FirebaseFunctionsPlatform);
-
-  @override
   Map<dynamic, dynamic> get pluginConstants =>
       (super.noSuchMethod(
             Invocation.getter(#pluginConstants),
@@ -1237,27 +1399,27 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
           as Map<dynamic, dynamic>);
 
   @override
-  _i7.HttpsCallable httpsCallable(
+  _i8.HttpsCallable httpsCallable(
     String? name, {
-    _i6.HttpsCallableOptions? options,
+    _i7.HttpsCallableOptions? options,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#httpsCallable, [name], {#options: options}),
-            returnValue: _FakeHttpsCallable_12(
+            returnValue: _FakeHttpsCallable_14(
               this,
               Invocation.method(#httpsCallable, [name], {#options: options}),
             ),
-            returnValueForMissingStub: _FakeHttpsCallable_12(
+            returnValueForMissingStub: _FakeHttpsCallable_14(
               this,
               Invocation.method(#httpsCallable, [name], {#options: options}),
             ),
           )
-          as _i7.HttpsCallable);
+          as _i8.HttpsCallable);
 
   @override
-  _i7.HttpsCallable httpsCallableFromUrl(
+  _i8.HttpsCallable httpsCallableFromUrl(
     String? url, {
-    _i6.HttpsCallableOptions? options,
+    _i7.HttpsCallableOptions? options,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -1265,7 +1427,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
               [url],
               {#options: options},
             ),
-            returnValue: _FakeHttpsCallable_12(
+            returnValue: _FakeHttpsCallable_14(
               this,
               Invocation.method(
                 #httpsCallableFromUrl,
@@ -1273,7 +1435,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
                 {#options: options},
               ),
             ),
-            returnValueForMissingStub: _FakeHttpsCallable_12(
+            returnValueForMissingStub: _FakeHttpsCallable_14(
               this,
               Invocation.method(
                 #httpsCallableFromUrl,
@@ -1282,12 +1444,12 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
               ),
             ),
           )
-          as _i7.HttpsCallable);
+          as _i8.HttpsCallable);
 
   @override
-  _i7.HttpsCallable httpsCallableFromUri(
+  _i8.HttpsCallable httpsCallableFromUri(
     Uri? uri, {
-    _i6.HttpsCallableOptions? options,
+    _i7.HttpsCallableOptions? options,
   }) =>
       (super.noSuchMethod(
             Invocation.method(
@@ -1295,7 +1457,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
               [uri],
               {#options: options},
             ),
-            returnValue: _FakeHttpsCallable_12(
+            returnValue: _FakeHttpsCallable_14(
               this,
               Invocation.method(
                 #httpsCallableFromUri,
@@ -1303,7 +1465,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
                 {#options: options},
               ),
             ),
-            returnValueForMissingStub: _FakeHttpsCallable_12(
+            returnValueForMissingStub: _FakeHttpsCallable_14(
               this,
               Invocation.method(
                 #httpsCallableFromUri,
@@ -1312,7 +1474,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
               ),
             ),
           )
-          as _i7.HttpsCallable);
+          as _i8.HttpsCallable);
 
   @override
   void useFunctionsEmulator(
@@ -1332,55 +1494,55 @@ class MockFirebaseFunctions extends _i1.Mock implements _i7.FirebaseFunctions {
 /// A class which mocks [HttpsCallable].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockHttpsCallable extends _i1.Mock implements _i7.HttpsCallable {
+class MockHttpsCallable extends _i1.Mock implements _i8.HttpsCallable {
   @override
-  _i6.HttpsCallablePlatform get delegate =>
+  _i7.HttpsCallablePlatform get delegate =>
       (super.noSuchMethod(
             Invocation.getter(#delegate),
-            returnValue: _FakeHttpsCallablePlatform_13(
+            returnValue: _FakeHttpsCallablePlatform_15(
               this,
               Invocation.getter(#delegate),
             ),
-            returnValueForMissingStub: _FakeHttpsCallablePlatform_13(
+            returnValueForMissingStub: _FakeHttpsCallablePlatform_15(
               this,
               Invocation.getter(#delegate),
             ),
           )
-          as _i6.HttpsCallablePlatform);
+          as _i7.HttpsCallablePlatform);
 
   @override
-  _i8.Future<_i7.HttpsCallableResult<T>> call<T>([dynamic parameters]) =>
+  _i9.Future<_i8.HttpsCallableResult<T>> call<T>([dynamic parameters]) =>
       (super.noSuchMethod(
             Invocation.method(#call, [parameters]),
-            returnValue: _i8.Future<_i7.HttpsCallableResult<T>>.value(
-              _FakeHttpsCallableResult_14<T>(
+            returnValue: _i9.Future<_i8.HttpsCallableResult<T>>.value(
+              _FakeHttpsCallableResult_16<T>(
                 this,
                 Invocation.method(#call, [parameters]),
               ),
             ),
             returnValueForMissingStub:
-                _i8.Future<_i7.HttpsCallableResult<T>>.value(
-                  _FakeHttpsCallableResult_14<T>(
+                _i9.Future<_i8.HttpsCallableResult<T>>.value(
+                  _FakeHttpsCallableResult_16<T>(
                     this,
                     Invocation.method(#call, [parameters]),
                   ),
                 ),
           )
-          as _i8.Future<_i7.HttpsCallableResult<T>>);
+          as _i9.Future<_i8.HttpsCallableResult<T>>);
 
   @override
-  _i8.Stream<_i7.StreamResponse<T, R>> stream<T, R>([Object? input]) =>
+  _i9.Stream<_i8.StreamResponse<T, R>> stream<T, R>([Object? input]) =>
       (super.noSuchMethod(
             Invocation.method(#stream, [input]),
-            returnValue: _i8.Stream<_i7.StreamResponse<T, R>>.empty(),
+            returnValue: _i9.Stream<_i8.StreamResponse<T, R>>.empty(),
             returnValueForMissingStub:
-                _i8.Stream<_i7.StreamResponse<T, R>>.empty(),
+                _i9.Stream<_i8.StreamResponse<T, R>>.empty(),
           )
-          as _i8.Stream<_i7.StreamResponse<T, R>>);
+          as _i9.Stream<_i8.StreamResponse<T, R>>);
 }
 
 /// A class which mocks [HttpsCallableResult].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockCallableResult extends _i1.Mock
-    implements _i7.HttpsCallableResult<void> {}
+    implements _i8.HttpsCallableResult<void> {}

@@ -16,6 +16,8 @@ import 'auth_service_test.mocks.dart';
   MockSpec<User>(as: #MockitoUser),
   MockSpec<UserCredential>(as: #MockitoUserCredential),
   MockSpec<GoogleSignIn>(),
+  MockSpec<GoogleSignInAccount>(),
+  MockSpec<GoogleSignInAuthorizationClient>(),
   MockSpec<FirebaseFunctions>(),
   MockSpec<HttpsCallable>(),
   MockSpec<HttpsCallableResult<void>>(as: #MockCallableResult),
@@ -215,6 +217,31 @@ void main() {
       expect(outcome.isSuccess, isTrue);
       verify(anonymous.linkWithCredential(any)).called(1);
       verifyNever(auth.signInWithCredential(any));
+    });
+
+    test('returns a failure when linking throws instead of escaping', () async {
+      final MockGoogleSignInAccount account = MockGoogleSignInAccount();
+      final MockGoogleSignInAuthorizationClient authorizationClient =
+          MockGoogleSignInAuthorizationClient();
+      when(googleSignIn.initialize()).thenAnswer((_) async {});
+      when(
+        googleSignIn.authenticate(scopeHint: anyNamed('scopeHint')),
+      ).thenAnswer((_) async => account);
+      when(
+        account.authentication,
+      ).thenReturn(const GoogleSignInAuthentication(idToken: 'id-token'));
+      when(googleSignIn.authorizationClient).thenReturn(authorizationClient);
+      when(authorizationClient.authorizationForScopes(any)).thenAnswer(
+        (_) async =>
+            const GoogleSignInClientAuthorization(accessToken: 'access-token'),
+      );
+      when(
+        anonymous.linkWithCredential(any),
+      ).thenThrow(FirebaseAuthException(code: 'network-request-failed'));
+
+      final AuthOutcome outcome = await service.signInWithGoogle();
+
+      expect(outcome.error, AuthError.network);
     });
 
     test('rethrows an unrelated failure instead of signing in', () async {
