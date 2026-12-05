@@ -119,7 +119,7 @@ class AuthService with LoggerMixin {
         idToken: googleAuth.idToken,
       );
 
-      return _linkOrSignIn(credential);
+      return await _linkOrSignIn(credential);
     } on FirebaseAuthException catch (e) {
       logger.severe('Error during Google sign-in: ${e.message}', e);
       return AuthOutcome.failure(_mapError(e));
