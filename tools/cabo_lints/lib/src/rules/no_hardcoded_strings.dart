@@ -39,7 +39,7 @@ class NoHardcodedStrings extends DartLintRule {
     problemMessage: 'User facing texts must not be hardcoded.',
     correctionMessage:
         'Add the text to the ARB files and use AppLocalizations.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   static final RegExp _word = RegExp('[A-Za-zÄÖÜäöüß]{2,}');
@@ -49,7 +49,7 @@ class NoHardcodedStrings extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =
@@ -74,7 +74,7 @@ class NoHardcodedStrings extends DartLintRule {
     });
   }
 
-  void _check(Expression expression, ErrorReporter reporter) {
+  void _check(Expression expression, DiagnosticReporter reporter) {
     if (_hasWords(expression)) {
       reporter.atNode(expression, _code);
     }

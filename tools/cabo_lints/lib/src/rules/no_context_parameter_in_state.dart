@@ -15,13 +15,13 @@ class NoContextParameterInState extends DartLintRule {
     problemMessage:
         "'{0}' takes a BuildContext although the State already provides one.",
     correctionMessage: "Remove the parameter and use the State's 'context'.",
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addClassDeclaration((ClassDeclaration node) {
@@ -40,7 +40,7 @@ class NoContextParameterInState extends DartLintRule {
     return superclass.split('<').first == 'State';
   }
 
-  void _checkMethod(MethodDeclaration method, ErrorReporter reporter) {
+  void _checkMethod(MethodDeclaration method, DiagnosticReporter reporter) {
     final bool isOverride = method.metadata.any(
       (Annotation annotation) => annotation.name.name == 'override',
     );

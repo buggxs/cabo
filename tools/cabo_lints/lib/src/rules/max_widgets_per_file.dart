@@ -17,13 +17,13 @@ class MaxWidgetsPerFile extends DartLintRule {
         "The widget '{0}' exceeds the limit of 1 public and 2 private "
         'widgets per file.',
     correctionMessage: 'Move the widget into its own file.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addCompilationUnit(
@@ -31,7 +31,7 @@ class MaxWidgetsPerFile extends DartLintRule {
     );
   }
 
-  void _checkUnit(CompilationUnit unit, ErrorReporter reporter) {
+  void _checkUnit(CompilationUnit unit, DiagnosticReporter reporter) {
     final List<ClassDeclaration> widgets = unit.declarations
         .whereType<ClassDeclaration>()
         .where(_isWidget)

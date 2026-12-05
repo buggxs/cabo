@@ -32,3 +32,6 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+
+# Swift Package Manager pins, ignored like the other lock files of this repo.
+**/xcshareddata/swiftpm/Package.resolved

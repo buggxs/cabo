@@ -8,6 +8,10 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   plugins:
     - custom_lint
+  errors:
+    # Temporary: custom_lint needs the legacy plugin entry above. Remove this
+    # once the rules moved to analysis_server_plugin (issue #139).
+    analysis_options_deprecated_plugins: ignore
   language:
     strict-casts: true
     strict-inference: true
@@ -18,6 +22,9 @@ analyzer:
     - "**/*.mocks.dart"
     - "lib/l10n/app_localizations*.dart"
     - "lib/firebase_options.dart"
+    - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:

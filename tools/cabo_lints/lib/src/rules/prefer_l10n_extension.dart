@@ -17,13 +17,13 @@ class PreferL10nExtension extends DartLintRule {
     problemMessage: "Use 'context.l10n' instead of 'AppLocalizations.of'.",
     correctionMessage:
         "Import 'context_extensions.dart' and read 'context.l10n'.",
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =

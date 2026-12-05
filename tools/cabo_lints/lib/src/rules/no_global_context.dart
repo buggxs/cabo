@@ -22,13 +22,13 @@ class NoGlobalContext extends DartLintRule {
         'layer.',
     correctionMessage:
         'Pass a BuildContext from the widget or use the NavigationService.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =

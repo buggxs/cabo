@@ -26,7 +26,7 @@ class NoHardcodedColors extends DartLintRule {
     name: 'no_hardcoded_colors',
     problemMessage: 'Colors must come from the theme.',
     correctionMessage: 'Use a color of CaboTheme or add one there.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   final List<String> excludedPaths;
@@ -34,7 +34,7 @@ class NoHardcodedColors extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =

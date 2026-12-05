@@ -44,7 +44,7 @@ class MaxParameters extends DartLintRule {
         'is {3} positional and {4} in total.',
     correctionMessage:
         'Group related parameters into an object or use named parameters.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   final int maxPositional;
@@ -53,7 +53,7 @@ class MaxParameters extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addMethodDeclaration((MethodDeclaration node) {
@@ -77,7 +77,7 @@ class MaxParameters extends DartLintRule {
   void _check(
     Token name,
     FormalParameterList? parameters,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
   ) {
     if (parameters == null) {
       return;

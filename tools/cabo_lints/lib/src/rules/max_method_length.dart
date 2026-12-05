@@ -41,7 +41,7 @@ class MaxMethodLength extends DartLintRule {
     name: 'max_method_length',
     problemMessage: "'{0}' is {1} lines long, the maximum is {2}.",
     correctionMessage: 'Split it into smaller methods or widgets.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   final int maxLines;
@@ -50,7 +50,7 @@ class MaxMethodLength extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final LineInfo lineInfo = resolver.lineInfo;
@@ -75,7 +75,7 @@ class MaxMethodLength extends DartLintRule {
     Token name,
     FunctionBody body, {
     required LineInfo lineInfo,
-    required ErrorReporter reporter,
+    required DiagnosticReporter reporter,
   }) {
     final int firstLine = lineInfo.getLocation(body.offset).lineNumber;
     final int lastLine = lineInfo.getLocation(body.end).lineNumber;

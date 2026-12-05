@@ -15,13 +15,13 @@ class NoStoredBuildContext extends DartLintRule {
     problemMessage: "Don't store a BuildContext in '{0}'.",
     correctionMessage:
         'Use the context directly or capture the object you need from it.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addVariableDeclarationList((VariableDeclarationList node) {
