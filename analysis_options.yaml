@@ -18,6 +18,9 @@ analyzer:
     - "**/*.mocks.dart"
     - "lib/l10n/app_localizations*.dart"
     - "lib/firebase_options.dart"
+    - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:
