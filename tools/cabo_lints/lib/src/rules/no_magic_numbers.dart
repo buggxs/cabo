@@ -19,13 +19,13 @@ class NoMagicNumbers extends DartLintRule {
     name: 'no_magic_numbers',
     problemMessage: 'The number {0} has no name.',
     correctionMessage: 'Extract it into a well-named constant.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =
@@ -42,7 +42,7 @@ class NoMagicNumbers extends DartLintRule {
     );
   }
 
-  void _check(Literal node, num? value, ErrorReporter reporter) {
+  void _check(Literal node, num? value, DiagnosticReporter reporter) {
     final bool isAllowed = value == null || allowedNumbers.contains(value);
     if (isAllowed || _isNamed(node)) {
       return;

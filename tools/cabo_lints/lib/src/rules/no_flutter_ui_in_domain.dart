@@ -24,13 +24,13 @@ class NoFlutterUiInDomain extends DartLintRule {
     correctionMessage:
         "Use 'package:flutter/foundation.dart' or move the UI code into a "
         'component.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     if (!isInside(resolver.path, domainLayer)) {

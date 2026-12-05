@@ -34,7 +34,7 @@ class MaxFileLength extends DartLintRule {
     name: 'max_file_length',
     problemMessage: 'This file is {0} lines long, the maximum is {1}.',
     correctionMessage: 'Split it into smaller, focused files.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   final int maxLines;
@@ -43,7 +43,7 @@ class MaxFileLength extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isChecked =

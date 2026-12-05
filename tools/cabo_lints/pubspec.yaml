@@ -7,5 +7,5 @@ environment:
   sdk: ">=3.8.0 <4.0.0"
 
 dependencies:
-  analyzer: ^7.6.0
-  custom_lint_builder: ^0.8.0
+  analyzer: ^8.0.0
+  custom_lint_builder: ^0.8.1
