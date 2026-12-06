@@ -30,10 +30,7 @@ class KeyboardDoneArea extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          if (isKeyboardVisible)
-            _buildChildAboveBar(context, keyboardHeight)
-          else
-            child,
+          _buildChildAboveBar(context, keyboardHeight, isKeyboardVisible),
           if (isKeyboardVisible)
             Positioned(
               left: 0,
@@ -46,14 +43,23 @@ class KeyboardDoneArea extends StatelessWidget {
     );
   }
 
-  Widget _buildChildAboveBar(BuildContext context, double keyboardHeight) {
+  Widget _buildChildAboveBar(
+    BuildContext context,
+    double keyboardHeight,
+    bool isKeyboardVisible,
+  ) {
+    // The wrapper chain must stay the same whether the keyboard is open or
+    // not, otherwise Flutter rebuilds the child and drops its state and focus.
     // The keyboard is already taken into account by the padding, so the child
     // must not avoid it a second time. The colored box fills the freed space,
     // which stays visible through the translucent iOS 26 keyboard.
+    final double bottomPadding = isKeyboardVisible
+        ? keyboardHeight + _barHeight
+        : 0;
     return ColoredBox(
       color: CaboTheme.scaffoldBackground,
       child: Padding(
-        padding: EdgeInsets.only(bottom: keyboardHeight + _barHeight),
+        padding: EdgeInsets.only(bottom: bottomPadding),
         child: MediaQuery.removeViewInsets(
           context: context,
           removeBottom: true,
