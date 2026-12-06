@@ -7,7 +7,10 @@ void main() {
   const double keyboardHeight = 300;
   const String doneLabel = 'Done';
 
-  Future<void> pumpWithFocusedField(WidgetTester tester) async {
+  Future<void> pumpWithFocusedField(
+    WidgetTester tester, {
+    double gapAboveField = 0,
+  }) async {
     tester.view.viewInsets = FakeViewPadding(
       bottom: keyboardHeight * tester.view.devicePixelRatio,
     );
@@ -20,8 +23,9 @@ void main() {
         home: KeyboardDoneArea(
           child: Scaffold(
             resizeToAvoidBottomInset: false,
-            body: Column(
+            body: ListView(
               children: <Widget>[
+                SizedBox(height: gapAboveField),
                 TextField(
                   autofocus: true,
                   keyboardType: TextInputType.number,
@@ -33,8 +37,11 @@ void main() {
         ),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
+
+  double screenHeight(WidgetTester tester) =>
+      tester.view.physicalSize.height / tester.view.devicePixelRatio;
 
   bool hasFieldFocus(WidgetTester tester) =>
       tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus;
@@ -47,16 +54,27 @@ void main() {
       expect(hasFieldFocus(tester), isTrue);
 
       final Finder doneButton = find.text(doneLabel);
-      final double screenHeight =
-          tester.view.physicalSize.height / tester.view.devicePixelRatio;
       expect(
         tester.getBottomLeft(doneButton).dy,
-        lessThanOrEqualTo(screenHeight - keyboardHeight),
+        lessThanOrEqualTo(screenHeight(tester) - keyboardHeight),
       );
 
       await tester.tap(doneButton);
       await tester.pump();
       expect(hasFieldFocus(tester), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('scrolls the focused field above the done bar on iOS', (
+      WidgetTester tester,
+    ) async {
+      final double barTop =
+          screenHeight(tester) - keyboardHeight - kMinInteractiveDimension;
+      await pumpWithFocusedField(tester, gapAboveField: barTop);
+
+      expect(
+        tester.getBottomLeft(find.byType(TextField)).dy,
+        lessThanOrEqualTo(barTop),
+      );
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('closes the iOS keyboard on a tap outside the field', (
