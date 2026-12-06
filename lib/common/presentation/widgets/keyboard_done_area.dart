@@ -48,13 +48,17 @@ class KeyboardDoneArea extends StatelessWidget {
 
   Widget _buildChildAboveBar(BuildContext context, double keyboardHeight) {
     // The keyboard is already taken into account by the padding, so the child
-    // must not avoid it a second time.
-    return Padding(
-      padding: EdgeInsets.only(bottom: keyboardHeight + _barHeight),
-      child: MediaQuery.removeViewInsets(
-        context: context,
-        removeBottom: true,
-        child: child,
+    // must not avoid it a second time. The colored box fills the freed space,
+    // which stays visible through the translucent iOS 26 keyboard.
+    return ColoredBox(
+      color: CaboTheme.scaffoldBackground,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: keyboardHeight + _barHeight),
+        child: MediaQuery.removeViewInsets(
+          context: context,
+          removeBottom: true,
+          child: child,
+        ),
       ),
     );
   }
