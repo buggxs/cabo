@@ -77,6 +77,62 @@ void main() {
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+    testWidgets(
+      'keeps focus, text and scroll position when the iOS keyboard opens',
+      (WidgetTester tester) async {
+        const double scrollOffset = 200;
+        const String text = '42';
+        addTearDown(tester.view.resetViewInsets);
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('en'),
+            home: const KeyboardDoneArea(
+              child: Scaffold(
+                body: CustomScrollView(
+                  slivers: <Widget>[
+                    SliverToBoxAdapter(child: SizedBox(height: 400)),
+                    SliverToBoxAdapter(child: TextField()),
+                    SliverToBoxAdapter(child: SizedBox(height: 1000)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        final Finder listScrollable = find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        tester
+            .state<ScrollableState>(listScrollable)
+            .position
+            .jumpTo(scrollOffset);
+        await tester.pump();
+        await tester.tap(find.byType(TextField));
+        await tester.enterText(find.byType(TextField), text);
+
+        tester.view.viewInsets = FakeViewPadding(
+          bottom: keyboardHeight * tester.view.devicePixelRatio,
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.state<ScrollableState>(listScrollable).position.pixels,
+          greaterThanOrEqualTo(scrollOffset),
+        );
+        final EditableText field = tester.widget<EditableText>(
+          find.byType(EditableText),
+        );
+        expect(field.focusNode.hasFocus, isTrue);
+        expect(field.controller.text, text);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
+
     testWidgets('closes the iOS keyboard on a tap outside the field', (
       WidgetTester tester,
     ) async {
