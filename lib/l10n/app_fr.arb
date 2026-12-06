@@ -49,6 +49,7 @@
   "dialogPointsRoundFinished": "Manche {round} terminée",
   "dialogKeypadNext": "Suivant",
   "dialogKeypadDone": "Terminé",
+  "keyboardDoneButton": "Terminé",
   "publishDialogTitle": "Publier la partie",
   "publishDialogReadyToPublish": "Ta partie est prête à être publiée.",
   "publishDialogLoading": "Publication de ta partie...",

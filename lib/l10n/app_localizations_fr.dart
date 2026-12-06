@@ -167,6 +167,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dialogKeypadDone => 'Terminé';
 
   @override
+  String get keyboardDoneButton => 'Terminé';
+
+  @override
   String get publishDialogTitle => 'Publier la partie';
 
   @override

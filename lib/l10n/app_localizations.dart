@@ -404,6 +404,12 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get dialogKeypadDone;
 
+  /// No description provided for @keyboardDoneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get keyboardDoneButton;
+
   /// No description provided for @publishDialogTitle.
   ///
   /// In en, this message translates to:

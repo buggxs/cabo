@@ -167,6 +167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialogKeypadDone => 'Done';
 
   @override
+  String get keyboardDoneButton => 'Done';
+
+  @override
   String get publishDialogTitle => 'Publish Game';
 
   @override
