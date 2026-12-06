@@ -355,6 +355,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Scanne un code QR pour rejoindre une partie.';
 
   @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo n\'est pas autorisé à utiliser l\'appareil photo.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Autorise l\'accès à l\'appareil photo pour Cabo dans les réglages de ton appareil pour scanner des codes QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Ouvrir les réglages';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'Aucun appareil photo n\'est disponible sur cet appareil.';
+
+  @override
+  String get joinGameScreenScannerError =>
+      'Impossible de démarrer l\'appareil photo.';
+
+  @override
   String get joinGameScreenGameFound => 'Partie trouvée !';
 
   @override

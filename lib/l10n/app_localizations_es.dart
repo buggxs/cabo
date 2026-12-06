@@ -356,6 +356,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Escanea un código QR para unirte a una partida.';
 
   @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo no tiene permiso para usar la cámara.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Permite el acceso a la cámara para Cabo en los ajustes de tu dispositivo para escanear códigos QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Abrir ajustes';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'No hay ninguna cámara disponible en este dispositivo.';
+
+  @override
+  String get joinGameScreenScannerError => 'No se pudo iniciar la cámara.';
+
+  @override
   String get joinGameScreenGameFound => '¡Partida encontrada!';
 
   @override

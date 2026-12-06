@@ -126,6 +126,11 @@
     }
   },
   "joinGameScreenScanToJoin": "Scan a QR code to join a game.",
+  "joinGameScreenCameraPermissionDenied": "Cabo is not allowed to use the camera.",
+  "joinGameScreenCameraPermissionHint": "Allow camera access for Cabo in your device settings to scan QR codes.",
+  "joinGameScreenOpenSettingsButton": "Open settings",
+  "joinGameScreenNoCameraAvailable": "No camera is available on this device.",
+  "joinGameScreenScannerError": "The camera could not be started.",
   "joinGameScreenGameFound": "Game found!",
   "joinGameScreenGameRounds": "Rounds",
   "joinGameScreenGamePoints": "Points",
