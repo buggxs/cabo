@@ -1232,17 +1232,17 @@ abstract class AppLocalizations {
   /// **'has won!'**
   String get hasWonText;
 
-  /// No description provided for @withPointsText.
+  /// No description provided for @endGameWinnerPoints.
   ///
   /// In en, this message translates to:
-  /// **'with'**
-  String get withPointsText;
+  /// **'{points, plural, =1{with 1 point} other{with {points} points}}'**
+  String endGameWinnerPoints(int points);
 
-  /// No description provided for @pointsText.
+  /// No description provided for @endGameRankingPoints.
   ///
   /// In en, this message translates to:
-  /// **'points'**
-  String get pointsText;
+  /// **'{points, plural, =1{1 point} other{{points} points}}'**
+  String endGameRankingPoints(int points);
 
   /// No description provided for @okButton.
   ///

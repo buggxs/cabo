@@ -616,10 +616,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hasWonText => 'wygrywa!';
 
   @override
-  String get withPointsText => 'z wynikiem';
+  String endGameWinnerPoints(int points) {
+    return 'z wynikiem $points pkt';
+  }
 
   @override
-  String get pointsText => 'pkt';
+  String endGameRankingPoints(int points) {
+    return '$points pkt';
+  }
 
   @override
   String get okButton => 'OK';

@@ -622,10 +622,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hasWonText => 'ha ganado';
 
   @override
-  String get withPointsText => 'con';
+  String endGameWinnerPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'con $points puntos',
+      one: 'con 1 punto',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pointsText => 'puntos';
+  String endGameRankingPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get okButton => 'OK';
