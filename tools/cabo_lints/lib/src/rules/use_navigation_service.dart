@@ -14,13 +14,13 @@ class UseNavigationService extends DartLintRule {
     name: 'use_navigation_service',
     problemMessage: "Don't call Navigator directly.",
     correctionMessage: 'Use the NavigationService registered in GetIt.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     if (isInside(resolver.path, navigationLayer)) {

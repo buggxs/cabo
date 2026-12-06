@@ -32,13 +32,13 @@ class LayerBoundaries extends DartLintRule {
         "modules from 'components'.",
     correctionMessage:
         'Move the shared code into an inner layer or invert the dependency.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     final bool isInnerLayer = isInsideAny(resolver.path, innerLayers);

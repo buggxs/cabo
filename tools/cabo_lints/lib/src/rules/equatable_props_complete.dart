@@ -23,13 +23,13 @@ class EquatablePropsComplete extends DartLintRule {
     name: 'equatable_props_complete',
     problemMessage: "The field '{0}' is missing from 'props'.",
     correctionMessage: "Add it to the list returned by 'props'.",
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addClassDeclaration((ClassDeclaration node) {

@@ -17,13 +17,13 @@ class MountedBeforeSetState extends DartLintRule {
         "'setState' is called after an 'await' without checking "
         "'mounted'.",
     correctionMessage: "Add 'if (!mounted) return;' after the await.",
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addMethodInvocation((MethodInvocation node) {

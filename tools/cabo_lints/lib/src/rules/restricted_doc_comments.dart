@@ -18,13 +18,13 @@ class RestrictedDocComments extends DartLintRule {
         'top-level functions.',
     correctionMessage:
         'Remove the doc comment and express the intent through naming.',
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addMethodDeclaration((MethodDeclaration node) {
@@ -46,7 +46,7 @@ class RestrictedDocComments extends DartLintRule {
     );
   }
 
-  void _check(AnnotatedNode node, ErrorReporter reporter) {
+  void _check(AnnotatedNode node, DiagnosticReporter reporter) {
     final Comment? docComment = node.documentationComment;
     if (docComment != null) {
       reporter.atNode(docComment, _code);

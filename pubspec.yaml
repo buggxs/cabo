@@ -56,7 +56,7 @@ dev_dependencies:
   json_serializable: ^6.11.1
   firebase_auth_mocks: ^0.15.0
   mock_exceptions: ^0.8.2
-  custom_lint: ^0.8.0
+  custom_lint: ^0.8.1
   bloc_lint: ^0.3.7
   cabo_lints:
     path: tools/cabo_lints

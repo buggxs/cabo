@@ -18,7 +18,7 @@ class BoolPrefix extends DartLintRule {
         "The boolean '{0}' should start with one of: "
         'is, has, can, should, was, did, will.',
     correctionMessage: "Rename it, e.g. to 'is{1}'.",
-    errorSeverity: ErrorSeverity.WARNING,
+    errorSeverity: DiagnosticSeverity.WARNING,
   );
 
   static final RegExp _validName = RegExp(
@@ -28,7 +28,7 @@ class BoolPrefix extends DartLintRule {
   @override
   void run(
     CustomLintResolver resolver,
-    ErrorReporter reporter,
+    DiagnosticReporter reporter,
     CustomLintContext context,
   ) {
     context.registry.addVariableDeclarationList(
@@ -45,7 +45,10 @@ class BoolPrefix extends DartLintRule {
     );
   }
 
-  void _checkRecordFields(RecordTypeAnnotation node, ErrorReporter reporter) {
+  void _checkRecordFields(
+    RecordTypeAnnotation node,
+    DiagnosticReporter reporter,
+  ) {
     final List<RecordTypeAnnotationField> fields = <RecordTypeAnnotationField>[
       ...node.positionalFields,
       ...?node.namedFields?.fields,
@@ -58,7 +61,10 @@ class BoolPrefix extends DartLintRule {
     }
   }
 
-  void _checkVariables(VariableDeclarationList node, ErrorReporter reporter) {
+  void _checkVariables(
+    VariableDeclarationList node,
+    DiagnosticReporter reporter,
+  ) {
     final AstNode? parent = node.parent;
     final bool isOverriddenField =
         parent is FieldDeclaration && _hasOverride(parent.metadata);
@@ -70,7 +76,10 @@ class BoolPrefix extends DartLintRule {
     }
   }
 
-  void _checkParameter(SimpleFormalParameter node, ErrorReporter reporter) {
+  void _checkParameter(
+    SimpleFormalParameter node,
+    DiagnosticReporter reporter,
+  ) {
     final Token? name = node.name;
     if (name == null || !_isBool(node.type) || !_isRenamable(node)) {
       return;
@@ -78,7 +87,7 @@ class BoolPrefix extends DartLintRule {
     _checkName(name, reporter);
   }
 
-  void _checkGetter(MethodDeclaration node, ErrorReporter reporter) {
+  void _checkGetter(MethodDeclaration node, DiagnosticReporter reporter) {
     final bool isBoolGetter = node.isGetter && _isBool(node.returnType);
     if (!isBoolGetter || _hasOverride(node.metadata)) {
       return;
@@ -108,7 +117,7 @@ class BoolPrefix extends DartLintRule {
     );
   }
 
-  void _checkName(Token name, ErrorReporter reporter) {
+  void _checkName(Token name, DiagnosticReporter reporter) {
     final String lexeme = name.lexeme;
     if (_validName.hasMatch(lexeme)) {
       return;
