@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
+import 'package:cabo/common/presentation/widgets/keyboard_done_area.dart';
 import 'package:cabo/components/rule_set/cubit/rule_set_cubit.dart';
 import 'package:cabo/components/rule_set/widgets/rule_number_card.dart';
 import 'package:cabo/components/rule_set/widgets/rule_toggle_card.dart';
@@ -90,23 +91,25 @@ class _RuleSetScreenContentState extends State<_RuleSetScreenContent> {
     RuleSetCubit cubit,
     RuleSet ruleSet,
   ) {
-    return Scaffold(
-      backgroundColor: CaboTheme.scaffoldBackground,
-      resizeToAvoidBottomInset: false,
-      appBar: _buildAppBar(l10n),
-      body: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 576),
-            child: Form(
-              key: _formKey,
-              child: _buildRuleList(l10n, cubit, ruleSet),
+    return KeyboardDoneArea(
+      child: Scaffold(
+        backgroundColor: CaboTheme.scaffoldBackground,
+        resizeToAvoidBottomInset: false,
+        appBar: _buildAppBar(l10n),
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 576),
+              child: Form(
+                key: _formKey,
+                child: _buildRuleList(l10n, cubit, ruleSet),
+              ),
             ),
           ),
         ),
+        bottomNavigationBar: _buildBottomActions(l10n, cubit, ruleSet),
       ),
-      bottomNavigationBar: _buildBottomActions(l10n, cubit, ruleSet),
     );
   }
 
