@@ -49,6 +49,7 @@
   "dialogPointsRoundFinished": "Runda {round} zakończona",
   "dialogKeypadNext": "Dalej",
   "dialogKeypadDone": "Gotowe",
+  "keyboardDoneButton": "Gotowe",
   "publishDialogTitle": "Opublikuj grę",
   "publishDialogReadyToPublish": "Twoja gra jest gotowa do publikacji.",
   "publishDialogLoading": "Publikowanie gry...",

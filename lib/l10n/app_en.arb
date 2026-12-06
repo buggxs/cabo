@@ -56,6 +56,7 @@
   },
   "dialogKeypadNext": "Next",
   "dialogKeypadDone": "Done",
+  "keyboardDoneButton": "Done",
   "publishDialogTitle": "Publish Game",
   "publishDialogReadyToPublish": "Your game is ready to be published.",
   "publishDialogLoading": "Your game will be published...",

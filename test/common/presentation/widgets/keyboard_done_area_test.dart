@@ -1,0 +1,84 @@
+import 'package:cabo/common/presentation/widgets/keyboard_done_area.dart';
+import 'package:cabo/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const double keyboardHeight = 300;
+  const String doneLabel = 'Done';
+
+  Future<void> pumpWithFocusedField(WidgetTester tester) async {
+    tester.view.viewInsets = FakeViewPadding(
+      bottom: keyboardHeight * tester.view.devicePixelRatio,
+    );
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: KeyboardDoneArea(
+          child: Scaffold(
+            resizeToAvoidBottomInset: false,
+            body: Column(
+              children: <Widget>[
+                TextField(
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  controller: TextEditingController(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  bool hasFieldFocus(WidgetTester tester) =>
+      tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus;
+
+  group('KeyboardDoneArea', () {
+    testWidgets('closes the iOS keyboard with the done bar above it', (
+      WidgetTester tester,
+    ) async {
+      await pumpWithFocusedField(tester);
+      expect(hasFieldFocus(tester), isTrue);
+
+      final Finder doneButton = find.text(doneLabel);
+      final double screenHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      expect(
+        tester.getBottomLeft(doneButton).dy,
+        lessThanOrEqualTo(screenHeight - keyboardHeight),
+      );
+
+      await tester.tap(doneButton);
+      await tester.pump();
+      expect(hasFieldFocus(tester), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('closes the iOS keyboard on a tap outside the field', (
+      WidgetTester tester,
+    ) async {
+      await pumpWithFocusedField(tester);
+      expect(hasFieldFocus(tester), isTrue);
+
+      await tester.tapAt(const Offset(200, 200));
+      await tester.pump();
+      expect(hasFieldFocus(tester), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('leaves the keyboard behaviour on Android unchanged', (
+      WidgetTester tester,
+    ) async {
+      await pumpWithFocusedField(tester);
+
+      expect(find.text(doneLabel), findsNothing);
+      await tester.tapAt(const Offset(200, 200));
+      await tester.pump();
+      expect(hasFieldFocus(tester), isTrue);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  });
+}
