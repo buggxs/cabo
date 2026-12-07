@@ -24,10 +24,14 @@ class NavigationService with LoggerMixin {
     );
   }
 
-  Future<T?> showAppModalBottomSheet<T>({required WidgetBuilder builder}) {
+  Future<T?> showAppModalBottomSheet<T>({
+    required WidgetBuilder builder,
+    bool shouldAvoidStatusBar = false,
+  }) {
     return showModalBottomSheet<T>(
       context: navigatorKey.currentContext!,
       isScrollControlled: true,
+      useSafeArea: shouldAvoidStatusBar,
       backgroundColor: Colors.transparent,
       builder: builder,
     );

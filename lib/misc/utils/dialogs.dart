@@ -19,7 +19,9 @@ class StatisticsDialogService {
   }) {
     final List<Player> playerList = players ?? const <Player>[];
 
+    // The sheet grows with the player count and must end below the status bar.
     return app<NavigationService>().showAppModalBottomSheet<Map<String, int?>>(
+      shouldAvoidStatusBar: true,
       builder: (BuildContext context) =>
           PointsEntrySheet(players: playerList, closer: closer),
     );
