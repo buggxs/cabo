@@ -9,6 +9,7 @@ class CaboPrimaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.leading,
+    this.isDestructive = false,
     super.key,
   });
 
@@ -16,6 +17,9 @@ class CaboPrimaryButton extends StatefulWidget {
   final VoidCallback? onPressed;
 
   final Widget? leading;
+
+  // Marks an irreversible action, e.g. deleting the account.
+  final bool isDestructive;
 
   @override
   State<CaboPrimaryButton> createState() => _CaboPrimaryButtonState();
@@ -25,6 +29,16 @@ class _CaboPrimaryButtonState extends State<CaboPrimaryButton> {
   bool _isPressed = false;
 
   bool get _isEnabled => widget.onPressed != null;
+
+  Color get _backgroundColor =>
+      widget.isDestructive ? CaboTheme.m3Error : CaboTheme.primaryContainer;
+
+  Color get _foregroundColor =>
+      widget.isDestructive ? CaboTheme.onM3Error : CaboTheme.onPrimaryContainer;
+
+  Color get _shadowColor => widget.isDestructive
+      ? CaboTheme.onErrorContainer
+      : CaboTheme.onPrimaryContainer;
 
   void _setPressed(bool isPressed) {
     if (!_isEnabled) return;
@@ -47,15 +61,12 @@ class _CaboPrimaryButtonState extends State<CaboPrimaryButton> {
           curve: Curves.easeOut,
           transform: Matrix4.translationValues(0, isShownPressed ? 4 : 0, 0),
           decoration: BoxDecoration(
-            color: CaboTheme.primaryContainer,
+            color: _backgroundColor,
             borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
             boxShadow: isShownPressed
                 ? const <BoxShadow>[]
                 : <BoxShadow>[
-                    BoxShadow(
-                      color: CaboTheme.onPrimaryContainer,
-                      offset: Offset(0, 4),
-                    ),
+                    BoxShadow(color: _shadowColor, offset: Offset(0, 4)),
                   ],
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -71,7 +82,7 @@ class _CaboPrimaryButtonState extends State<CaboPrimaryButton> {
                   widget.label,
                   textAlign: TextAlign.center,
                   style: CaboTheme.labelLargeStyle.copyWith(
-                    color: CaboTheme.onPrimaryContainer,
+                    color: _foregroundColor,
                     fontSize: 16,
                   ),
                 ),

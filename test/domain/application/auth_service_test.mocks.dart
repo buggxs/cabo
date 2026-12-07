@@ -1091,6 +1091,11 @@ class MockitoUser extends _i1.Mock implements _i4.User {
 /// See the documentation for Mockito's code generation for more information.
 class MockitoUserCredential extends _i1.Mock implements _i4.UserCredential {}
 
+/// A class which mocks [IdTokenResult].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockIdTokenResult extends _i1.Mock implements _i3.IdTokenResult {}
+
 /// A class which mocks [GoogleSignIn].
 ///
 /// See the documentation for Mockito's code generation for more information.

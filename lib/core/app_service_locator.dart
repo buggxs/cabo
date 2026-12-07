@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cabo/components/application/cubit/application_cubit.dart';
+import 'package:cabo/components/settings/account_dialog_service.dart';
 import 'package:cabo/core/app_navigator/navigation_service.dart';
 import 'package:cabo/domain/announcement/announcement_check_service.dart';
 import 'package:cabo/domain/announcement/announcement_repository.dart';
@@ -33,6 +34,7 @@ void setup() {
     ..registerFactory<PublicGameService>(() => PublicGameService())
     ..registerFactory<AnnouncementRepository>(() => AnnouncementRepository())
     ..registerFactory<StatisticsDialogService>(() => StatisticsDialogService())
+    ..registerFactory<AccountDialogService>(AccountDialogService.new)
     ..registerSingleton<NavigationService>(NavigationService())
     ..registerSingleton<LocalPlayerRepository>(LocalPlayerRepository())
     ..registerSingleton<LocalGameRepository>(LocalGameRepository())

@@ -353,6 +353,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountCardSignOut => 'Abmelden';
 
   @override
+  String get accountCardDeleteAccount => 'Konto löschen';
+
+  @override
+  String get deleteAccountDialogTitle => 'Konto löschen?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Dein Konto und alle Spiele, die du veröffentlicht hast, werden endgültig gelöscht. Lokal gespeicherte Spiele bleiben auf diesem Gerät.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Endgültig löschen';
+
+  @override
+  String get deleteAccountSuccess => 'Dein Konto wurde gelöscht.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Bitte melde dich erneut an und wiederhole das Löschen.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Keine Verbindung. Bitte versuche es später erneut.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Dein Konto konnte nicht gelöscht werden. Bitte versuche es später erneut.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Scanne einen QR-Code, um einem Spiel beizutreten.';
 

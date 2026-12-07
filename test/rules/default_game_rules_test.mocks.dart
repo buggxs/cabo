@@ -3,6 +3,7 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'dart:async' as _i9;
 
 import 'package:cabo/core/app_navigator/navigation_service.dart' as _i12;
@@ -32,6 +33,7 @@ import 'package:mockito/src/dummies.dart' as _i13;
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
+// ignore_for_file: invalid_use_of_internal_member
 
 class _FakeLocalRuleSetRepository_0 extends _i1.SmartFake
     implements _i2.LocalRuleSetRepository {
@@ -189,7 +191,7 @@ class MockNavigationService extends _i1.Mock implements _i12.NavigationService {
 
   @override
   _i9.Future<T?> showAppDialog<T>({
-    required _i4.Dialog Function(_i4.BuildContext)? dialog,
+    required _i4.Widget Function(_i4.BuildContext)? dialog,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#showAppDialog, [], {#dialog: dialog}),
