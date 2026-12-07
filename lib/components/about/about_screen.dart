@@ -10,6 +10,7 @@ import 'package:cabo/components/about/widgets/feedback_card.dart';
 import 'package:cabo/components/application/cubit/application_cubit.dart';
 import 'package:cabo/core/app_navigator/navigation_service.dart';
 import 'package:cabo/core/app_service_locator.dart';
+import 'package:cabo/domain/feedback/feedback_service.dart';
 import 'package:cabo/domain/rating/rating_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,8 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<AboutCubit>(
-      create: (BuildContext _) => AboutCubit(),
+      create: (BuildContext _) =>
+          AboutCubit(feedbackService: app<FeedbackService>()),
       child: const _AboutScreenContent(),
     );
   }

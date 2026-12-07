@@ -1,14 +1,18 @@
 part of 'about_cubit.dart';
 
+enum FeedbackStatus { idle, sending, sent, failed }
+
 class AboutState extends Equatable {
-  const AboutState({this.message = ''});
+  const AboutState({this.feedbackStatus = FeedbackStatus.idle});
 
-  final String message;
+  final FeedbackStatus feedbackStatus;
 
-  AboutState copyWith({String? message}) {
-    return AboutState(message: message ?? this.message);
+  bool get isSendingFeedback => feedbackStatus == FeedbackStatus.sending;
+
+  AboutState copyWith({FeedbackStatus? feedbackStatus}) {
+    return AboutState(feedbackStatus: feedbackStatus ?? this.feedbackStatus);
   }
 
   @override
-  List<Object?> get props => <Object?>[message];
+  List<Object?> get props => <Object?>[feedbackStatus];
 }
