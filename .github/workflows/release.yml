@@ -9,138 +9,96 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - name: Get version from release
-        id: get_version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
-
-      - name: Parse release notes and create language-specific files
-        id: release_notes
-        uses: actions/github-script@v6
-        with:
-          script: |
-            const release = await github.rest.repos.getRelease({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              release_id: context.payload.release.id
-            });
-
-            const releaseNotes = release.data.body;
-            const fs = require('fs');
-
-            // Erstelle whatsnew Verzeichnis
-            if (!fs.existsSync('whatsnew')) {
-              fs.mkdirSync('whatsnew');
-            }
-
-            // Parse Release Notes nach Sprachen
-            const languages = {
-              'en-US': '🇺🇸 English',
-              'de-DE': '🇩🇪 Deutsch',
-              // Weitere Sprachen hier hinzufügen
-            };
-
-            for (const [langCode, langMarker] of Object.entries(languages)) {
-              // Suche den Abschnitt für die aktuelle Sprache
-              const langPattern = new RegExp(`## ${langMarker}\\s*([^#]*)`);
-              const match = releaseNotes.match(langPattern);
-
-              if (match) {
-                let notes = match[1].trim();
-
-                // Entferne Markdown-Listen-Marker wenn vorhanden
-                notes = notes.replace(/^\s*[-*]\s*/gm, '');
-
-                // Begrenze auf 500 Zeichen (Play Store Limit)
-                if (notes.length > 500) {
-                  notes = notes.substring(0, 497) + '...';
-                }
-
-                // Schreibe in sprachspezifische Datei
-                fs.writeFileSync(`whatsnew/whatsnew-${langCode}`, notes);
-                console.log(`Created whatsnew file for ${langCode}`);
-              } else {
-                console.log(`No release notes found for ${langCode}`);
-              }
-            }
+      - name: Create whatsnew files from store listing
+        run: |
+          mkdir -p whatsnew
+          for locale_dir in store_listing/*/; do
+            locale=$(basename "$locale_dir")
+            changelog="${locale_dir}changelog.txt"
+            # Google Play rejects release notes longer than 500 characters.
+            length=$(LC_ALL=C.UTF-8 wc -m < "$changelog")
+            if [ "$length" -gt 500 ]; then
+              echo "::error file=$changelog::Release notes have $length characters, Google Play allows 500."
+              exit 1
+            fi
+            cp "$changelog" "whatsnew/whatsnew-$locale"
+            echo "Created whatsnew file for $locale"
+          done
 
       - name: Setup Java
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
-          java-version: "16"
+          java-version: "17"
           distribution: "corretto"
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.47.8"
+          flutter-version-file: .fvmrc
           channel: "stable"
 
       - name: Get dependencies
         run: flutter pub get
 
-        # Setup keystore for signing
-      - name: Setup Keystore
+      - name: Setup keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          # Erstelle einen sicheren Ordner außerhalb des Projektverzeichnisses
-          mkdir -p $HOME/keystores
+          keystore_file="$RUNNER_TEMP/upload-keystore.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore_file"
+          if [ ! -s "$keystore_file" ]; then
+            echo "::error::Decoded keystore is empty."
+            exit 1
+          fi
+          {
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=$keystore_file"
+          } > android/key.properties
 
-          # Dekodiere die base64-kodierten Secrets in Dateien
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > $HOME/keystores/upload-keystore.jks
-
-          # Prüfe, ob die Datei korrekt erstellt wurde
-          file $HOME/keystores/upload-keystore.jks
-
-          # Erstelle key.properties Datei
-          echo "storePassword=${{ secrets.STORE_PASSWORD }}" > android/key.properties
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties
-          echo "storeFile=$HOME/keystores/upload-keystore.jks" >> android/key.properties
-
-          # Überprüfe, ob die Dateien erstellt wurden
-          ls -la $HOME/keystores/
-          cat android/key.properties
-
-      - name: Verify keystore
+      - name: Setup google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
-          # Prüfe, ob der Keystore ein gültiges JKS-Format hat
-          if [ -f "$HOME/keystores/upload-keystore.jks" ]; then
-            echo "Keystore file exists"
-            # Versuche den Keystore zu lesen (ohne Passwort zu zeigen)
-            if keytool -list -keystore $HOME/keystores/upload-keystore.jks -storepass ${{ secrets.STORE_PASSWORD }} 2>/dev/null; then
-              echo "✅ Keystore is valid and can be read with the provided password"
-            else
-              echo "❌ Failed to read keystore with provided password"
-              # Zeige Dateiformat an
-              file $HOME/keystores/upload-keystore.jks
-            fi
-          else
-            echo "❌ Keystore file does not exist"
+          if [ -z "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "::error::Secret GOOGLE_SERVICES_JSON_BASE64 fehlt."
+            exit 1
+          fi
+          google_services_file="android/app/google-services.json"
+          echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > "$google_services_file"
+          if [ ! -s "$google_services_file" ]; then
+            echo "::error::Decoded google-services.json is empty."
+            exit 1
           fi
 
-          # Zeige gradle.properties
-          echo "Checking gradle.properties:"
-          if [ -f "android/gradle.properties" ]; then
-            cat android/gradle.properties
-          else
-            echo "gradle.properties not found"
-          fi
+      # android/gradle.properties allows only 1.5 GB heap, which runs out on the
+      # runner; the user-level file takes precedence over the project setting.
+      - name: Raise Gradle memory
+        run: mkdir -p ~/.gradle && echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> ~/.gradle/gradle.properties
 
-          # Überprüfe, ob der Android-Build-Prozess das Keystore-File finden kann
-          echo "Checking android app build.gradle keystore configuration:"
-          grep -A 10 "signingConfigs" android/app/build.gradle || echo "No signingConfigs found in build.gradle"
+      # The NDK pinned in android/app/build.gradle ships with a license the
+      # runner has not accepted yet; Gradle can only install it afterwards.
+      - name: Accept Android SDK licenses
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
 
       - name: Build Android App Bundle
         run: flutter build appbundle --release
 
       - name: Decode service account key
-        run: echo "${{ secrets.PLAY_STORE_CONFIG_JSON }}" | base64 --decode > play-store-config.json
+        env:
+          PLAY_STORE_CONFIG_JSON: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
+        run: echo "$PLAY_STORE_CONFIG_JSON" | base64 --decode > "$RUNNER_TEMP/play-store-config.json"
 
       - name: Upload to Play Store
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJson: play-store-config.json
+          serviceAccountJson: ${{ runner.temp }}/play-store-config.json
           packageName: com.buggxs.cabo
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: production
