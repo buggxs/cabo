@@ -10,8 +10,8 @@ You are also welcome to participate in the further development of the app.
 
 ## Installation
 
-1. **Java 21 installieren**  
-   Stelle sicher, dass auf deinem Rechner Java 21 installiert ist.
+1. **Java 17 installieren**  
+   Stelle sicher, dass auf deinem Rechner Java 17 installiert ist (Mindestversion für Gradle und die Firebase-Plugins; die CI baut mit Java 17).
 
 2. **Repository clonen**
    ```sh

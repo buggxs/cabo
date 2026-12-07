@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-# Install dependencies (requires Java 21 for Android builds)
+# Install dependencies (Android builds require Java 17, same as CI)
 fvm flutter pub get
 
 # Run the app
