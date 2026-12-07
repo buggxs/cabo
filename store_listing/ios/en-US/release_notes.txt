@@ -1,0 +1,6 @@
+Cabo Board is now available for iPhone:
+• Enter each round's points quickly, the app does the math and applies the rules
+• Rule variants such as Kamikaze and "Exactly 100"
+• Game history, rankings and stats
+• Publish games and follow them together via QR code
+• In English, German, Spanish, French and Polish

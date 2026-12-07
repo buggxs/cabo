@@ -1,0 +1,6 @@
+Cabo Board est maintenant disponible sur iPhone :
+• Saisis vite les points de chaque manche, l'app calcule et applique les règles
+• Variantes de règles comme Kamikaze et « Pile 100 »
+• Historique des parties, classement et statistiques
+• Publie tes parties et suivez-les ensemble avec un code QR
+• En français, anglais, allemand, espagnol et polonais
