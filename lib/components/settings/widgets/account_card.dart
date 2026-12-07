@@ -1,6 +1,7 @@
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
 import 'package:cabo/components/application/cubit/application_cubit.dart';
+import 'package:cabo/components/settings/widgets/account_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,11 +46,7 @@ class AccountCard extends StatelessWidget {
             const _AnonymousHint(),
           if (state.hasAccount) ...<Widget>[
             const SizedBox(height: 20),
-            OutlinedButton.icon(
-              onPressed: () => context.read<ApplicationCubit>().signOut(),
-              icon: Icon(Icons.logout, color: CaboTheme.m3Primary),
-              label: Text(context.l10n.accountCardSignOut),
-            ),
+            const AccountActions(),
           ],
         ],
       ),

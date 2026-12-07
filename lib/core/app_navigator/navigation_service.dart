@@ -16,7 +16,7 @@ class NavigationService with LoggerMixin {
   NavigatorState get _navigator => navigatorKey.currentState!;
 
   Future<T?> showAppDialog<T>({
-    required Dialog Function(BuildContext context) dialog,
+    required Widget Function(BuildContext context) dialog,
   }) {
     return showDialog<T>(
       context: navigatorKey.currentContext!,
