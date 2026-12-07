@@ -356,6 +356,24 @@ class AppLocalizationsEs extends AppLocalizations {
       'Escanea un código QR para unirte a una partida.';
 
   @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo no tiene permiso para usar la cámara.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Permite el acceso a la cámara para Cabo en los ajustes de tu dispositivo para escanear códigos QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Abrir ajustes';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'No hay ninguna cámara disponible en este dispositivo.';
+
+  @override
+  String get joinGameScreenScannerError => 'No se pudo iniciar la cámara.';
+
+  @override
   String get joinGameScreenGameFound => '¡Partida encontrada!';
 
   @override
@@ -622,10 +640,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hasWonText => 'ha ganado';
 
   @override
-  String get withPointsText => 'con';
+  String endGameWinnerPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'con $points puntos',
+      one: 'con 1 punto',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pointsText => 'puntos';
+  String endGameRankingPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get okButton => 'OK';

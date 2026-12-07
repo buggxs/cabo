@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
+import 'package:cabo/components/main_menu/widgets/scanner_error_view.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -70,11 +71,25 @@ class _CaboScannerWindowState extends State<CaboScannerWindow>
                   widget.onDetectPublicId(barcode.rawValue);
                 }
               },
+              errorBuilder:
+                  (BuildContext context, MobileScannerException error) =>
+                      ScannerErrorView(errorCode: error.errorCode),
             ),
-            _buildScannerOverlay(),
+            _buildOverlayWhileScanning(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildOverlayWhileScanning() {
+    return ValueListenableBuilder<MobileScannerState>(
+      valueListenable: controller,
+      child: _buildScannerOverlay(),
+      builder: (BuildContext context, MobileScannerState state, Widget? child) {
+        final bool hasError = state.error != null;
+        return hasError ? const SizedBox.shrink() : child!;
+      },
     );
   }
 

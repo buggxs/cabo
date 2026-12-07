@@ -740,6 +740,36 @@ abstract class AppLocalizations {
   /// **'Scan a QR code to join a game.'**
   String get joinGameScreenScanToJoin;
 
+  /// No description provided for @joinGameScreenCameraPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabo is not allowed to use the camera.'**
+  String get joinGameScreenCameraPermissionDenied;
+
+  /// No description provided for @joinGameScreenCameraPermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access for Cabo in your device settings to scan QR codes.'**
+  String get joinGameScreenCameraPermissionHint;
+
+  /// No description provided for @joinGameScreenOpenSettingsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get joinGameScreenOpenSettingsButton;
+
+  /// No description provided for @joinGameScreenNoCameraAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera is available on this device.'**
+  String get joinGameScreenNoCameraAvailable;
+
+  /// No description provided for @joinGameScreenScannerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not be started.'**
+  String get joinGameScreenScannerError;
+
   /// No description provided for @joinGameScreenGameFound.
   ///
   /// In en, this message translates to:
@@ -1232,17 +1262,17 @@ abstract class AppLocalizations {
   /// **'has won!'**
   String get hasWonText;
 
-  /// No description provided for @withPointsText.
+  /// No description provided for @endGameWinnerPoints.
   ///
   /// In en, this message translates to:
-  /// **'with'**
-  String get withPointsText;
+  /// **'{points, plural, =1{with 1 point} other{with {points} points}}'**
+  String endGameWinnerPoints(int points);
 
-  /// No description provided for @pointsText.
+  /// No description provided for @endGameRankingPoints.
   ///
   /// In en, this message translates to:
-  /// **'points'**
-  String get pointsText;
+  /// **'{points, plural, =1{1 point} other{{points} points}}'**
+  String endGameRankingPoints(int points);
 
   /// No description provided for @okButton.
   ///

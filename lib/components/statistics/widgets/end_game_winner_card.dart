@@ -39,7 +39,7 @@ class EndGameWinnerCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '${context.l10n.withPointsText} ${winner.totalPoints} ${context.l10n.pointsText}',
+            context.l10n.endGameWinnerPoints(winner.totalPoints),
             textAlign: TextAlign.center,
             style: CaboTheme.bodyMediumStyle.copyWith(
               color: CaboTheme.m3Primary,

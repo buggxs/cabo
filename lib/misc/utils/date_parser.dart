@@ -17,3 +17,9 @@ extension CaboDateParser on DateFormat {
     }
   }
 }
+
+extension CaboDayLabel on DateTime {
+  String toDayLabel(String localeName) {
+    return DateFormat.yMMMd(localeName).format(this);
+  }
+}

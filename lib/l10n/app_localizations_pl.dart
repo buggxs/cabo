@@ -352,6 +352,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zeskanuj kod QR, aby dołączyć do gry.';
 
   @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo nie ma dostępu do aparatu.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Zezwól aplikacji Cabo na dostęp do aparatu w ustawieniach urządzenia, aby skanować kody QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Otwórz ustawienia';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'Na tym urządzeniu nie ma dostępnego aparatu.';
+
+  @override
+  String get joinGameScreenScannerError => 'Nie udało się uruchomić aparatu.';
+
+  @override
   String get joinGameScreenGameFound => 'Znaleziono grę!';
 
   @override
@@ -616,10 +634,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hasWonText => 'wygrywa!';
 
   @override
-  String get withPointsText => 'z wynikiem';
+  String endGameWinnerPoints(int points) {
+    return 'z wynikiem $points pkt';
+  }
 
   @override
-  String get pointsText => 'pkt';
+  String endGameRankingPoints(int points) {
+    return '$points pkt';
+  }
 
   @override
   String get okButton => 'OK';
