@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cabo/domain/feedback/feedback_image_type.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 
@@ -38,12 +39,30 @@ class FeedbackService {
 
   // Returns the storage path instead of a download URL.
   Future<String> _uploadImage(String imageFilePath) async {
-    final String fileName = '${DateTime.now().toIso8601String()}.jpg';
+    final File imageFile = File(imageFilePath);
+    final FeedbackImageType imageType = await _detectImageType(imageFile);
+    final String fileName =
+        '${DateTime.now().toIso8601String()}.${imageType.fileExtension}';
     final Reference reference = _storage
         .ref()
         .child(imageFolder)
         .child(fileName);
-    await reference.putFile(File(imageFilePath));
+    await reference.putFile(
+      imageFile,
+      SettableMetadata(contentType: imageType.contentType),
+    );
     return reference.fullPath;
+  }
+
+  Future<FeedbackImageType> _detectImageType(File imageFile) async {
+    final List<int> header = await imageFile
+        .openRead(0, FeedbackImageType.headerLength)
+        .expand((List<int> chunk) => chunk)
+        .toList();
+    final FeedbackImageType? imageType = FeedbackImageType.fromHeader(header);
+    if (imageType == null) {
+      throw FormatException('Unsupported feedback image type', imageFile.path);
+    }
+    return imageType;
   }
 }
