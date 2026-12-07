@@ -10,6 +10,7 @@ import 'package:cabo/domain/application/auth_service.dart';
 import 'package:cabo/domain/application/deep_link_service.dart';
 import 'package:cabo/domain/application/local_application_repository.dart';
 import 'package:cabo/domain/application/local_design_repository.dart';
+import 'package:cabo/domain/feedback/feedback_service.dart';
 import 'package:cabo/domain/game/game_service.dart';
 import 'package:cabo/domain/game/local_game_repository.dart';
 import 'package:cabo/domain/game/public_game_service.dart';
@@ -33,6 +34,7 @@ void setup() {
     ..registerFactory<GameService>(() => LocalGameService())
     ..registerFactory<PublicGameService>(() => PublicGameService())
     ..registerFactory<AnnouncementRepository>(() => AnnouncementRepository())
+    ..registerFactory<FeedbackService>(() => FeedbackService())
     ..registerFactory<StatisticsDialogService>(() => StatisticsDialogService())
     ..registerFactory<AccountDialogService>(AccountDialogService.new)
     ..registerSingleton<NavigationService>(NavigationService())
