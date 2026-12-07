@@ -44,6 +44,11 @@ jobs:
       - run: cp .github/ci/google-services.ci.json android/app/google-services.json
         name: "Provide placeholder google-services.json"
 
+      # android/gradle.properties allows only 1.5 GB heap, which runs out on the
+      # runner; the user-level file takes precedence over the project setting.
+      - run: mkdir -p ~/.gradle && echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> ~/.gradle/gradle.properties
+        name: "Raise Gradle memory"
+
       # The NDK pinned in android/app/build.gradle ships with a license the
       # runner has not accepted yet; Gradle can only install it afterwards.
       - run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null

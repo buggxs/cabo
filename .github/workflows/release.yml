@@ -77,6 +77,11 @@ jobs:
             exit 1
           fi
 
+      # android/gradle.properties allows only 1.5 GB heap, which runs out on the
+      # runner; the user-level file takes precedence over the project setting.
+      - name: Raise Gradle memory
+        run: mkdir -p ~/.gradle && echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g" >> ~/.gradle/gradle.properties
+
       # The NDK pinned in android/app/build.gradle ships with a license the
       # runner has not accepted yet; Gradle can only install it afterwards.
       - name: Accept Android SDK licenses
