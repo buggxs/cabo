@@ -734,6 +734,54 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get accountCardSignOut;
 
+  /// No description provided for @accountCardDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountCardDeleteAccount;
+
+  /// No description provided for @deleteAccountDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get deleteAccountDialogTitle;
+
+  /// No description provided for @deleteAccountDialogText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all games you have published will be deleted permanently. Games saved locally stay on this device.'**
+  String get deleteAccountDialogText;
+
+  /// No description provided for @deleteAccountDialogConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get deleteAccountDialogConfirm;
+
+  /// No description provided for @deleteAccountSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get deleteAccountSuccess;
+
+  /// No description provided for @deleteAccountRequiresRecentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again and repeat the deletion.'**
+  String get deleteAccountRequiresRecentLogin;
+
+  /// No description provided for @deleteAccountNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Please try again later.'**
+  String get deleteAccountNoConnection;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account could not be deleted. Please try again later.'**
+  String get deleteAccountFailed;
+
   /// No description provided for @joinGameScreenScanToJoin.
   ///
   /// In en, this message translates to:

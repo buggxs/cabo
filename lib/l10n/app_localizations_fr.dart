@@ -351,6 +351,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountCardSignOut => 'Se déconnecter';
 
   @override
+  String get accountCardDeleteAccount => 'Supprimer le compte';
+
+  @override
+  String get deleteAccountDialogTitle => 'Supprimer le compte ?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Ton compte et toutes les parties que tu as publiées seront supprimés définitivement. Les parties enregistrées localement restent sur cet appareil.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Supprimer définitivement';
+
+  @override
+  String get deleteAccountSuccess => 'Ton compte a été supprimé.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Reconnecte-toi et recommence la suppression.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Pas de connexion. Réessaie plus tard.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Ton compte n\'a pas pu être supprimé. Réessaie plus tard.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Scanne un code QR pour rejoindre une partie.';
 

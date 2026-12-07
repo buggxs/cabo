@@ -348,6 +348,34 @@ class AppLocalizationsPl extends AppLocalizations {
   String get accountCardSignOut => 'Wyloguj się';
 
   @override
+  String get accountCardDeleteAccount => 'Usuń konto';
+
+  @override
+  String get deleteAccountDialogTitle => 'Usunąć konto?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Twoje konto i wszystkie opublikowane przez Ciebie gry zostaną trwale usunięte. Gry zapisane lokalnie pozostaną na tym urządzeniu.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Usuń na zawsze';
+
+  @override
+  String get deleteAccountSuccess => 'Twoje konto zostało usunięte.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Zaloguj się ponownie i powtórz usuwanie.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Brak połączenia. Spróbuj ponownie później.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Nie udało się usunąć konta. Spróbuj ponownie później.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Zeskanuj kod QR, aby dołączyć do gry.';
 

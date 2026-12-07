@@ -111,6 +111,14 @@
   "accountCardVerified": "E-mail confirmed",
   "accountCardUnverified": "E-mail not confirmed yet",
   "accountCardSignOut": "Sign out",
+  "accountCardDeleteAccount": "Delete account",
+  "deleteAccountDialogTitle": "Delete account?",
+  "deleteAccountDialogText": "Your account and all games you have published will be deleted permanently. Games saved locally stay on this device.",
+  "deleteAccountDialogConfirm": "Delete permanently",
+  "deleteAccountSuccess": "Your account has been deleted.",
+  "deleteAccountRequiresRecentLogin": "Please sign in again and repeat the deletion.",
+  "deleteAccountNoConnection": "No connection. Please try again later.",
+  "deleteAccountFailed": "Your account could not be deleted. Please try again later.",
   "@verifyEmailDescription": {
     "placeholders": {
       "email": {

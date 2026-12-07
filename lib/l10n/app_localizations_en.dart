@@ -347,6 +347,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCardSignOut => 'Sign out';
 
   @override
+  String get accountCardDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete account?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Your account and all games you have published will be deleted permanently. Games saved locally stay on this device.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Delete permanently';
+
+  @override
+  String get deleteAccountSuccess => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Please sign in again and repeat the deletion.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'No connection. Please try again later.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Your account could not be deleted. Please try again later.';
+
+  @override
   String get joinGameScreenScanToJoin => 'Scan a QR code to join a game.';
 
   @override
