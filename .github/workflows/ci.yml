@@ -39,5 +39,10 @@ jobs:
       - run: flutter test
         name: "Run tests"
 
+      # The real google-services.json is not in the repository. This placeholder
+      # with fake values only lets the Gradle plugin pass for the CI debug build.
+      - run: cp .github/ci/google-services.ci.json android/app/google-services.json
+        name: "Provide placeholder google-services.json"
+
       - run: flutter build apk --debug
         name: "Build Android debug APK"
