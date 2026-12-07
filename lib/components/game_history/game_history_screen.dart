@@ -205,9 +205,7 @@ class _GameHistoryScreenContent extends StatelessWidget {
       final DateTime? date = game.startedAt == null
           ? null
           : DateFormat().parseCaboDateString(game.startedAt!);
-      final String key = date == null
-          ? ''
-          : DateFormat('dd. MMM yyyy').format(date);
+      final String key = date?.toDayLabel(context.l10n.localeName) ?? '';
       grouped.putIfAbsent(key, () => <Game>[]).add(game);
     }
 
