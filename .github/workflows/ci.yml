@@ -44,5 +44,10 @@ jobs:
       - run: cp .github/ci/google-services.ci.json android/app/google-services.json
         name: "Provide placeholder google-services.json"
 
+      # The NDK pinned in android/app/build.gradle ships with a license the
+      # runner has not accepted yet; Gradle can only install it afterwards.
+      - run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+        name: "Accept Android SDK licenses"
+
       - run: flutter build apk --debug
         name: "Build Android debug APK"

@@ -77,6 +77,11 @@ jobs:
             exit 1
           fi
 
+      # The NDK pinned in android/app/build.gradle ships with a license the
+      # runner has not accepted yet; Gradle can only install it afterwards.
+      - name: Accept Android SDK licenses
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+
       - name: Build Android App Bundle
         run: flutter build appbundle --release
 
