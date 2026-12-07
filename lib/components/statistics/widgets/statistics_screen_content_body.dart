@@ -17,18 +17,6 @@ class StatisticsScreenContentBody extends StatelessWidget {
     final StatisticsCubit cubit = context.watch<StatisticsCubit>();
     final StatisticsState state = cubit.state;
 
-    final String? dealerName = state.game?.currentDealerName;
-
-    final List<TitleCell> titleCells = state.players
-        .map(
-          (Player player) => TitleCell(
-            player: player,
-            isDealer: player.name == dealerName,
-            isLastColumn: player == state.players.last,
-          ),
-        )
-        .toList();
-
     return SafeArea(
       top: false,
       child: Padding(
@@ -71,10 +59,12 @@ class StatisticsScreenContentBody extends StatelessWidget {
                 ),
                 child: (state.players.isEmpty)
                     ? Center(child: Text(context.l10n.statsScreenNoPlayers))
-                    : CaboDataTable(
-                        titleCells: titleCells,
-                        rounds: _buildRounds(state.players, cubit),
-                        cubit: cubit,
+                    : LayoutBuilder(
+                        builder:
+                            (
+                              BuildContext context,
+                              BoxConstraints constraints,
+                            ) => _buildTable(cubit, constraints.maxWidth),
                       ),
               ),
             ),
@@ -84,7 +74,40 @@ class StatisticsScreenContentBody extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildRounds(List<Player> players, StatisticsCubit cubit) {
+  Widget _buildTable(StatisticsCubit cubit, double availableWidth) {
+    final List<Player> players = cubit.state.players;
+    final double cellWidth = CaboDataTable.columnWidth(
+      availableWidth: availableWidth,
+      columnCount: players.length,
+    );
+
+    return CaboDataTable(
+      titleCells: _buildTitleCells(cubit.state, cellWidth),
+      rounds: _buildRounds(players, cubit, cellWidth),
+      cubit: cubit,
+    );
+  }
+
+  List<TitleCell> _buildTitleCells(StatisticsState state, double cellWidth) {
+    final String? dealerName = state.game?.currentDealerName;
+
+    return state.players
+        .map(
+          (Player player) => TitleCell(
+            player: player,
+            isDealer: player.name == dealerName,
+            isLastColumn: player == state.players.last,
+            width: cellWidth,
+          ),
+        )
+        .toList();
+  }
+
+  List<Widget> _buildRounds(
+    List<Player> players,
+    StatisticsCubit cubit,
+    double cellWidth,
+  ) {
     final int lastIndex = players.first.rounds.length - 1;
 
     return <Widget>[
@@ -93,6 +116,7 @@ class StatisticsScreenContentBody extends StatelessWidget {
           rounds: players.map((Player player) => player.rounds[i]).toList(),
           isLastRound: i == lastIndex,
           onTap: () => cubit.closeRound(index: lastIndex),
+          cellWidth: cellWidth,
         ),
     ];
   }

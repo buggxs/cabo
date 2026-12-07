@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
+import 'package:cabo/common/presentation/widgets/scroll_edge_fade.dart';
 import 'package:cabo/components/statistics/cubit/statistics_cubit.dart';
 import 'package:cabo/components/statistics/widgets/title_cell.dart';
 import 'package:cabo/core/app_service_locator.dart';
@@ -18,6 +19,21 @@ class CaboDataTable extends StatefulWidget {
   final List<TitleCell> titleCells;
   final List<Widget> rounds;
   final StatisticsCubit cubit;
+
+  /// Width of one player column: the columns share [availableWidth] evenly
+  /// but never get narrower than [CaboTheme.minCellWidth].
+  static double columnWidth({
+    required double availableWidth,
+    required int columnCount,
+  }) {
+    if (columnCount < 1) {
+      return CaboTheme.minCellWidth;
+    }
+    final double sharedWidth = availableWidth / columnCount;
+    return sharedWidth < CaboTheme.minCellWidth
+        ? CaboTheme.minCellWidth
+        : sharedWidth;
+  }
 
   @override
   State<CaboDataTable> createState() => _CaboDataTableState();
@@ -38,32 +54,37 @@ class _CaboDataTableState extends State<CaboDataTable>
   Widget build(BuildContext context) {
     return Stack(
       children: <Widget>[
-        SingleChildScrollView(
-          controller: _horizontal,
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              // Sticky header
-              Material(
-                elevation: _vertical.hasClients && _vertical.offset > 0 ? 2 : 0,
-                color: CaboTheme.surfaceContainerHigh,
-                child: Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: widget.titleCells,
-                ),
-              ),
-              // Scrollable content
-              Flexible(
-                child: SingleChildScrollView(
-                  controller: _vertical,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: widget.rounds,
+        ScrollEdgeFade(
+          axis: Axis.horizontal,
+          child: SingleChildScrollView(
+            controller: _horizontal,
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                // Sticky header
+                Material(
+                  elevation: _vertical.hasClients && _vertical.offset > 0
+                      ? 2
+                      : 0,
+                  color: CaboTheme.surfaceContainerHigh,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    children: widget.titleCells,
                   ),
                 ),
-              ),
-            ],
+                // Scrollable content
+                Flexible(
+                  child: SingleChildScrollView(
+                    controller: _vertical,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: widget.rounds,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],

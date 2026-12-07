@@ -12,11 +12,13 @@ class RoundRow extends StatelessWidget {
     required this.rounds,
     this.isLastRound = false,
     this.onTap,
+    this.cellWidth = CaboTheme.minCellWidth,
   });
 
   final List<Round> rounds;
   final bool isLastRound;
   final VoidCallback? onTap;
+  final double cellWidth;
 
   bool get _isKamikazeRound =>
       rounds.isNotEmpty && rounds.first.isKamikazeRound;
@@ -32,6 +34,7 @@ class RoundRow extends StatelessWidget {
             CaboDataCell(
               round: rounds[i],
               isLastColumn: i == rounds.length - 1,
+              width: cellWidth,
             ),
         ],
       ),
