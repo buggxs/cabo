@@ -20,6 +20,9 @@ class FeedbackCard extends StatefulWidget {
 class _FeedbackCardState extends State<FeedbackCard> {
   static const int _maxFeedbackLength = 350;
 
+  // Keeps a typical camera photo well below the 5 MB storage limit.
+  static const double _maxImageDimension = 1920;
+
   // Simple e-mail check: local part @ domain . TLD.
   static final RegExp _emailRegExp = RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
 
@@ -40,6 +43,8 @@ class _FeedbackCardState extends State<FeedbackCard> {
   Future<void> _pickImage() async {
     final XFile? selectedImage = await _picker.pickImage(
       source: ImageSource.gallery,
+      maxWidth: _maxImageDimension,
+      maxHeight: _maxImageDimension,
       imageQuality: 80, // Compresses the image a bit for faster uploads.
     );
 

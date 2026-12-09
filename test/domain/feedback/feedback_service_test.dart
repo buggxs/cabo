@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cabo/domain/feedback/feedback_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -39,8 +40,10 @@ void main() {
   late MockReference folderReference;
   late MockReference fileReference;
   late FeedbackService service;
+  late Directory tempDirectory;
 
   setUp(() {
+    tempDirectory = Directory.systemTemp.createTempSync('feedback_test');
     firestore = MockFirebaseFirestore();
     storage = MockFirebaseStorage();
     collection = MockCollectionReference();
@@ -55,6 +58,25 @@ void main() {
     when(fileReference.fullPath).thenReturn(storedImagePath);
     service = FeedbackService(firestore: firestore, storage: storage);
   });
+
+  tearDown(() => tempDirectory.deleteSync(recursive: true));
+
+  // image_picker on Android re-encodes resized images but keeps the original
+  // extension, so the file name deliberately does not match the content.
+  String writePngWithJpgExtension() {
+    final File file = File('${tempDirectory.path}/screenshot.jpg');
+    file.writeAsBytesSync(<int>[
+      0x89,
+      0x50,
+      0x4E,
+      0x47,
+      0x0D,
+      0x0A,
+      0x1A,
+      0x0A,
+    ]);
+    return file.path;
+  }
 
   Map<String, dynamic> capturedDocument() =>
       verify(collection.add(captureAny)).captured.single
@@ -80,27 +102,35 @@ void main() {
     },
   );
 
-  test('uploads the image as jpg and stores its storage path', () async {
-    when(fileReference.putFile(any)).thenAnswer(
-      (_) => _FakeUploadTask(Future<TaskSnapshot>.value(MockTaskSnapshot())),
-    );
+  test(
+    'uploads the image with the content type and extension of its content',
+    () async {
+      when(fileReference.putFile(any, any)).thenAnswer(
+        (_) => _FakeUploadTask(Future<TaskSnapshot>.value(MockTaskSnapshot())),
+      );
 
-    await service.sendFeedback(
-      text: 'Bug',
-      email: '',
-      imageFilePath: '/tmp/screenshot.jpg',
-    );
+      await service.sendFeedback(
+        text: 'Bug',
+        email: '',
+        imageFilePath: writePngWithJpgExtension(),
+      );
 
-    final String fileName =
-        verify(folderReference.child(captureAny)).captured.single as String;
-    expect(fileName, endsWith('.jpg'));
-    final Map<String, dynamic> document = capturedDocument();
-    expect(document['imagePath'], storedImagePath);
-    expect(document['email'], isNull);
-  });
+      final String fileName =
+          verify(folderReference.child(captureAny)).captured.single as String;
+      expect(fileName, matches(RegExp(r'^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$')));
+      expect(fileName, endsWith('.png'));
+      final SettableMetadata metadata =
+          verify(fileReference.putFile(any, captureAny)).captured.single
+              as SettableMetadata;
+      expect(metadata.contentType, 'image/png');
+      final Map<String, dynamic> document = capturedDocument();
+      expect(document['imagePath'], storedImagePath);
+      expect(document['email'], isNull);
+    },
+  );
 
   test('does not store the feedback when the upload fails', () async {
-    when(fileReference.putFile(any)).thenAnswer(
+    when(fileReference.putFile(any, any)).thenAnswer(
       (_) => _FakeUploadTask(
         Future<TaskSnapshot>.error(
           FirebaseException(plugin: 'firebase_storage', code: 'unauthorized'),
@@ -112,7 +142,7 @@ void main() {
       service.sendFeedback(
         text: 'Bug',
         email: '',
-        imageFilePath: '/tmp/screenshot.jpg',
+        imageFilePath: writePngWithJpgExtension(),
       ),
       throwsA(isA<FirebaseException>()),
     );
