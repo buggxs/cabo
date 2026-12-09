@@ -205,10 +205,12 @@ class MockNavigationService extends _i1.Mock implements _i12.NavigationService {
   @override
   _i9.Future<T?> showAppModalBottomSheet<T>({
     required _i4.WidgetBuilder? builder,
+    bool? shouldAvoidStatusBar = false,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#showAppModalBottomSheet, [], {
               #builder: builder,
+              #shouldAvoidStatusBar: shouldAvoidStatusBar,
             }),
             returnValue: _i9.Future<T?>.value(),
             returnValueForMissingStub: _i9.Future<T?>.value(),

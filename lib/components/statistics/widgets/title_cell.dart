@@ -9,11 +9,13 @@ class TitleCell extends StatelessWidget {
     required this.player,
     this.isDealer = false,
     this.isLastColumn = false,
+    this.width = CaboTheme.minCellWidth,
   });
 
   final Player player;
   final bool isDealer;
   final bool isLastColumn;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class TitleCell extends StatelessWidget {
           bottom: BorderSide(color: CaboTheme.outlineVariant),
         ),
       ),
-      width: CaboTheme.cellWidth,
+      width: width,
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -51,7 +53,8 @@ class TitleCell extends StatelessWidget {
                       fontSize: 16,
                       color: nameColor,
                     ),
-                    maxLines: 2,
+                    maxLines: 1,
+                    minFontSize: 12,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -74,11 +77,15 @@ class TitleCell extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
-        AutoSizeText(
-          '#${player.place ?? '-'}',
-          style: CaboTheme.labelLargeStyle.copyWith(
-            fontSize: 20,
-            color: _getPlacementColor(player.place),
+        // Shrinks with large system text, the circle keeps its size.
+        Flexible(
+          child: AutoSizeText(
+            '#${player.place ?? '-'}',
+            maxLines: 1,
+            style: CaboTheme.labelLargeStyle.copyWith(
+              fontSize: 20,
+              color: _getPlacementColor(player.place),
+            ),
           ),
         ),
         Container(

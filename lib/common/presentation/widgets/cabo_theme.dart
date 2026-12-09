@@ -46,6 +46,8 @@ class CaboTheme {
   static const Color onImage = Color(0xFFFFFFFF);
   static const Color iconBadgeOverlay = Color(0x33FFFFFF);
   static const Color scanLineFade = Color(0x00F28C38);
+  // Only the alpha channel of a fade mask is used.
+  static const Color edgeFadeMask = Color(0xFF000000);
 
   // ---------------------------------------------------------------------------
   // Surfaces whose tone has no matching palette role in the modern design.
@@ -57,7 +59,11 @@ class CaboTheme {
   static Color get entryFieldSurface =>
       isClassic ? surfaceContainer : const Color(0xFFF0EBE3);
 
-  static const double cellWidth = 130;
+  // Columns of the score table share the available width but never get
+  // narrower than this; below it the table scrolls horizontally. Fits the
+  // place ("#6") next to the total points circle and three players on a
+  // 390 pt wide phone, four where the width allows it.
+  static const double minCellWidth = 86;
 
   // ---------------------------------------------------------------------------
   // Color tokens, resolved for the active design.
