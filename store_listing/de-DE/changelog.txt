@@ -1,4 +1,5 @@
-• Neu: Die App gibt es jetzt auch auf Spanisch, Französisch und Polnisch
-• Neu: Symbole für Kamikaze- und „Exakt 100“-Runden
-• Fix: Die Mischanzeige stand immer auf Platz 1
-• Fix: Regeln können während des Spiels geändert werden
+• Neu: Konto löschen in den Einstellungen
+• Besser: Punkte-Eingabe, Spieltabelle und Hauptmenü passen auf kleinere Bildschirme
+• Besser: verständlichere Hinweise beim Scannen eines QR-Codes
+• Fix: Feedback mit Bild kommt zuverlässig an, auch große Fotos
+• Fix: kein Absturz mehr, wenn man beim Senden von Feedback den Bildschirm verlässt

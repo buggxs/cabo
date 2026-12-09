@@ -1,4 +1,5 @@
-• Nouveau : l'app est disponible en espagnol, français et polonais
-• Nouveau : icônes pour les manches Kamikaze et « Pile 100 »
-• Corrigé : le donneur était toujours affiché en première position
-• Corrigé : les règles peuvent être modifiées en cours de partie
+• Nouveau : supprime ton compte dans les paramètres
+• Amélioré : la saisie des points, le tableau et le menu principal s'adaptent aux petits écrans
+• Amélioré : messages plus clairs lors du scan d'un code QR
+• Corrigé : les retours avec image arrivent de façon fiable, même les grandes photos
+• Corrigé : plus de plantage en quittant l'écran pendant l'envoi d'un retour
