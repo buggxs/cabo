@@ -33,19 +33,19 @@ Hinweise zu den Feldern:
 ## Name und Marke
 
 „CABO“ ist ein verlegtes Kartenspiel (Risiko „Name und Marke“, `konzepte/ios-vorbereitung.md`). Darum:
-- Name immer „Cabo Board“ plus beschreibender Zusatz (Punkteblock, Score Keeper, Marcador …), nicht „Cabo“ allein.
-- Der Untertitel sagt in jeder Sprache „inoffiziell“.
+- Name in allen Sprachen „Cabo Board“ (Owner-Entscheidung 2026-12-10, so ist der Eintrag in App Store Connect angelegt), nie „Cabo“ allein.
+- Der Untertitel sagt in jeder Sprache „inoffiziell“ und trägt den beschreibenden Teil (Punktezähler, scorepad, marcador …).
 - Die Beschreibung endet mit einem Hinweis: inoffizieller Punkteblock, kein Kartenspiel, keine Verbindung zu Verlag oder Rechteinhabern, das Kartenspiel selbst wird gebraucht.
 
 | Sprache | Name | Untertitel |
 |---|---|---|
-| de-DE | Cabo Board: Punkteblock | Inoffizieller Punktezähler |
-| en-US | Cabo Board: Score Keeper | Unofficial scorepad for Cabo |
-| es-ES | Cabo Board: Marcador | Marcador no oficial para Cabo |
-| fr-FR | Cabo Board : feuille de score | Compteur non officiel de Cabo |
-| pl | Cabo Board: licznik punktów | Nieoficjalny notes do Cabo |
+| de-DE | Cabo Board | Inoffizieller Punktezähler |
+| en-US | Cabo Board | Unofficial scorepad for Cabo |
+| es-ES | Cabo Board | Marcador no oficial para Cabo |
+| fr-FR | Cabo Board | Compteur non officiel de Cabo |
+| pl | Cabo Board | Nieoficjalny notes do Cabo |
 
-Ob der Name im App Store frei ist, zeigt erst App Store Connect beim Anlegen des App-Eintrags. Der Anzeigename unter dem Icon bleibt „Cabo Board“ (`CFBundleDisplayName`).
+Der App-Eintrag in App Store Connect ist unter diesem Namen angelegt. Der Anzeigename unter dem Icon bleibt „Cabo Board“ (`CFBundleDisplayName`).
 
 ## Datenschutz-Angaben („App Privacy“) – Entwurf
 
