@@ -114,16 +114,28 @@ Vor dem Einreichen gegen die fertige App prüfen (Menübezeichnungen nach CAB-00
 
 ## Screenshots
 
-**Folgen später in diesem PR**, sobald die letzten iOS-Fixes auf `main` sind.
+Stand 2026-12-10, aufgenommen mit App-Version 2.4.0 (`main`) im Simulator **iPhone 17 Pro Max** (iOS 26.5), Format iPhone 6,9 Zoll, 1320 × 2868 px, Hochformat, PNG ohne Alphakanal, ohne Debug-Banner, Statusleiste einheitlich (9:41, volle Akku- und Netzanzeige), Design „Modern“ (Standard).
 
-- Format: iPhone 6,9 Zoll (1320 × 2868 px, Hochformat), aus dem Simulator (iPhone 17 Pro Max oder gleichwertig), ohne Debug-Banner.
-- Mindestens 4 je Sprache, Ablage `store_listing/ios/<locale>/screenshots/`.
-- Vorgesehene Motive: (1) Spiel mit Punkten mehrerer Runden, (2) Punkte-Eingabe, (3) Rangliste am Spielende, (4) Spiel veröffentlichen mit QR-Code, (5) Regelvarianten, optional (6) Spielhistorie.
-- Keine Testdaten echter Personen; Spielernamen frei erfunden.
+Ablage je Sprache unter `<locale>/screenshots/`, in App Store Connect in dieser Reihenfolge hochladen:
+
+| Datei | Motiv |
+|---|---|
+| `01_game.png` | Laufendes Spiel: 4 Spieler, 5 Runden mit Punkten, Zwischenstand |
+| `02_points_entry.png` | Punkte-Eingabe nach einer Runde (Ziffernblock, Spieler, der die Runde beendet hat) |
+| `03_ranking.png` | Spielende mit Sieger und Rangliste |
+| `04_rule_variants.png` | Regelvarianten (Punktegrenze, Kamikaze, Rundengewinner 0, Exakt 100) |
+| `05_game_history.png` | Spielverlauf mit Statistik |
+
+Spielernamen sind frei erfunden und je Sprache gewählt (de: Anna, Lukas, Marie, Felix; en: Emma, Jack, Olivia, Noah; es: Lucia, Pablo, Carmen, Diego; fr: Elise, Louis, Chloe, Hugo; pl: Kasia, Tomek, Ola, Marek). Alle Spiele wurden nur lokal geführt, nichts wurde veröffentlicht. Auf einigen Aufnahmen (Punkte-Eingabe, teils Spiel und Rangliste) ist die Dynamic Island als schwarze Pille sichtbar, wie auf dem echten Gerät.
+
+Fehlt bewusst:
+- **Spiel veröffentlichen mit QR-Code.** Braucht ein Konto mit bestätigter E-Mail (Testkonto OWN-002). Nachreichen, sobald das Testkonto existiert.
+- **Über die App / Feedback.** Nicht aufgenommen, damit kein Feedback versehentlich in die Produktion gesendet wird.
+- iPad-Screenshots: nicht nötig, die App ist nur für iPhone gebaut (`TARGETED_DEVICE_FAMILY = 1`).
 
 ## Muss der Owner freigeben
 
-1. **Name und Untertitel** je Sprache (Marken-Risiko, Verfügbarkeit des Namens).
+1. **Untertitel** je Sprache (Marken-Risiko). Der Name „Cabo Board“ ist entschieden (2026-12-10).
 2. **Datenschutz-Angaben** (Tabelle oben und die fünf offenen Punkte).
 3. **Datenschutzerklärung der App** (Rechtstext): fehlt noch, Entwurf und Veröffentlichung unter einer festen URL; ohne sie keine Einreichung.
 4. **Support-URL** und Ergänzung der Projektseite (App-Store-Link, Kontakt).
