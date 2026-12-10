@@ -218,6 +218,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Seguro y rápido. Nunca compartimos tus datos personales.';
 
   @override
+  String get authScreenSignInWithApple => 'Iniciar sesión con Apple';
+
+  @override
   String get authScreenSignInWithGoogle => 'Iniciar sesión con Google';
 
   @override

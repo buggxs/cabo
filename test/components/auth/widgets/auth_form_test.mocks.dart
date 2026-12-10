@@ -244,6 +244,19 @@ class MockAuthService extends _i1.Mock implements _i4.AuthService {
           as _i5.Future<_i4.AuthOutcome>);
 
   @override
+  _i5.Future<_i4.AuthOutcome> signInWithApple() =>
+      (super.noSuchMethod(
+            Invocation.method(#signInWithApple, []),
+            returnValue: _i5.Future<_i4.AuthOutcome>.value(
+              _FakeAuthOutcome_2(this, Invocation.method(#signInWithApple, [])),
+            ),
+            returnValueForMissingStub: _i5.Future<_i4.AuthOutcome>.value(
+              _FakeAuthOutcome_2(this, Invocation.method(#signInWithApple, [])),
+            ),
+          )
+          as _i5.Future<_i4.AuthOutcome>);
+
+  @override
   _i5.Future<_i4.AuthOutcome> registerWithEmail({
     required String? email,
     required String? password,

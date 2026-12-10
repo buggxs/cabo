@@ -494,6 +494,12 @@ abstract class AppLocalizations {
   /// **'Safe and fast. We never share your private data.'**
   String get authScreenSignInPrivacyHint;
 
+  /// No description provided for @authScreenSignInWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get authScreenSignInWithApple;
+
   /// No description provided for @authScreenSignInWithGoogle.
   ///
   /// In en, this message translates to:

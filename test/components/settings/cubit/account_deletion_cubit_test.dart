@@ -104,6 +104,23 @@ void main() {
     );
 
     blocTest<AccountDeletionCubit, AccountDeletionState>(
+      'returns to idle without deleting when the Apple prompt is closed',
+      setUp: () => when(
+        authService.checkRecentSignIn(),
+      ).thenAnswer((_) async => const AuthOutcome.failure(AuthError.cancelled)),
+      build: buildCubit,
+      act: (AccountDeletionCubit cubit) => cubit.deleteAccount(),
+      expect: () => const <AccountDeletionState>[
+        AccountDeletionState(status: AccountDeletionStatus.deleting),
+        AccountDeletionState(),
+      ],
+      verify: (_) {
+        verifyNever(publicGameService.deleteGamesOwnedBy(any));
+        verifyNever(authService.signOut());
+      },
+    );
+
+    blocTest<AccountDeletionCubit, AccountDeletionState>(
       'keeps the account when deleting the games fails offline',
       setUp: () => when(
         publicGameService.deleteGamesOwnedBy(uid),

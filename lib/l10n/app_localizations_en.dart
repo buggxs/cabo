@@ -217,6 +217,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Safe and fast. We never share your private data.';
 
   @override
+  String get authScreenSignInWithApple => 'Sign in with Apple';
+
+  @override
   String get authScreenSignInWithGoogle => 'Log in with Google';
 
   @override

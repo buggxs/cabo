@@ -64,6 +64,7 @@
   "authScreenSignInHeadline": "¿Listo para tu próxima aventura?",
   "authScreenSignInToPublish": "Regístrate para publicar tu partida.",
   "authScreenSignInPrivacyHint": "Seguro y rápido. Nunca compartimos tus datos personales.",
+  "authScreenSignInWithApple": "Iniciar sesión con Apple",
   "authScreenSignInWithGoogle": "Iniciar sesión con Google",
   "authScreenSignInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
   "authScreenSignInWithEmail": "Iniciar sesión/registrarse con e-mail",

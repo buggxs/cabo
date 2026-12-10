@@ -71,6 +71,7 @@
   "authScreenSignInHeadline": "Ready for your next adventure?",
   "authScreenSignInToPublish": "Sign up to publish your game.",
   "authScreenSignInPrivacyHint": "Safe and fast. We never share your private data.",
+  "authScreenSignInWithApple": "Sign in with Apple",
   "authScreenSignInWithGoogle": "Log in with Google",
   "authScreenSignInFailed": "Sign in failed. Please try again.",
   "authScreenSignInWithEmail": "Log in/register with e-mail",
