@@ -499,9 +499,8 @@ void main() {
 
       expect(outcome.error, AuthError.requiresRecentLogin);
     });
-    test('revokes the Apple token with a fresh code before deleting', () async {
-      // Apple accounts confirm again right before the deletion, because only
-      // that yields the authorization code needed to revoke the token.
+
+    void stubAppleReauthentication() {
       final MockUserInfo appleInfo = MockUserInfo();
       final MockitoUserCredential credential = MockitoUserCredential();
       final MockAdditionalUserInfo additionalInfo = MockAdditionalUserInfo();
@@ -512,6 +511,12 @@ void main() {
       ).thenAnswer((_) async => credential);
       when(credential.additionalUserInfo).thenReturn(additionalInfo);
       when(additionalInfo.authorizationCode).thenReturn('fresh-code');
+    }
+
+    test('revokes the Apple token with a fresh code before deleting', () async {
+      // Apple accounts confirm again right before the deletion, because only
+      // that yields the authorization code needed to revoke the token.
+      stubAppleReauthentication();
 
       final AuthOutcome check = await service.checkRecentSignIn();
       final AuthOutcome deletion = await service.deleteAccount();
@@ -523,5 +528,23 @@ void main() {
         user.delete(),
       ]);
     });
+
+    test(
+      'deletes the account even when revoking the Apple token fails',
+      () async {
+        // Without the Apple key in Firebase the revocation always fails; the
+        // account must still be deleted.
+        stubAppleReauthentication();
+        when(
+          auth.revokeTokenWithAuthorizationCode(any),
+        ).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
+
+        await service.checkRecentSignIn();
+        final AuthOutcome deletion = await service.deleteAccount();
+
+        expect(deletion.isSuccess, isTrue);
+        verify(user.delete()).called(1);
+      },
+    );
   });
 }
