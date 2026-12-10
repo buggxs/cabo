@@ -347,7 +347,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCardSignOut => 'Sign out';
 
   @override
+  String get accountCardDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete account?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Your account and all games you have published will be deleted permanently. Games saved locally stay on this device.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Delete permanently';
+
+  @override
+  String get deleteAccountSuccess => 'Your account has been deleted.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Please sign in again and repeat the deletion.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'No connection. Please try again later.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Your account could not be deleted. Please try again later.';
+
+  @override
   String get joinGameScreenScanToJoin => 'Scan a QR code to join a game.';
+
+  @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo is not allowed to use the camera.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Allow camera access for Cabo in your device settings to scan QR codes.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Open settings';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'No camera is available on this device.';
+
+  @override
+  String get joinGameScreenScannerError => 'The camera could not be started.';
 
   @override
   String get joinGameScreenGameFound => 'Game found!';
@@ -615,10 +661,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hasWonText => 'has won!';
 
   @override
-  String get withPointsText => 'with';
+  String endGameWinnerPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'with $points points',
+      one: 'with 1 point',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pointsText => 'points';
+  String endGameRankingPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get okButton => 'OK';

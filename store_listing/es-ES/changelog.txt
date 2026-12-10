@@ -1,4 +1,5 @@
-• Nuevo: la app ya está disponible en español, francés y polaco
-• Nuevo: iconos para las rondas Kamikaze y «Exactamente 100»
-• Corregido: el indicador de quién reparte estaba siempre en la primera posición
-• Corregido: las reglas se pueden cambiar durante la partida
+• Nuevo: elimina tu cuenta desde los ajustes
+• Mejorado: la introducción de puntos, la tabla y el menú principal se adaptan a pantallas pequeñas
+• Mejorado: avisos más claros al escanear un código QR
+• Corregido: los comentarios con imagen llegan de forma fiable, también fotos grandes
+• Corregido: la app ya no se cierra al salir de la pantalla mientras se envía un comentario

@@ -348,8 +348,54 @@ class AppLocalizationsPl extends AppLocalizations {
   String get accountCardSignOut => 'Wyloguj się';
 
   @override
+  String get accountCardDeleteAccount => 'Usuń konto';
+
+  @override
+  String get deleteAccountDialogTitle => 'Usunąć konto?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Twoje konto i wszystkie opublikowane przez Ciebie gry zostaną trwale usunięte. Gry zapisane lokalnie pozostaną na tym urządzeniu.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Usuń na zawsze';
+
+  @override
+  String get deleteAccountSuccess => 'Twoje konto zostało usunięte.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Zaloguj się ponownie i powtórz usuwanie.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Brak połączenia. Spróbuj ponownie później.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Nie udało się usunąć konta. Spróbuj ponownie później.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Zeskanuj kod QR, aby dołączyć do gry.';
+
+  @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo nie ma dostępu do aparatu.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Zezwól aplikacji Cabo na dostęp do aparatu w ustawieniach urządzenia, aby skanować kody QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Otwórz ustawienia';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'Na tym urządzeniu nie ma dostępnego aparatu.';
+
+  @override
+  String get joinGameScreenScannerError => 'Nie udało się uruchomić aparatu.';
 
   @override
   String get joinGameScreenGameFound => 'Znaleziono grę!';
@@ -616,10 +662,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get hasWonText => 'wygrywa!';
 
   @override
-  String get withPointsText => 'z wynikiem';
+  String endGameWinnerPoints(int points) {
+    return 'z wynikiem $points pkt';
+  }
 
   @override
-  String get pointsText => 'pkt';
+  String endGameRankingPoints(int points) {
+    return '$points pkt';
+  }
 
   @override
   String get okButton => 'OK';

@@ -10,10 +10,12 @@ class CaboDataCell extends StatelessWidget {
     super.key,
     required this.round,
     this.isLastColumn = false,
+    this.width = CaboTheme.minCellWidth,
   });
 
   final Round round;
   final bool isLastColumn;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class CaboDataCell extends StatelessWidget {
                 ),
         ),
       ),
-      width: CaboTheme.cellWidth,
+      width: width,
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
       // Mehrere Badges in einer Zelle dürfen nicht überlaufen.
       child: FittedBox(

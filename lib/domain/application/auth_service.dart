@@ -18,6 +18,7 @@ enum AuthError {
   invalidEmail,
   tooManyRequests,
   network,
+  requiresRecentLogin,
   cancelled,
   unknown,
 }
@@ -47,6 +48,10 @@ class AuthService with LoggerMixin {
        _functionsOverride = functions;
 
   static const String _functionsRegion = 'europe-west1';
+
+  // Firebase only deletes accounts signed in within the last five minutes.
+  // The margin leaves room for deleting the games before the account.
+  static const Duration _recentSignInWindow = Duration(minutes: 4);
 
   final FirebaseAuth _auth;
   final GoogleSignIn _googleSignIn;
@@ -253,6 +258,46 @@ class AuthService with LoggerMixin {
     await _auth.signOut();
   }
 
+  // Checked before anything is deleted, so a stale sign-in never leaves the
+  // published games deleted while the account survives.
+  Future<AuthOutcome> checkRecentSignIn() async {
+    final User? user = _auth.currentUser;
+    if (user == null) {
+      return const AuthOutcome.failure(AuthError.unknown);
+    }
+    try {
+      final IdTokenResult token = await user.getIdTokenResult();
+      final DateTime? authTime = token.authTime;
+      final bool isRecent =
+          authTime != null &&
+          DateTime.now().difference(authTime) < _recentSignInWindow;
+      return isRecent
+          ? const AuthOutcome.success()
+          : const AuthOutcome.failure(AuthError.requiresRecentLogin);
+    } on FirebaseAuthException catch (e) {
+      logger.warning('Could not read the sign-in time: ${e.code}');
+      return AuthOutcome.failure(_mapError(e));
+    }
+  }
+
+  // Signs the user out on success; callers restore the anonymous session.
+  Future<AuthOutcome> deleteAccount() async {
+    final User? user = _auth.currentUser;
+    if (user == null) {
+      return const AuthOutcome.failure(AuthError.unknown);
+    }
+    try {
+      await user.delete();
+      return const AuthOutcome.success();
+    } on FirebaseAuthException catch (e) {
+      logger.warning('Account deletion failed: ${e.code}');
+      return AuthOutcome.failure(_mapError(e));
+    } on Object catch (e, stackTrace) {
+      logger.severe('Unexpected error during account deletion', e, stackTrace);
+      return const AuthOutcome.failure(AuthError.unknown);
+    }
+  }
+
   // Links onto the anonymous user so the UID survives. Since everybody is
   // signed in anonymously, this is the normal path -- and it fails for anyone
   // who already owns this provider account, so fall back to a plain sign-in.
@@ -306,6 +351,8 @@ class AuthService with LoggerMixin {
         return AuthError.tooManyRequests;
       case 'network-request-failed':
         return AuthError.network;
+      case 'requires-recent-login':
+        return AuthError.requiresRecentLogin;
       default:
         return AuthError.unknown;
     }

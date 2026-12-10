@@ -15,6 +15,7 @@ import 'auth_service_test.mocks.dart';
   MockSpec<FirebaseAuth>(as: #MockitoFirebaseAuth),
   MockSpec<User>(as: #MockitoUser),
   MockSpec<UserCredential>(as: #MockitoUserCredential),
+  MockSpec<IdTokenResult>(),
   MockSpec<GoogleSignIn>(),
   MockSpec<GoogleSignInAccount>(),
   MockSpec<GoogleSignInAuthorizationClient>(),
@@ -399,6 +400,41 @@ void main() {
       final AuthService service = AuthService(auth: auth);
 
       expect(await service.refreshVerificationStatus(), isFalse);
+    });
+  });
+
+  group('AuthService account deletion', () {
+    late MockitoFirebaseAuth auth;
+    late MockitoUser user;
+    late AuthService service;
+
+    setUp(() {
+      auth = MockitoFirebaseAuth();
+      user = MockitoUser();
+      service = AuthService(auth: auth);
+      when(auth.currentUser).thenReturn(user);
+    });
+
+    test('demands a fresh sign-in when the last one is too old', () async {
+      final MockIdTokenResult token = MockIdTokenResult();
+      when(
+        token.authTime,
+      ).thenReturn(DateTime.now().subtract(const Duration(minutes: 10)));
+      when(user.getIdTokenResult()).thenAnswer((_) async => token);
+
+      final AuthOutcome outcome = await service.checkRecentSignIn();
+
+      expect(outcome.error, AuthError.requiresRecentLogin);
+    });
+
+    test('reports requires-recent-login from Firebase as such', () async {
+      when(
+        user.delete(),
+      ).thenThrow(FirebaseAuthException(code: 'requires-recent-login'));
+
+      final AuthOutcome outcome = await service.deleteAccount();
+
+      expect(outcome.error, AuthError.requiresRecentLogin);
     });
   });
 }

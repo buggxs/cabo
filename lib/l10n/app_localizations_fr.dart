@@ -351,8 +351,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountCardSignOut => 'Se déconnecter';
 
   @override
+  String get accountCardDeleteAccount => 'Supprimer le compte';
+
+  @override
+  String get deleteAccountDialogTitle => 'Supprimer le compte ?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Ton compte et toutes les parties que tu as publiées seront supprimés définitivement. Les parties enregistrées localement restent sur cet appareil.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Supprimer définitivement';
+
+  @override
+  String get deleteAccountSuccess => 'Ton compte a été supprimé.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Reconnecte-toi et recommence la suppression.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Pas de connexion. Réessaie plus tard.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Ton compte n\'a pas pu être supprimé. Réessaie plus tard.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Scanne un code QR pour rejoindre une partie.';
+
+  @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo n\'est pas autorisé à utiliser l\'appareil photo.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Autorise l\'accès à l\'appareil photo pour Cabo dans les réglages de ton appareil pour scanner des codes QR.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Ouvrir les réglages';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'Aucun appareil photo n\'est disponible sur cet appareil.';
+
+  @override
+  String get joinGameScreenScannerError =>
+      'Impossible de démarrer l\'appareil photo.';
 
   @override
   String get joinGameScreenGameFound => 'Partie trouvée !';
@@ -621,10 +668,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hasWonText => 'a gagné !';
 
   @override
-  String get withPointsText => 'avec';
+  String endGameWinnerPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'avec $points points',
+      one: 'avec 1 point',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pointsText => 'points';
+  String endGameRankingPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get okButton => 'OK';

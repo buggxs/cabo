@@ -1,4 +1,5 @@
-• New: the app is now available in Spanish, French and Polish
-• New: icons for Kamikaze and "Exactly 100" rounds
-• Fix: the dealer indicator was always on 1st place
-• Fix: rules can be changed during a game
+• New: delete your account in the settings
+• Improved: score entry, score table and main menu fit smaller screens
+• Improved: clearer hints when scanning a QR code
+• Fix: feedback with a picture arrives reliably, even large photos
+• Fix: no crash when leaving the screen while feedback is being sent

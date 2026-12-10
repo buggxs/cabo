@@ -1,5 +1,5 @@
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
+import 'package:cabo/common/presentation/widgets/cabo_choice_dialog.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/components/statistics/widgets/points_entry_sheet.dart';
 import 'package:cabo/components/statistics/widgets/round_closer_sheet.dart';
@@ -19,7 +19,9 @@ class StatisticsDialogService {
   }) {
     final List<Player> playerList = players ?? const <Player>[];
 
+    // The sheet grows with the player count and must end below the status bar.
     return app<NavigationService>().showAppModalBottomSheet<Map<String, int?>>(
+      shouldAvoidStatusBar: true,
       builder: (BuildContext context) =>
           PointsEntrySheet(players: playerList, closer: closer),
     );
@@ -32,7 +34,7 @@ class StatisticsDialogService {
         final (String title, String confirmLabel, IconData icon) =
             _endGameTexts(l10n, game);
 
-        return _buildChoiceDialog(
+        return CaboChoiceDialog(
           icon: icon,
           content: <Widget>[
             AutoSizeText(
@@ -91,7 +93,7 @@ class StatisticsDialogService {
       dialog: (BuildContext context) {
         final AppLocalizations l10n = context.l10n;
 
-        return _buildChoiceDialog(
+        return CaboChoiceDialog(
           icon: Icons.history_rounded,
           content: <Widget>[
             Text(
@@ -114,76 +116,6 @@ class StatisticsDialogService {
           cancelLabel: l10n.notLoadGameDialogButton,
         );
       },
-    );
-  }
-
-  Dialog _buildChoiceDialog({
-    required IconData icon,
-    required List<Widget> content,
-    required String confirmLabel,
-    required String cancelLabel,
-  }) {
-    return Dialog(
-      backgroundColor: CaboTheme.surfaceContainerLowest,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            _buildDialogIcon(icon),
-            const SizedBox(height: 20),
-            ...content,
-            const SizedBox(height: 28),
-            SizedBox(
-              width: double.infinity,
-              child: CaboPrimaryButton(
-                label: confirmLabel,
-                onPressed: () => app<NavigationService>().pop(true),
-              ),
-            ),
-            const SizedBox(height: 8),
-            _buildCancelButton(cancelLabel),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDialogIcon(IconData icon) {
-    return Container(
-      width: 64,
-      height: 64,
-      decoration: BoxDecoration(
-        color: CaboTheme.primaryContainer,
-        shape: BoxShape.circle,
-      ),
-      alignment: Alignment.center,
-      child: Icon(icon, size: 32, color: CaboTheme.onPrimaryContainer),
-    );
-  }
-
-  Widget _buildCancelButton(String label) {
-    return SizedBox(
-      width: double.infinity,
-      child: TextButton(
-        onPressed: () => app<NavigationService>().pop(false),
-        style: TextButton.styleFrom(
-          foregroundColor: CaboTheme.onSurfaceVariant,
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
-          ),
-        ),
-        child: Text(
-          label,
-          style: CaboTheme.labelLargeStyle.copyWith(
-            color: CaboTheme.onSurfaceVariant,
-            fontSize: 16,
-          ),
-        ),
-      ),
     );
   }
 }

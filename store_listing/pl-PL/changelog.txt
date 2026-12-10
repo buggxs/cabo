@@ -1,4 +1,5 @@
-• Nowość: aplikacja dostępna po hiszpańsku, francusku i polsku
-• Nowość: ikony dla rund Kamikaze i „Dokładnie 100”
-• Poprawka: wskaźnik rozdającego był zawsze na pierwszym miejscu
-• Poprawka: zasady można zmieniać w trakcie gry
+• Nowość: usuwanie konta w ustawieniach
+• Ulepszenie: wpisywanie punktów, tabela wyników i menu główne mieszczą się na mniejszych ekranach
+• Ulepszenie: czytelniejsze komunikaty podczas skanowania kodu QR
+• Poprawka: opinie ze zdjęciem docierają niezawodnie, także duże zdjęcia
+• Poprawka: brak awarii przy opuszczaniu ekranu podczas wysyłania opinii

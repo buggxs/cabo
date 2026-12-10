@@ -12,13 +12,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gameName => 'CABO';
 
   @override
-  String get gameSubTitle => 'Bord';
+  String get gameSubTitle => 'Board';
 
   @override
   String get menuEntryTrackStats => 'Spiel starten';
 
   @override
-  String get menuEntryGameHistory => 'Spielhistorie';
+  String get menuEntryGameHistory => 'Spielverlauf';
 
   @override
   String get menuEntryJoinGame => 'Spiel beitreten';
@@ -129,10 +129,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dialogTextLoadFinishedGame =>
-      'Du hast das letzt Spiel nicht beendet, soll es geladen werden?';
+      'Du hast das letzte Spiel nicht beendet. Soll es geladen werden?';
 
   @override
-  String get loadGameDialogButton => 'Ja Spiel laden!';
+  String get loadGameDialogButton => 'Ja, Spiel laden';
 
   @override
   String get notLoadGameDialogButton => 'Nein, nicht laden.';
@@ -353,8 +353,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountCardSignOut => 'Abmelden';
 
   @override
+  String get accountCardDeleteAccount => 'Konto löschen';
+
+  @override
+  String get deleteAccountDialogTitle => 'Konto löschen?';
+
+  @override
+  String get deleteAccountDialogText =>
+      'Dein Konto und alle Spiele, die du veröffentlicht hast, werden endgültig gelöscht. Lokal gespeicherte Spiele bleiben auf diesem Gerät.';
+
+  @override
+  String get deleteAccountDialogConfirm => 'Endgültig löschen';
+
+  @override
+  String get deleteAccountSuccess => 'Dein Konto wurde gelöscht.';
+
+  @override
+  String get deleteAccountRequiresRecentLogin =>
+      'Bitte melde dich erneut an und wiederhole das Löschen.';
+
+  @override
+  String get deleteAccountNoConnection =>
+      'Keine Verbindung. Bitte versuche es später erneut.';
+
+  @override
+  String get deleteAccountFailed =>
+      'Dein Konto konnte nicht gelöscht werden. Bitte versuche es später erneut.';
+
+  @override
   String get joinGameScreenScanToJoin =>
       'Scanne einen QR-Code, um einem Spiel beizutreten.';
+
+  @override
+  String get joinGameScreenCameraPermissionDenied =>
+      'Cabo darf die Kamera nicht verwenden.';
+
+  @override
+  String get joinGameScreenCameraPermissionHint =>
+      'Erlaube Cabo den Kamerazugriff in den Einstellungen deines Geräts, um QR-Codes zu scannen.';
+
+  @override
+  String get joinGameScreenOpenSettingsButton => 'Einstellungen öffnen';
+
+  @override
+  String get joinGameScreenNoCameraAvailable =>
+      'Auf diesem Gerät ist keine Kamera verfügbar.';
+
+  @override
+  String get joinGameScreenScannerError =>
+      'Die Kamera konnte nicht gestartet werden.';
 
   @override
   String get joinGameScreenGameFound => 'Spiel gefunden!';
@@ -450,7 +497,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ruleScreenKamikazePointsLabel => 'Kamikaze Punkte';
 
   @override
-  String get ruleScreenTotalGamePointsLabel => 'Gesammtpunktzahl';
+  String get ruleScreenTotalGamePointsLabel => 'Gesamtpunktzahl';
 
   @override
   String get ruleScreenZeroPointsLabel => 'Rundengewinner erhält 0 Punkte';
@@ -466,7 +513,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ruleScreenTotalPointsHint =>
-      '\"Gesammtpunktzahl\" - Lege fest, ab welchem Wert ein Spiel als beendet gelten soll. Trifft ein Spieler genau diesen Wert, mit seiner Punktzahl, dann tritt die Regel \"Exakt 100\" in kraft. Liegt er darüber, dann gilt das Spiel als beendet.';
+      '\"Gesamtpunktzahl\" - Lege fest, ab welchem Wert ein Spiel als beendet gelten soll. Trifft ein Spieler genau diesen Wert, mit seiner Punktzahl, dann tritt die Regel \"Exakt 100\" in kraft. Liegt er darüber, dann gilt das Spiel als beendet.';
 
   @override
   String get ruleScreenKamikazeHint =>
@@ -478,7 +525,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ruleScreenExactly100Hint =>
-      'Regel: \"Exakt 100\" - Trifft ein Spieler die Gesammtpunktzahl, wird sein Punktestand auf 50 Punkte reduziert. Liegt er darüber, ist das Spiel beendet. Du kannst den Wert beliebig anpassen, indem du die Gesammtpunktzahl bearbeitest.';
+      'Regel: \"Exakt 100\" - Trifft ein Spieler die Gesamtpunktzahl, wird sein Punktestand auf 50 Punkte reduziert. Liegt er darüber, ist das Spiel beendet. Du kannst den Wert beliebig anpassen, indem du die Gesamtpunktzahl bearbeitest.';
 
   @override
   String get ruleScreenScoreSection => 'Punkte-Limits';
@@ -624,10 +671,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hasWonText => 'hat gewonnen!';
 
   @override
-  String get withPointsText => 'mit';
+  String endGameWinnerPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'mit $points Punkten',
+      one: 'mit 1 Punkt',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get pointsText => 'Punkten';
+  String endGameRankingPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points Punkte',
+      one: '1 Punkt',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get okButton => 'OK';

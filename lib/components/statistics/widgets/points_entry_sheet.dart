@@ -5,6 +5,8 @@ import 'package:cabo/core/app_navigator/navigation_service.dart';
 import 'package:cabo/core/app_service_locator.dart';
 import 'package:cabo/domain/player/data/player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:flutter/scheduler.dart';
 
 /// Bottom sheet for entering round points with a custom keypad
 /// (see design/track-points.html). Pops with a map `player name -> points`.
@@ -25,6 +27,10 @@ class PointsEntrySheet extends StatefulWidget {
 class _PointsEntrySheetState extends State<PointsEntrySheet> {
   // Highest possible hand: four cards, at best two 13s and two 12s.
   static const int _maxPoints = 50;
+  // Keeps every card (at most ten) built, so an active card outside the
+  // visible area can still scroll itself into view.
+  static const ScrollCacheExtent _allCardsCacheExtent =
+      ScrollCacheExtent.pixels(1500);
 
   // Entered points per player, index-parallel to widget.players.
   late final List<String> _values = List<String>.filled(
@@ -62,9 +68,11 @@ class _PointsEntrySheetState extends State<PointsEntrySheet> {
 
   void _onNext() {
     if (_activeIndex < widget.players.length - 1) {
-      setState(() => _activeIndex++);
+      _activate(_activeIndex + 1);
     }
   }
+
+  void _activate(int index) => setState(() => _activeIndex = index);
 
   void _onDone() {
     if (!_hasAllValues) {
@@ -145,15 +153,14 @@ class _PointsEntrySheetState extends State<PointsEntrySheet> {
     ];
   }
 
-  // Only the player cards scroll; header and keypad stay fixed.
+  // Only the player cards scroll; header and keypad stay fixed. The cards take
+  // the space left between them, the sheet ends below the top safe area.
   Widget _buildPlayerGrid() {
-    final double maxCardsHeight = MediaQuery.of(context).size.height * 0.32;
-
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: maxCardsHeight),
+    return Flexible(
       child: GridView.count(
         crossAxisCount: 2,
         shrinkWrap: true,
+        scrollCacheExtent: _allCardsCacheExtent,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
@@ -165,7 +172,7 @@ class _PointsEntrySheetState extends State<PointsEntrySheet> {
               value: _values[i],
               isActive: _activeIndex == i,
               isCloser: widget.players[i] == widget.closer,
-              onTap: () => setState(() => _activeIndex = i),
+              onTap: () => _activate(i),
             ),
         ],
       ),
@@ -173,7 +180,7 @@ class _PointsEntrySheetState extends State<PointsEntrySheet> {
   }
 }
 
-class _PlayerEntry extends StatelessWidget {
+class _PlayerEntry extends StatefulWidget {
   const _PlayerEntry({
     required this.name,
     required this.value,
@@ -189,22 +196,53 @@ class _PlayerEntry extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_PlayerEntry> createState() => _PlayerEntryState();
+}
+
+class _PlayerEntryState extends State<_PlayerEntry> {
+  static const Duration _revealDuration = Duration(milliseconds: 200);
+
+  @override
+  void didUpdateWidget(_PlayerEntry oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final bool hasBecomeActive = widget.isActive && !oldWidget.isActive;
+    final bool hasNewValue = widget.isActive && widget.value != oldWidget.value;
+    if (hasBecomeActive || hasNewValue) {
+      _revealAfterLayout();
+    }
+  }
+
+  // Scrolls the card area as little as needed to show this card in full, so
+  // the keypad never writes into a hidden field.
+  void _revealAfterLayout() {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      context.findRenderObject()?.showOnScreen(
+        duration: _revealDuration,
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: widget.onTap,
       borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: isActive
+          color: widget.isActive
               ? CaboTheme.activeEntrySurface
               : CaboTheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
           border: Border.all(
-            color: isActive
+            color: widget.isActive
                 ? CaboTheme.primaryContainer
                 : CaboTheme.outlineVariant.withValues(alpha: 0.3),
-            width: isActive ? 2 : 1,
+            width: widget.isActive ? 2 : 1,
           ),
         ),
         child: Column(
@@ -213,7 +251,7 @@ class _PlayerEntry extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                if (isCloser) ...<Widget>[
+                if (widget.isCloser) ...<Widget>[
                   Icon(
                     Icons.flag_rounded,
                     size: 14,
@@ -223,10 +261,12 @@ class _PlayerEntry extends StatelessWidget {
                 ],
                 Expanded(
                   child: Text(
-                    name,
+                    widget.name,
                     style: CaboTheme.labelSmallStyle.copyWith(
-                      color: isCloser ? CaboTheme.m3Primary : CaboTheme.outline,
-                      fontWeight: isCloser ? FontWeight.bold : null,
+                      color: widget.isCloser
+                          ? CaboTheme.m3Primary
+                          : CaboTheme.outline,
+                      fontWeight: widget.isCloser ? FontWeight.bold : null,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -235,25 +275,38 @@ class _PlayerEntry extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: CaboTheme.entryFieldSurface,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                value.isEmpty ? context.l10n.dialogPointsLabel : value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: CaboTheme.headlineMediumStyle.copyWith(
-                  color: value.isEmpty
-                      ? CaboTheme.onSurfaceVariant.withValues(alpha: 0.5)
-                      : CaboTheme.onSurface,
-                ),
-              ),
-            ),
+            _buildValueField(),
           ],
+        ),
+      ),
+    );
+  }
+
+  // The card height is fixed, so large text scales down instead of
+  // overflowing it.
+  Widget _buildValueField() {
+    return Flexible(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: CaboTheme.entryFieldSurface,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            widget.value.isEmpty
+                ? context.l10n.dialogPointsLabel
+                : widget.value,
+            maxLines: 1,
+            style: CaboTheme.headlineMediumStyle.copyWith(
+              color: widget.value.isEmpty
+                  ? CaboTheme.onSurfaceVariant.withValues(alpha: 0.5)
+                  : CaboTheme.onSurface,
+            ),
+          ),
         ),
       ),
     );

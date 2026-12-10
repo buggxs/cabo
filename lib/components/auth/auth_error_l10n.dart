@@ -24,6 +24,8 @@ extension AuthErrorL10n on AuthError {
         return l10n.authScreenTooManyRequests;
       case AuthError.network:
         return l10n.authScreenNetworkError;
+      case AuthError.requiresRecentLogin:
+        return l10n.deleteAccountRequiresRecentLogin;
       case AuthError.cancelled:
       case AuthError.unknown:
         return l10n.authScreenSignInFailed;

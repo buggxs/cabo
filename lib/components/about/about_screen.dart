@@ -3,12 +3,14 @@ import 'dart:math' as math;
 import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
+import 'package:cabo/common/presentation/widgets/keyboard_done_area.dart';
 import 'package:cabo/components/about/cubit/about_cubit.dart';
 import 'package:cabo/components/about/widgets/debug_test_section.dart';
 import 'package:cabo/components/about/widgets/feedback_card.dart';
 import 'package:cabo/components/application/cubit/application_cubit.dart';
 import 'package:cabo/core/app_navigator/navigation_service.dart';
 import 'package:cabo/core/app_service_locator.dart';
+import 'package:cabo/domain/feedback/feedback_service.dart';
 import 'package:cabo/domain/rating/rating_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +26,8 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<AboutCubit>(
-      create: (BuildContext _) => AboutCubit(),
+      create: (BuildContext _) =>
+          AboutCubit(feedbackService: app<FeedbackService>()),
       child: const _AboutScreenContent(),
     );
   }
@@ -59,55 +62,57 @@ class _AboutScreenContentState extends State<_AboutScreenContent> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: CaboTheme.scaffoldBackground,
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(
-        centerTitle: true,
+    return KeyboardDoneArea(
+      child: Scaffold(
         backgroundColor: CaboTheme.scaffoldBackground,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: CaboTheme.m3Primary),
-          onPressed: () => app<NavigationService>().pop(),
-        ),
-        title: Text(
-          context.l10n.aboutScreenTitle,
-          style: CaboTheme.headlineMediumStyle.copyWith(
-            color: CaboTheme.m3Primary,
-            fontWeight: FontWeight.bold,
+        resizeToAvoidBottomInset: true,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: CaboTheme.scaffoldBackground,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back, color: CaboTheme.m3Primary),
+            onPressed: () => app<NavigationService>().pop(),
+          ),
+          title: Text(
+            context.l10n.aboutScreenTitle,
+            style: CaboTheme.headlineMediumStyle.copyWith(
+              color: CaboTheme.m3Primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 576),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-              children: <Widget>[
-                _buildRatingHero(),
-                const SizedBox(height: 32),
-                const FeedbackCard(),
-                const SizedBox(height: 32),
-                _buildFunFactCard(),
-                const SizedBox(height: 24),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: _handleCopyrightTap,
-                  child: Text(
-                    '© $_copyrightOwner ${DateTime.now().year}',
-                    textAlign: TextAlign.center,
-                    style: CaboTheme.labelSmallStyle.copyWith(
-                      color: CaboTheme.onSurfaceVariant,
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 576),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                children: <Widget>[
+                  _buildRatingHero(),
+                  const SizedBox(height: 32),
+                  const FeedbackCard(),
+                  const SizedBox(height: 32),
+                  _buildFunFactCard(),
+                  const SizedBox(height: 24),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _handleCopyrightTap,
+                    child: Text(
+                      '© $_copyrightOwner ${DateTime.now().year}',
+                      textAlign: TextAlign.center,
+                      style: CaboTheme.labelSmallStyle.copyWith(
+                        color: CaboTheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                ),
-                if (kDebugMode) ...<Widget>[
-                  const SizedBox(height: 24),
-                  const DebugTestSection(),
+                  if (kDebugMode) ...<Widget>[
+                    const SizedBox(height: 24),
+                    const DebugTestSection(),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

@@ -3,6 +3,7 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'dart:async' as _i4;
 
 import 'package:cabo/domain/application/auth_service.dart' as _i3;
@@ -23,6 +24,7 @@ import 'package:mockito/mockito.dart' as _i1;
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
+// ignore_for_file: invalid_use_of_internal_member
 
 class _FakeLogger_0 extends _i1.SmartFake implements _i2.Logger {
   _FakeLogger_0(Object parent, Invocation parentInvocation)
@@ -217,6 +219,38 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
             returnValueForMissingStub: _i4.Future<void>.value(),
           )
           as _i4.Future<void>);
+
+  @override
+  _i4.Future<_i3.AuthOutcome> checkRecentSignIn() =>
+      (super.noSuchMethod(
+            Invocation.method(#checkRecentSignIn, []),
+            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(
+                this,
+                Invocation.method(#checkRecentSignIn, []),
+              ),
+            ),
+            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(
+                this,
+                Invocation.method(#checkRecentSignIn, []),
+              ),
+            ),
+          )
+          as _i4.Future<_i3.AuthOutcome>);
+
+  @override
+  _i4.Future<_i3.AuthOutcome> deleteAccount() =>
+      (super.noSuchMethod(
+            Invocation.method(#deleteAccount, []),
+            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(this, Invocation.method(#deleteAccount, [])),
+            ),
+            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(this, Invocation.method(#deleteAccount, [])),
+            ),
+          )
+          as _i4.Future<_i3.AuthOutcome>);
 
   @override
   _i4.Future<_i3.AuthOutcome> linkOrSignInForTest(

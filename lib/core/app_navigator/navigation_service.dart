@@ -16,7 +16,7 @@ class NavigationService with LoggerMixin {
   NavigatorState get _navigator => navigatorKey.currentState!;
 
   Future<T?> showAppDialog<T>({
-    required Dialog Function(BuildContext context) dialog,
+    required Widget Function(BuildContext context) dialog,
   }) {
     return showDialog<T>(
       context: navigatorKey.currentContext!,
@@ -24,10 +24,14 @@ class NavigationService with LoggerMixin {
     );
   }
 
-  Future<T?> showAppModalBottomSheet<T>({required WidgetBuilder builder}) {
+  Future<T?> showAppModalBottomSheet<T>({
+    required WidgetBuilder builder,
+    bool shouldAvoidStatusBar = false,
+  }) {
     return showModalBottomSheet<T>(
       context: navigatorKey.currentContext!,
       isScrollControlled: true,
+      useSafeArea: shouldAvoidStatusBar,
       backgroundColor: Colors.transparent,
       builder: builder,
     );

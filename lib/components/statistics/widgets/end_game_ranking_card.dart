@@ -71,7 +71,7 @@ class _RankRow extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Text(
-            '${player.totalPoints} ${context.l10n.pointsText}',
+            context.l10n.endGameRankingPoints(player.totalPoints),
             style: CaboTheme.bodyMediumStyle.copyWith(
               color: CaboTheme.onSurfaceVariant,
             ),

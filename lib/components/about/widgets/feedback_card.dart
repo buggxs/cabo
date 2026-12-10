@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
+import 'package:cabo/components/about/cubit/about_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 /// Feedback form of the about screen: optional e-mail, required message and
-/// an optional screenshot, stored in Firestore and Firebase Storage.
+/// an optional screenshot, sent through the [AboutCubit].
 class FeedbackCard extends StatefulWidget {
   const FeedbackCard({super.key});
 
@@ -20,6 +20,9 @@ class FeedbackCard extends StatefulWidget {
 class _FeedbackCardState extends State<FeedbackCard> {
   static const int _maxFeedbackLength = 350;
 
+  // Keeps a typical camera photo well below the 5 MB storage limit.
+  static const double _maxImageDimension = 1920;
+
   // Simple e-mail check: local part @ domain . TLD.
   static final RegExp _emailRegExp = RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
 
@@ -29,7 +32,6 @@ class _FeedbackCardState extends State<FeedbackCard> {
   final ImagePicker _picker = ImagePicker();
 
   XFile? _imageFile;
-  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -41,6 +43,8 @@ class _FeedbackCardState extends State<FeedbackCard> {
   Future<void> _pickImage() async {
     final XFile? selectedImage = await _picker.pickImage(
       source: ImageSource.gallery,
+      maxWidth: _maxImageDimension,
+      maxHeight: _maxImageDimension,
       imageQuality: 80, // Compresses the image a bit for faster uploads.
     );
 
@@ -55,55 +59,27 @@ class _FeedbackCardState extends State<FeedbackCard> {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
-
-    setState(() {
-      _isLoading = true;
-    });
-
-    try {
-      final String? imagePath = await _uploadImage();
-      await _saveFeedback(imagePath);
-      _resetForm();
-      if (!mounted) return;
-      _showSnackBar(
-        context.l10n.aboutScreenFeedbackSuccess,
-        CaboTheme.m3Secondary,
-      );
-    } on Exception {
-      if (!mounted) return;
-      _showSnackBar(context.l10n.aboutScreenFeedbackError, CaboTheme.m3Error);
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
+    await context.read<AboutCubit>().sendFeedback(
+      text: _feedbackController.text,
+      email: _emailController.text,
+      imageFilePath: _imageFile?.path,
+    );
   }
 
-  // Stores the storage path instead of a download URL.
-  Future<String?> _uploadImage() async {
-    if (_imageFile == null) {
-      return null;
+  void _handleFeedbackStatus(FeedbackStatus status) {
+    switch (status) {
+      case FeedbackStatus.sent:
+        _resetForm();
+        _showSnackBar(
+          context.l10n.aboutScreenFeedbackSuccess,
+          CaboTheme.m3Secondary,
+        );
+      case FeedbackStatus.failed:
+        _showSnackBar(context.l10n.aboutScreenFeedbackError, CaboTheme.m3Error);
+      case FeedbackStatus.idle:
+      case FeedbackStatus.sending:
+        break;
     }
-    final String fileName = '${DateTime.now().toIso8601String()}.jpg';
-    final Reference ref = FirebaseStorage.instance
-        .ref()
-        .child('feedback_images')
-        .child(fileName);
-
-    await ref.putFile(File(_imageFile!.path));
-    return ref.fullPath;
-  }
-
-  Future<void> _saveFeedback(String? imagePath) async {
-    final String email = _emailController.text.trim();
-    await FirebaseFirestore.instance
-        .collection('feedback')
-        .add(<String, dynamic>{
-          'text': _feedbackController.text,
-          'email': email.isEmpty ? null : email,
-          'imagePath': imagePath,
-          'timestamp': FieldValue.serverTimestamp(),
-        });
   }
 
   void _resetForm() {
@@ -125,6 +101,16 @@ class _FeedbackCardState extends State<FeedbackCard> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocListener<AboutCubit, AboutState>(
+      listenWhen: (AboutState previous, AboutState current) =>
+          previous.feedbackStatus != current.feedbackStatus,
+      listener: (BuildContext _, AboutState state) =>
+          _handleFeedbackStatus(state.feedbackStatus),
+      child: _buildCard(),
+    );
+  }
+
+  Widget _buildCard() {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -304,9 +290,12 @@ class _FeedbackCardState extends State<FeedbackCard> {
   }
 
   Widget _buildSubmitButton() {
+    final bool isSending = context.select<AboutCubit, bool>(
+      (AboutCubit cubit) => cubit.state.isSendingFeedback,
+    );
     return CaboPrimaryButton(
       label: context.l10n.aboutScreenFeedbackButton,
-      leading: _isLoading
+      leading: isSending
           ? SizedBox(
               height: 20,
               width: 20,
@@ -316,7 +305,7 @@ class _FeedbackCardState extends State<FeedbackCard> {
               ),
             )
           : null,
-      onPressed: _isLoading ? null : _submitFeedback,
+      onPressed: isSending ? null : _submitFeedback,
     );
   }
 

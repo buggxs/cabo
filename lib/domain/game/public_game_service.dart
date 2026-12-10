@@ -182,6 +182,23 @@ class PublicGameService with LoggerMixin {
     logger.info('Deleted public game with id: $publicId');
   }
 
+  // Reads from the server on purpose: offline, a cached read would succeed
+  // and queue deletes that only run once the account is already gone.
+  // Throws a [FirebaseException] with code 'unavailable' when offline.
+  Future<void> deleteGamesOwnedBy(String ownerId) async {
+    final QuerySnapshot<Map<String, dynamic>> snapshot = await _firestore
+        .collection('games')
+        .where('ownerId', isEqualTo: ownerId)
+        .get(const GetOptions(source: Source.server));
+    final WriteBatch batch = _firestore.batch();
+    for (final QueryDocumentSnapshot<Map<String, dynamic>> doc
+        in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+    logger.info('Deleted ${snapshot.docs.length} games of the account.');
+  }
+
   Future<Game> getPublicGame(String publicId) async {
     return _firestore
         .collection('games')
