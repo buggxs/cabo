@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -821,5 +820,5 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aboutScreenFeedbackPrivacyNotice =>
-      'Ton texte est enregistré comme tâche publique sur GitHub. Seuls nous voyons ton adresse e-mail et ton image.';
+      'Ton texte est enregistré comme tâche publique sur GitHub. Nous seuls voyons ton adresse e-mail et ton image.';
 }
