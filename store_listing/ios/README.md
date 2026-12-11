@@ -49,26 +49,22 @@ Der App-Eintrag in App Store Connect ist unter diesem Namen angelegt. Der Anzeig
 
 ## Datenschutz-Angaben („App Privacy“) – Entwurf
 
-Grundlage ist der Code auf `origin/main` (Stand 2026-12-07). Tracking: **nein** (keine Werbung, keine Weitergabe an Datenhändler, kein IDFA, kein Analytics-SDK). Alle Daten werden nur für **App-Funktionalität** genutzt.
+Die Angaben entsprechen dem Privacy Manifest der App (`ios/Runner/PrivacyInfo.xcprivacy`, #171). Tracking: **nein** (keine Werbung, keine Weitergabe an Datenhändler, kein IDFA, kein Analytics-SDK). Zweck ist bei allen Datenarten ausschließlich **App-Funktionalität**.
 
-| Datenart (Apple-Kategorie) | Funktion in der App | Zweck | Mit Identität verknüpft | Tracking | Beleg im Code |
-|---|---|---|---|---|---|
-| Kennungen › Nutzer-ID | Anonyme Anmeldung beim Start; Kennung des Kontos (Firebase-UID), im veröffentlichten Spiel als `ownerId` und `playerUids` gespeichert | App-Funktionalität | ja | nein | `application_cubit.dart` (`ensureSignedIn`), `public_game_service.dart` |
-| Kontaktinformationen › E-Mail-Adresse | Konto mit E-Mail oder Google (nötig zum Veröffentlichen) | App-Funktionalität | ja | nein | `auth_service.dart` (`registerWithEmail`, `signInWithGoogle`, Scope `userinfo.email`) |
-| Kontaktinformationen › E-Mail-Adresse | Feedback: optionale Antwortadresse | App-Funktionalität (Support) | nein (Feedback-Dokument ohne UID) | nein | `feedback_card.dart` (`_saveFeedback`) |
-| Nutzerinhalte › Andere Nutzerinhalte | Veröffentlichtes Spiel: Spielernamen, Punkte je Runde, Regeln, Start- und Endzeit | App-Funktionalität | ja (`ownerId`) | nein | `public_game_service.dart`, `game.dart`, `player.dart` |
-| Nutzerinhalte › Kundensupport | Feedback-Text | App-Funktionalität (Support) | nein | nein | `feedback_card.dart` |
-| Nutzerinhalte › Fotos oder Videos | Feedback mit optionalem Bild (Upload nach Firebase Storage `feedback_images/`) | App-Funktionalität (Support) | nein | nein | `feedback_card.dart` (`_uploadImage`) |
-| Diagnose › Absturzdaten | Crashlytics meldet Abstürze und unbehandelte Fehler | App-Funktionalität | nein (kein `setUserIdentifier`) | nein | `crash_reporting.dart` |
+| Datenart (Apple-Kategorie) | Funktion in der App | Mit Identität verknüpft | Beleg im Code |
+|---|---|---|---|
+| Kennungen › Nutzer-ID | Anonyme Anmeldung beim Start; Kennung des Kontos (Firebase-UID), im veröffentlichten Spiel als `ownerId` und `playerUids` gespeichert | ja | `auth_service.dart` (`ensureSignedIn`), `public_game_service.dart` |
+| Kontaktinformationen › E-Mail-Adresse | Konto mit E-Mail, Google oder Apple (nötig zum Veröffentlichen); die optionale Antwortadresse im Feedback ist hier mit abgedeckt | ja | `auth_service.dart`, `feedback_service.dart` |
+| Kontaktinformationen › Name | Nur bei der Google-Anmeldung: Firebase Auth übernimmt den Anzeigenamen ins Konto. „Mit Apple anmelden“ fragt keinen Namen ab | ja | `auth_service.dart` (`signInWithGoogle`) |
+| Nutzerinhalte › Sonstige nutzergenerierte Inhalte | Veröffentlichtes Spiel: Spielernamen (auch von Mitspielern ohne Konto), Punkte je Runde, Regeln, Start- und Endzeit | ja | `public_game_service.dart`, `game.dart`, `player.dart` |
+| Nutzerinhalte › Kundensupport | Feedback-Text | nein | `feedback_service.dart` |
+| Nutzerinhalte › Fotos oder Videos | Feedback mit optionalem Bild (Upload nach Firebase Storage `feedback_images/`) | nein | `feedback_service.dart` (`_uploadImage`) |
+| Diagnose › Absturzdaten | Crashlytics meldet Abstürze und unbehandelte Fehler | nein (kein `setUserIdentifier`) | `crash_reporting.dart` |
+| Diagnose › Sonstige Diagnosedaten | Geräte- und Systeminfos, die Crashlytics zu einem Absturz mitsendet | nein | `crash_reporting.dart` |
 
 Nicht erhoben (laut Code): Standort, Kontakte, Gesundheit, Finanzen, Browserverlauf, Suchverlauf, Käufe, Werbedaten, Nutzungsdaten/Analytics. Lokale Spiele, Spielergruppen und Einstellungen bleiben auf dem Gerät (`shared_preferences`) und zählen nicht als erhoben.
 
-**Unsicher, vom Owner zu entscheiden:**
-1. **Name bei Google-Anmeldung.** Die App liest keinen Namen aus, Firebase Auth speichert aber bei der Google-Anmeldung Anzeigename und Profilbild-URL im Konto. Vorschlag: vorsichtshalber „Kontaktinformationen › Name“, verknüpft, App-Funktionalität angeben. Gilt entsprechend für „Mit Apple anmelden“ (CAB-003), falls der Name dort angefragt wird.
-2. **Absturzdaten verknüpft?** Crashlytics nutzt eine Installations-ID, aber keine Konto-ID. Vorschlag „nicht verknüpft“; Apple wertet Geräte-Kennungen streng, daher vom Owner bestätigen.
-3. **„Leistungsdaten“ / „Sonstige Diagnosedaten“.** Crashlytics sendet zu Abstürzen Geräte- und Systeminfos. Vorschlag: zusätzlich „Diagnose › Sonstige Diagnosedaten“, nicht verknüpft, App-Funktionalität.
-4. **Spielernamen Dritter.** Im veröffentlichten Spiel stehen Namen von Mitspielern, die selbst kein Konto haben. Für App Privacy unter „Andere Nutzerinhalte“ abgedeckt; für die Datenschutzerklärung erwähnen.
-5. **Privacy Manifest stimmt nicht mit diesen Angaben überein.** `ios/Runner/PrivacyInfo.xcprivacy` führt `NSPrivacyCollectedDataTypes` leer. Die Firebase-Pakete bringen eigene Manifeste mit; das App-Manifest sollte trotzdem die Datenarten oben aufführen. Vorschlag: Folge-Ticket, nachdem der Owner diese Tabelle freigegeben hat.
+Feedback: Nur der Feedback-Text erscheint öffentlich als GitHub-Issue; E-Mail-Adresse und Bild nicht (gilt nach dem Deploy von cabo-firebase#9).
 
 ## Kategorie und Altersfreigabe (Vorschlag)
 
@@ -82,11 +78,11 @@ Nicht erhoben (laut Code): Standort, Kontakte, Gesundheit, Finanzen, Browserverl
 |---|---|---|
 | Support-URL (Pflicht) | `https://www.buggxs.com/projects/cabo` | Seite existiert (Projektseite der App mit Kontakt über die Website). Sie verlinkt bisher nur den Play Store; ein App-Store-Link und ein sichtbarer Kontakt-/Support-Hinweis sollten ergänzt werden (Website-Fabrik). |
 | Marketing-URL (optional) | `https://www.buggxs.com/projects/cabo` | wie oben |
-| Datenschutz-URL (Pflicht) | **offen**, Vorschlag `https://www.buggxs.com/legal/cabo-privacy` (analog zu `/legal/xrechnung-viewer-privacy`) | **Fehlt.** `https://www.buggxs.com/legal/data-protection` gilt laut eigenem Text nur für die Website. Eine Datenschutzerklärung der App muss entworfen, vom Owner freigegeben und auf der Website veröffentlicht werden. |
+| Datenschutz-URL (Pflicht) | `https://www.buggxs.com/legal/cabo-privacy` | Text vom Owner freigegeben (2026-12-11), die Seite wird noch veröffentlicht. Die App verlinkt dieselbe Adresse. Vor dem Einreichen prüfen, ob sie erreichbar ist. |
 
 ## Hinweise für die App-Prüfung (App Review Information)
 
-Anmeldung erforderlich: **ja** (nur für „Spiel veröffentlichen“). Testkonto: **offen**, das Testkonto aus OWN-002 (bestätigte E-Mail) eintragen; Zugangsdaten nur in App Store Connect, nie in dieses Repo.
+Anmeldung erforderlich: **ja** (nur für „Spiel veröffentlichen“). Testkonto: **folgt** (OWN-002, Konto mit bestätigter E-Mail); Zugangsdaten nur in App Store Connect, nie in dieses Repo.
 
 Text zum Einfügen (Englisch, Platzhalter in spitzen Klammern):
 
@@ -100,17 +96,17 @@ Core flow without an account (works offline):
 
 Publish a game (requires an account with a confirmed e-mail address; please use the demo account):
 1. Start a game as above.
-2. Open the "Public" tab in the game screen. Sign in with the demo account if asked.
-3. Tap "Publish game". A QR code and a game ID appear.
+2. Tap "Share game" in the bottom bar of the game screen. Sign in with the demo account if asked. "Sign in with Apple" is offered on the same screen; if no Apple Account is signed in on the device, the app shows a hint to sign in via the iOS Settings.
+3. Tap "Publish game". A QR code and a game ID appear. The tab is now labelled "Public".
 4. On a second device, open main menu > "Join Game" and scan the QR code or enter the game ID. Points entered on either device are synced.
 
-Account deletion: Settings > Account > <Bezeichnung nach CAB-002 eintragen>.
+Account deletion: Settings > Account > "Delete account".
 Feedback: About > feedback form (optional e-mail and image).
 
 Demo account: <E-Mail aus OWN-002> / <Passwort nur in App Store Connect>
 ```
 
-Vor dem Einreichen gegen die fertige App prüfen (Menübezeichnungen nach CAB-002/CAB-003 und dem iOS-Test CAB-004).
+Menübezeichnungen entsprechen den englischen Texten der App auf `main` (Stand 2026-12-11). Vor dem Einreichen gegen die fertige App prüfen.
 
 ## Screenshots
 
@@ -136,8 +132,8 @@ Fehlt bewusst:
 ## Muss der Owner freigeben
 
 1. **Untertitel** je Sprache (Marken-Risiko). Der Name „Cabo Board“ ist entschieden (2026-12-10).
-2. **Datenschutz-Angaben** (Tabelle oben und die fünf offenen Punkte).
-3. **Datenschutzerklärung der App** (Rechtstext): fehlt noch, Entwurf und Veröffentlichung unter einer festen URL; ohne sie keine Einreichung.
+2. **Datenschutz-Angaben** (Tabelle oben) vor dem Eintrag in App Store Connect.
+3. ~~Datenschutzerklärung der App~~: erledigt, Text freigegeben (2026-12-11). Offen ist nur die Veröffentlichung unter `https://www.buggxs.com/legal/cabo-privacy`.
 4. **Support-URL** und Ergänzung der Projektseite (App-Store-Link, Kontakt).
 5. **Kategorie und Altersfreigabe**, insbesondere die Antwort zu „Nutzergenerierte Inhalte“.
 6. **Testkonto für die Prüfung** (OWN-002) und dessen Eintrag in App Store Connect.
