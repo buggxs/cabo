@@ -10,6 +10,9 @@ class RatingService with LoggerMixin {
   static const int _gamesUntilRating = 3;
   static const int _minDaysBetweenPrompts = 7;
 
+  // Required on iOS to open the App Store listing; ignored on Android.
+  static const String _appStoreId = '6845714528';
+
   final InAppReview _inAppReview = InAppReview.instance;
 
   // Check if we should show rating dialog and increment game count
@@ -98,7 +101,7 @@ class RatingService with LoggerMixin {
   // Open the store listing directly (can be called from about screen or settings)
   Future<void> openStoreListing() async {
     try {
-      await _inAppReview.openStoreListing();
+      await _inAppReview.openStoreListing(appStoreId: _appStoreId);
     } on Exception catch (e) {
       logger.warning('Error opening store listing: $e');
     }
@@ -132,7 +135,7 @@ class RatingService with LoggerMixin {
           'App store review not available, opening store listing instead',
         );
         // If in-app review is not available, open the store listing
-        await _inAppReview.openStoreListing();
+        await _inAppReview.openStoreListing(appStoreId: _appStoreId);
       }
     } on Exception catch (e) {
       logger.warning('Error requesting app store review: $e');
