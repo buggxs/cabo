@@ -240,5 +240,7 @@
   "designClassicDescription": "Das ursprüngliche dunkelgrüne Design mit Hintergrundbild.",
   "errorScreenTitle": "Fehler",
   "errorScreenMessage": "Etwas ist schiefgelaufen.",
-  "statsScreenNoPlayers": "Keine Spieler gefunden!"
+  "statsScreenNoPlayers": "Keine Spieler gefunden!",
+  "privacyPolicyTitle": "Datenschutzerklärung",
+  "aboutScreenFeedbackPrivacyNotice": "Dein Text wird als öffentliche Aufgabe auf GitHub gespeichert. E-Mail-Adresse und Bild sehen nur wir."
 }

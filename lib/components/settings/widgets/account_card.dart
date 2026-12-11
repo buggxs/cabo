@@ -1,5 +1,6 @@
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
+import 'package:cabo/common/presentation/widgets/privacy_policy_tile.dart';
 import 'package:cabo/components/application/cubit/application_cubit.dart';
 import 'package:cabo/components/settings/widgets/account_actions.dart';
 import 'package:flutter/material.dart';
@@ -48,6 +49,10 @@ class AccountCard extends StatelessWidget {
             const SizedBox(height: 20),
             const AccountActions(),
           ],
+          const SizedBox(height: 16),
+          Divider(height: 1, color: CaboTheme.outlineVariant),
+          const SizedBox(height: 8),
+          const PrivacyPolicyTile(),
         ],
       ),
     );

@@ -814,4 +814,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsScreenNoPlayers => 'Aucun joueur trouvé !';
+
+  @override
+  String get privacyPolicyTitle => 'Politique de confidentialité';
+
+  @override
+  String get aboutScreenFeedbackPrivacyNotice =>
+      'Ton texte est enregistré comme tâche publique sur GitHub. Nous seuls voyons ton adresse e-mail et ton image.';
 }

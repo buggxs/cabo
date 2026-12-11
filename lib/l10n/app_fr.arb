@@ -240,5 +240,7 @@
   "designClassicDescription": "Le look vert foncé d'origine avec image de fond.",
   "errorScreenTitle": "Erreur",
   "errorScreenMessage": "Une erreur s'est produite.",
-  "statsScreenNoPlayers": "Aucun joueur trouvé !"
+  "statsScreenNoPlayers": "Aucun joueur trouvé !",
+  "privacyPolicyTitle": "Politique de confidentialité",
+  "aboutScreenFeedbackPrivacyNotice": "Ton texte est enregistré comme tâche publique sur GitHub. Nous seuls voyons ton adresse e-mail et ton image."
 }
