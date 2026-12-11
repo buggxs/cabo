@@ -67,6 +67,7 @@
   "authScreenSignInWithApple": "Iniciar sesión con Apple",
   "authScreenSignInWithGoogle": "Iniciar sesión con Google",
   "authScreenSignInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+  "authScreenAppleAccountMissing": "Inicia sesión con tu cuenta de Apple en los Ajustes de iOS para usar esta opción.",
   "authScreenSignInWithEmail": "Iniciar sesión/registrarse con e-mail",
   "authScreenEmail": "E-mail",
   "authScreenPassword": "Contraseña",

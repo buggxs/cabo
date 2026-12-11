@@ -67,6 +67,7 @@
   "authScreenSignInWithApple": "Se connecter avec Apple",
   "authScreenSignInWithGoogle": "Se connecter avec Google",
   "authScreenSignInFailed": "La connexion a échoué. Réessaie.",
+  "authScreenAppleAccountMissing": "Connecte-toi à ton compte Apple dans les Réglages iOS pour utiliser cette option.",
   "authScreenSignInWithEmail": "Connexion/inscription par e-mail",
   "authScreenEmail": "E-mail",
   "authScreenPassword": "Mot de passe",

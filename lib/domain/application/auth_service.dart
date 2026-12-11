@@ -1,3 +1,4 @@
+import 'package:cabo/domain/application/apple_auth_errors.dart';
 import 'package:cabo/domain/application/auth_outcome.dart';
 import 'package:cabo/misc/utils/logger.dart';
 import 'package:flutter/foundation.dart';
@@ -44,11 +45,6 @@ class AuthService with LoggerMixin {
   // The e-mail is what makes the account count as confirmed for publishing.
   // The name is never shown in the app, so it is not requested.
   static const String _appleEmailScope = 'email';
-
-  static const Set<String> _cancellationCodes = <String>{
-    'canceled',
-    'web-context-canceled',
-  };
 
   // Revoking the Apple token needs a fresh authorization code, which only
   // the re-authentication right before a deletion provides.
@@ -131,9 +127,13 @@ class AuthService with LoggerMixin {
       await _linkOrSignInWithApple();
       return const AuthOutcome.success();
     } on FirebaseAuthException catch (e) {
-      if (_isCancellation(e.code)) {
+      if (e.isCancellation) {
         logger.info('Apple sign-in aborted: ${e.code}');
         return const AuthOutcome.failure(AuthError.cancelled);
+      }
+      if (e.isMissingAppleAccount) {
+        logger.info('Apple sign-in unavailable: ${e.message}');
+        return const AuthOutcome.failure(AuthError.appleAccountMissing);
       }
       logger.severe('Error during Apple sign-in: ${e.code}', e);
       return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
@@ -359,9 +359,7 @@ class AuthService with LoggerMixin {
     } on FirebaseAuthException catch (e) {
       logger.warning('Apple re-authentication failed: ${e.code}');
       return AuthOutcome.failure(
-        _isCancellation(e.code)
-            ? AuthError.cancelled
-            : AuthError.fromAuthCode(e.code),
+        e.isCancellation ? AuthError.cancelled : AuthError.fromAuthCode(e.code),
       );
     }
   }
@@ -387,8 +385,6 @@ class AuthService with LoggerMixin {
       (UserInfo info) => info.providerId == _appleProviderId,
     );
   }
-
-  bool _isCancellation(String code) => _cancellationCodes.contains(code);
 
   bool _isAccountConflict(String code) {
     return code == 'credential-already-in-use' ||

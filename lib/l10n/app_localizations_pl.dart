@@ -229,6 +229,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Logowanie nie powiodło się. Spróbuj ponownie.';
 
   @override
+  String get authScreenAppleAccountMissing =>
+      'Zaloguj się na swoje konto Apple w Ustawieniach iOS, aby korzystać z tej opcji.';
+
+  @override
   String get authScreenSignInWithEmail => 'Logowanie/rejestracja przez e-mail';
 
   @override

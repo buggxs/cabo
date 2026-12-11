@@ -15,6 +15,8 @@ enum AuthError {
   network,
   requiresRecentLogin,
   cancelled,
+  // The device has no Apple Account, so Sign in with Apple cannot start.
+  appleAccountMissing,
   unknown;
 
   static AuthError fromAuthCode(String code) {
