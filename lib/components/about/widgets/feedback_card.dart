@@ -4,6 +4,7 @@ import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
 import 'package:cabo/components/about/cubit/about_cubit.dart';
+import 'package:cabo/components/about/widgets/feedback_privacy_notice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
@@ -132,6 +133,8 @@ class _FeedbackCardState extends State<FeedbackCard> {
           const SizedBox(height: 20),
           _buildForm(),
           _buildCharacterCounter(),
+          const SizedBox(height: 4),
+          const FeedbackPrivacyNotice(),
           if (_imageFile != null) ...<Widget>[
             const SizedBox(height: 12),
             _buildImagePreview(),

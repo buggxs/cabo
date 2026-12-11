@@ -282,5 +282,7 @@
   "designClassicDescription": "The original dark-green look with background image.",
   "errorScreenTitle": "Error",
   "errorScreenMessage": "Something went wrong.",
-  "statsScreenNoPlayers": "No players found!"
+  "statsScreenNoPlayers": "No players found!",
+  "privacyPolicyTitle": "Privacy policy",
+  "aboutScreenFeedbackPrivacyNotice": "Your text is stored as a public issue on GitHub. Only we can see your e-mail address and image."
 }

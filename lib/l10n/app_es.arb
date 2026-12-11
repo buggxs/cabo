@@ -240,5 +240,7 @@
   "designClassicDescription": "El aspecto original verde oscuro con imagen de fondo.",
   "errorScreenTitle": "Error",
   "errorScreenMessage": "Algo salió mal.",
-  "statsScreenNoPlayers": "¡No se encontraron jugadores!"
+  "statsScreenNoPlayers": "¡No se encontraron jugadores!",
+  "privacyPolicyTitle": "Política de privacidad",
+  "aboutScreenFeedbackPrivacyNotice": "Tu texto se guarda como una tarea pública en GitHub. Tu dirección de e-mail y tu imagen solo las vemos nosotros."
 }

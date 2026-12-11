@@ -1555,6 +1555,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No players found!'**
   String get statsScreenNoPlayers;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @aboutScreenFeedbackPrivacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your text is stored as a public issue on GitHub. Only we can see your e-mail address and image.'**
+  String get aboutScreenFeedbackPrivacyNotice;
 }
 
 class _AppLocalizationsDelegate

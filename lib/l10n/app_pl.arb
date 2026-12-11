@@ -240,5 +240,7 @@
   "designClassicDescription": "Oryginalny ciemnozielony wygląd z obrazem w tle.",
   "errorScreenTitle": "Błąd",
   "errorScreenMessage": "Coś poszło nie tak.",
-  "statsScreenNoPlayers": "Nie znaleziono graczy!"
+  "statsScreenNoPlayers": "Nie znaleziono graczy!",
+  "privacyPolicyTitle": "Polityka prywatności",
+  "aboutScreenFeedbackPrivacyNotice": "Twój tekst zostanie zapisany jako publiczne zadanie na GitHubie. Adres e-mail i obraz widzimy tylko my."
 }

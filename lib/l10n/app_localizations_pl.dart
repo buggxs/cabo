@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -798,4 +799,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get statsScreenNoPlayers => 'Nie znaleziono graczy!';
+
+  @override
+  String get privacyPolicyTitle => 'Polityka prywatności';
+
+  @override
+  String get aboutScreenFeedbackPrivacyNotice =>
+      'Twój tekst zostanie zapisany jako publiczne zadanie na GitHubie. Adres e-mail i obraz widzimy tylko my.';
 }
