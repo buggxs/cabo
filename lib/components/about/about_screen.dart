@@ -4,6 +4,7 @@ import 'package:cabo/common/presentation/widgets/cabo_primary_button.dart';
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/common/presentation/widgets/context_extensions.dart';
 import 'package:cabo/common/presentation/widgets/keyboard_done_area.dart';
+import 'package:cabo/common/presentation/widgets/privacy_policy_tile.dart';
 import 'package:cabo/components/about/cubit/about_cubit.dart';
 import 'package:cabo/components/about/widgets/debug_test_section.dart';
 import 'package:cabo/components/about/widgets/feedback_card.dart';
@@ -95,7 +96,9 @@ class _AboutScreenContentState extends State<_AboutScreenContent> {
                   const FeedbackCard(),
                   const SizedBox(height: 32),
                   _buildFunFactCard(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  const PrivacyPolicyTile(),
+                  const SizedBox(height: 16),
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: _handleCopyrightTap,

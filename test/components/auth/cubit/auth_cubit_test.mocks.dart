@@ -4,10 +4,11 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:async' as _i4;
+import 'dart:async' as _i5;
 
-import 'package:cabo/domain/application/auth_service.dart' as _i3;
-import 'package:firebase_auth/firebase_auth.dart' as _i5;
+import 'package:cabo/domain/application/auth_outcome.dart' as _i3;
+import 'package:cabo/domain/application/auth_service.dart' as _i4;
+import 'package:firebase_auth/firebase_auth.dart' as _i6;
 import 'package:logging/logging.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
 
@@ -39,7 +40,7 @@ class _FakeAuthOutcome_1 extends _i1.SmartFake implements _i3.AuthOutcome {
 /// A class which mocks [AuthService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockAuthService extends _i1.Mock implements _i3.AuthService {
+class MockAuthService extends _i1.Mock implements _i4.AuthService {
   @override
   _i2.Logger get logger =>
       (super.noSuchMethod(
@@ -53,57 +54,70 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
           as _i2.Logger);
 
   @override
-  _i4.Stream<_i5.User?> userChanges() =>
+  _i5.Stream<_i6.User?> userChanges() =>
       (super.noSuchMethod(
             Invocation.method(#userChanges, []),
-            returnValue: _i4.Stream<_i5.User?>.empty(),
-            returnValueForMissingStub: _i4.Stream<_i5.User?>.empty(),
+            returnValue: _i5.Stream<_i6.User?>.empty(),
+            returnValueForMissingStub: _i5.Stream<_i6.User?>.empty(),
           )
-          as _i4.Stream<_i5.User?>);
+          as _i5.Stream<_i6.User?>);
 
   @override
-  _i4.Future<void> initializeProviders() =>
+  _i5.Future<void> initializeProviders() =>
       (super.noSuchMethod(
             Invocation.method(#initializeProviders, []),
-            returnValue: _i4.Future<void>.value(),
-            returnValueForMissingStub: _i4.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i4.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> ensureSignedIn() =>
+  _i5.Future<_i3.AuthOutcome> ensureSignedIn() =>
       (super.noSuchMethod(
             Invocation.method(#ensureSignedIn, []),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(this, Invocation.method(#ensureSignedIn, [])),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(this, Invocation.method(#ensureSignedIn, [])),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> signInWithGoogle() =>
+  _i5.Future<_i3.AuthOutcome> signInWithGoogle() =>
       (super.noSuchMethod(
             Invocation.method(#signInWithGoogle, []),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#signInWithGoogle, []),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#signInWithGoogle, []),
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> registerWithEmail({
+  _i5.Future<_i3.AuthOutcome> signInWithApple() =>
+      (super.noSuchMethod(
+            Invocation.method(#signInWithApple, []),
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(this, Invocation.method(#signInWithApple, [])),
+            ),
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
+              _FakeAuthOutcome_1(this, Invocation.method(#signInWithApple, [])),
+            ),
+          )
+          as _i5.Future<_i3.AuthOutcome>);
+
+  @override
+  _i5.Future<_i3.AuthOutcome> registerWithEmail({
     required String? email,
     required String? password,
   }) =>
@@ -112,7 +126,7 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
               #email: email,
               #password: password,
             }),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#registerWithEmail, [], {
@@ -121,7 +135,7 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
                 }),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#registerWithEmail, [], {
@@ -131,10 +145,10 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> signInWithEmail({
+  _i5.Future<_i3.AuthOutcome> signInWithEmail({
     required String? email,
     required String? password,
   }) =>
@@ -143,7 +157,7 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
               #email: email,
               #password: password,
             }),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#signInWithEmail, [], {
@@ -152,7 +166,7 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
                 }),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#signInWithEmail, [], {
@@ -162,114 +176,114 @@ class MockAuthService extends _i1.Mock implements _i3.AuthService {
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> sendVerificationEmail() =>
+  _i5.Future<_i3.AuthOutcome> sendVerificationEmail() =>
       (super.noSuchMethod(
             Invocation.method(#sendVerificationEmail, []),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#sendVerificationEmail, []),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#sendVerificationEmail, []),
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<bool> refreshVerificationStatus() =>
+  _i5.Future<bool> refreshVerificationStatus() =>
       (super.noSuchMethod(
             Invocation.method(#refreshVerificationStatus, []),
-            returnValue: _i4.Future<bool>.value(false),
-            returnValueForMissingStub: _i4.Future<bool>.value(false),
+            returnValue: _i5.Future<bool>.value(false),
+            returnValueForMissingStub: _i5.Future<bool>.value(false),
           )
-          as _i4.Future<bool>);
+          as _i5.Future<bool>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> sendPasswordResetEmail(String? email) =>
+  _i5.Future<_i3.AuthOutcome> sendPasswordResetEmail(String? email) =>
       (super.noSuchMethod(
             Invocation.method(#sendPasswordResetEmail, [email]),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#sendPasswordResetEmail, [email]),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#sendPasswordResetEmail, [email]),
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<void> signOut() =>
+  _i5.Future<void> signOut() =>
       (super.noSuchMethod(
             Invocation.method(#signOut, []),
-            returnValue: _i4.Future<void>.value(),
-            returnValueForMissingStub: _i4.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i4.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> checkRecentSignIn() =>
+  _i5.Future<_i3.AuthOutcome> checkRecentSignIn() =>
       (super.noSuchMethod(
             Invocation.method(#checkRecentSignIn, []),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#checkRecentSignIn, []),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#checkRecentSignIn, []),
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> deleteAccount() =>
+  _i5.Future<_i3.AuthOutcome> deleteAccount() =>
       (super.noSuchMethod(
             Invocation.method(#deleteAccount, []),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(this, Invocation.method(#deleteAccount, [])),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(this, Invocation.method(#deleteAccount, [])),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 
   @override
-  _i4.Future<_i3.AuthOutcome> linkOrSignInForTest(
-    _i5.AuthCredential? credential,
+  _i5.Future<_i3.AuthOutcome> linkOrSignInForTest(
+    _i6.AuthCredential? credential,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#linkOrSignInForTest, [credential]),
-            returnValue: _i4.Future<_i3.AuthOutcome>.value(
+            returnValue: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#linkOrSignInForTest, [credential]),
               ),
             ),
-            returnValueForMissingStub: _i4.Future<_i3.AuthOutcome>.value(
+            returnValueForMissingStub: _i5.Future<_i3.AuthOutcome>.value(
               _FakeAuthOutcome_1(
                 this,
                 Invocation.method(#linkOrSignInForTest, [credential]),
               ),
             ),
           )
-          as _i4.Future<_i3.AuthOutcome>);
+          as _i5.Future<_i3.AuthOutcome>);
 }

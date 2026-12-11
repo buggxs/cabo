@@ -1,40 +1,12 @@
+import 'package:cabo/domain/application/apple_auth_errors.dart';
+import 'package:cabo/domain/application/auth_outcome.dart';
 import 'package:cabo/misc/utils/logger.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-enum AuthError {
-  // Client side validation only, never returned by Firebase.
-  passwordMismatch,
-  emailRequired,
-  passwordRequired,
-  invalidCredentials,
-  emailAlreadyInUse,
-  credentialAlreadyInUse,
-  providerAlreadyLinked,
-  weakPassword,
-  invalidEmail,
-  tooManyRequests,
-  network,
-  requiresRecentLogin,
-  cancelled,
-  unknown,
-}
-
-class AuthOutcome extends Equatable {
-  const AuthOutcome.success() : error = null;
-
-  const AuthOutcome.failure(this.error);
-
-  final AuthError? error;
-
-  bool get isSuccess => error == null;
-
-  @override
-  List<Object?> get props => <Object?>[error];
-}
+export 'package:cabo/domain/application/auth_outcome.dart';
 
 /// Wraps Firebase Auth so the rest of the app never touches
 /// [FirebaseAuth.instance] directly and stays testable.
@@ -68,6 +40,19 @@ class AuthService with LoggerMixin {
     'https://www.googleapis.com/auth/userinfo.email',
   ];
 
+  static const String _appleProviderId = 'apple.com';
+
+  // The e-mail is what makes the account count as confirmed for publishing.
+  // The name is never shown in the app, so it is not requested.
+  static const String _appleEmailScope = 'email';
+
+  // Revoking the Apple token needs a fresh authorization code, which only
+  // the re-authentication right before a deletion provides.
+  String? _appleAuthorizationCode;
+
+  AppleAuthProvider get _appleProvider =>
+      AppleAuthProvider()..addScope(_appleEmailScope);
+
   User? get currentUser => _auth.currentUser;
 
   // Superset of authStateChanges: also fires when credentials are linked
@@ -96,7 +81,7 @@ class AuthService with LoggerMixin {
       return const AuthOutcome.success();
     } on FirebaseAuthException catch (e) {
       logger.warning('Anonymous sign-in failed: ${e.code} ${e.message}');
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error during anonymous sign-in', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
@@ -127,12 +112,33 @@ class AuthService with LoggerMixin {
       return await _linkOrSignIn(credential);
     } on FirebaseAuthException catch (e) {
       logger.severe('Error during Google sign-in: ${e.message}', e);
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     } on GoogleSignInException catch (e) {
       logger.warning('Google sign-in aborted: ${e.code}');
       return const AuthOutcome.failure(AuthError.cancelled);
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error during Google sign-in', e, stackTrace);
+      return const AuthOutcome.failure(AuthError.unknown);
+    }
+  }
+
+  Future<AuthOutcome> signInWithApple() async {
+    try {
+      await _linkOrSignInWithApple();
+      return const AuthOutcome.success();
+    } on FirebaseAuthException catch (e) {
+      if (e.isCancellation) {
+        logger.info('Apple sign-in aborted: ${e.code}');
+        return const AuthOutcome.failure(AuthError.cancelled);
+      }
+      if (e.isMissingAppleAccount) {
+        logger.info('Apple sign-in unavailable: ${e.message}');
+        return const AuthOutcome.failure(AuthError.appleAccountMissing);
+      }
+      logger.severe('Error during Apple sign-in: ${e.code}', e);
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
+    } on Object catch (e, stackTrace) {
+      logger.severe('Unexpected error during Apple sign-in', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
     }
   }
@@ -160,7 +166,7 @@ class AuthService with LoggerMixin {
       return const AuthOutcome.success();
     } on FirebaseAuthException catch (e) {
       logger.warning('Registration failed: ${e.code}');
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error during registration', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
@@ -178,7 +184,7 @@ class AuthService with LoggerMixin {
       return const AuthOutcome.success();
     } on FirebaseAuthException catch (e) {
       logger.warning('E-mail sign-in failed: ${e.code}');
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error during e-mail sign-in', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
@@ -208,26 +214,10 @@ class AuthService with LoggerMixin {
       return const AuthOutcome.success();
     } on FirebaseFunctionsException catch (e) {
       logger.warning('Mail function $name failed: ${e.code} ${e.message}');
-      return AuthOutcome.failure(_mapFunctionError(e));
+      return AuthOutcome.failure(AuthError.fromFunctionCode(e.code));
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error calling $name', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
-    }
-  }
-
-  AuthError _mapFunctionError(FirebaseFunctionsException exception) {
-    switch (exception.code) {
-      case 'resource-exhausted':
-        return AuthError.tooManyRequests;
-      case 'invalid-argument':
-        return AuthError.invalidEmail;
-      case 'unauthenticated':
-        return AuthError.invalidCredentials;
-      case 'unavailable':
-      case 'deadline-exceeded':
-        return AuthError.network;
-      default:
-        return AuthError.unknown;
     }
   }
 
@@ -265,6 +255,9 @@ class AuthService with LoggerMixin {
     if (user == null) {
       return const AuthOutcome.failure(AuthError.unknown);
     }
+    if (_isAppleAccount(user)) {
+      return _reauthenticateWithApple(user);
+    }
     try {
       final IdTokenResult token = await user.getIdTokenResult();
       final DateTime? authTime = token.authTime;
@@ -276,7 +269,7 @@ class AuthService with LoggerMixin {
           : const AuthOutcome.failure(AuthError.requiresRecentLogin);
     } on FirebaseAuthException catch (e) {
       logger.warning('Could not read the sign-in time: ${e.code}');
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     }
   }
 
@@ -287,11 +280,14 @@ class AuthService with LoggerMixin {
       return const AuthOutcome.failure(AuthError.unknown);
     }
     try {
+      if (_isAppleAccount(user)) {
+        await _revokeAppleToken();
+      }
       await user.delete();
       return const AuthOutcome.success();
     } on FirebaseAuthException catch (e) {
       logger.warning('Account deletion failed: ${e.code}');
-      return AuthOutcome.failure(_mapError(e));
+      return AuthOutcome.failure(AuthError.fromAuthCode(e.code));
     } on Object catch (e, stackTrace) {
       logger.severe('Unexpected error during account deletion', e, stackTrace);
       return const AuthOutcome.failure(AuthError.unknown);
@@ -325,36 +321,74 @@ class AuthService with LoggerMixin {
   Future<AuthOutcome> linkOrSignInForTest(AuthCredential credential) =>
       _linkOrSignIn(credential);
 
+  // Same rules as _linkOrSignIn. The Apple sheet builds the credential
+  // natively, so on a conflict Firebase hands it back for the sign-in instead
+  // of asking the user a second time.
+  Future<void> _linkOrSignInWithApple() async {
+    final User? current = _auth.currentUser;
+    if (current == null || !current.isAnonymous) {
+      await _auth.signInWithProvider(_appleProvider);
+      return;
+    }
+    try {
+      await current.linkWithProvider(_appleProvider);
+    } on FirebaseAuthException catch (e) {
+      if (!_isAccountConflict(e.code)) {
+        rethrow;
+      }
+      logger.info('Apple account already exists (${e.code}), signing in.');
+      final AuthCredential? credential = e.credential;
+      if (credential == null) {
+        await _auth.signInWithProvider(_appleProvider);
+        return;
+      }
+      await _auth.signInWithCredential(credential);
+    }
+  }
+
+  // Apple accounts always confirm again instead of failing on a stale
+  // session: the deletion needs a fresh authorization code anyway.
+  Future<AuthOutcome> _reauthenticateWithApple(User user) async {
+    try {
+      final UserCredential credential = await user.reauthenticateWithProvider(
+        _appleProvider,
+      );
+      _appleAuthorizationCode =
+          credential.additionalUserInfo?.authorizationCode;
+      return const AuthOutcome.success();
+    } on FirebaseAuthException catch (e) {
+      logger.warning('Apple re-authentication failed: ${e.code}');
+      return AuthOutcome.failure(
+        e.isCancellation ? AuthError.cancelled : AuthError.fromAuthCode(e.code),
+      );
+    }
+  }
+
+  // Best effort: a failed revocation must not keep the account alive. The
+  // user can still remove Cabo in the Apple ID settings.
+  Future<void> _revokeAppleToken() async {
+    final String? authorizationCode = _appleAuthorizationCode;
+    _appleAuthorizationCode = null;
+    if (authorizationCode == null) {
+      logger.warning('No Apple authorization code, token not revoked.');
+      return;
+    }
+    try {
+      await _auth.revokeTokenWithAuthorizationCode(authorizationCode);
+    } on FirebaseAuthException catch (e) {
+      logger.warning('Could not revoke the Apple token: ${e.code}');
+    }
+  }
+
+  bool _isAppleAccount(User user) {
+    return user.providerData.any(
+      (UserInfo info) => info.providerId == _appleProviderId,
+    );
+  }
+
   bool _isAccountConflict(String code) {
     return code == 'credential-already-in-use' ||
         code == 'email-already-in-use' ||
         code == 'provider-already-linked';
-  }
-
-  AuthError _mapError(FirebaseAuthException exception) {
-    switch (exception.code) {
-      case 'user-not-found':
-      case 'wrong-password':
-      case 'invalid-credential':
-        return AuthError.invalidCredentials;
-      case 'email-already-in-use':
-        return AuthError.emailAlreadyInUse;
-      case 'credential-already-in-use':
-        return AuthError.credentialAlreadyInUse;
-      case 'provider-already-linked':
-        return AuthError.providerAlreadyLinked;
-      case 'weak-password':
-        return AuthError.weakPassword;
-      case 'invalid-email':
-        return AuthError.invalidEmail;
-      case 'too-many-requests':
-        return AuthError.tooManyRequests;
-      case 'network-request-failed':
-        return AuthError.network;
-      case 'requires-recent-login':
-        return AuthError.requiresRecentLogin;
-      default:
-        return AuthError.unknown;
-    }
   }
 }

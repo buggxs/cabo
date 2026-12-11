@@ -64,8 +64,10 @@
   "authScreenSignInHeadline": "Prêt pour ta prochaine aventure ?",
   "authScreenSignInToPublish": "Inscris-toi pour publier ta partie.",
   "authScreenSignInPrivacyHint": "Sûr et rapide. Nous ne partageons jamais tes données personnelles.",
+  "authScreenSignInWithApple": "Se connecter avec Apple",
   "authScreenSignInWithGoogle": "Se connecter avec Google",
   "authScreenSignInFailed": "La connexion a échoué. Réessaie.",
+  "authScreenAppleAccountMissing": "Connecte-toi à ton compte Apple dans les Réglages iOS pour utiliser cette option.",
   "authScreenSignInWithEmail": "Connexion/inscription par e-mail",
   "authScreenEmail": "E-mail",
   "authScreenPassword": "Mot de passe",
@@ -239,5 +241,7 @@
   "designClassicDescription": "Le look vert foncé d'origine avec image de fond.",
   "errorScreenTitle": "Erreur",
   "errorScreenMessage": "Une erreur s'est produite.",
-  "statsScreenNoPlayers": "Aucun joueur trouvé !"
+  "statsScreenNoPlayers": "Aucun joueur trouvé !",
+  "privacyPolicyTitle": "Politique de confidentialité",
+  "aboutScreenFeedbackPrivacyNotice": "Ton texte est enregistré comme tâche publique sur GitHub. Nous seuls voyons ton adresse e-mail et ton image."
 }

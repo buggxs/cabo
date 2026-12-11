@@ -64,8 +64,10 @@
   "authScreenSignInHeadline": "Bereit für dein nächstes Abenteuer?",
   "authScreenSignInToPublish": "Melde dich an, um dein Spiel zu veröffentlichen.",
   "authScreenSignInPrivacyHint": "Sicher und schnell. Wir teilen niemals deine privaten Daten.",
+  "authScreenSignInWithApple": "Mit Apple anmelden",
   "authScreenSignInWithGoogle": "Mit Google anmelden",
   "authScreenSignInFailed": "Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
+  "authScreenAppleAccountMissing": "Melde dich in den iOS-Einstellungen mit deinem Apple Account an, um diese Anmeldung zu nutzen.",
   "authScreenSignInWithEmail": "Mit E-Mail anmelden/registrieren",
   "authScreenEmail": "E-Mail",
   "authScreenPassword": "Passwort",
@@ -239,5 +241,7 @@
   "designClassicDescription": "Das ursprüngliche dunkelgrüne Design mit Hintergrundbild.",
   "errorScreenTitle": "Fehler",
   "errorScreenMessage": "Etwas ist schiefgelaufen.",
-  "statsScreenNoPlayers": "Keine Spieler gefunden!"
+  "statsScreenNoPlayers": "Keine Spieler gefunden!",
+  "privacyPolicyTitle": "Datenschutzerklärung",
+  "aboutScreenFeedbackPrivacyNotice": "Dein Text wird als öffentliche Aufgabe auf GitHub gespeichert. E-Mail-Adresse und Bild sehen nur wir."
 }

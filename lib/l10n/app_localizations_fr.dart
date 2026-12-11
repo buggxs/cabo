@@ -218,10 +218,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sûr et rapide. Nous ne partageons jamais tes données personnelles.';
 
   @override
+  String get authScreenSignInWithApple => 'Se connecter avec Apple';
+
+  @override
   String get authScreenSignInWithGoogle => 'Se connecter avec Google';
 
   @override
   String get authScreenSignInFailed => 'La connexion a échoué. Réessaie.';
+
+  @override
+  String get authScreenAppleAccountMissing =>
+      'Connecte-toi à ton compte Apple dans les Réglages iOS pour utiliser cette option.';
 
   @override
   String get authScreenSignInWithEmail => 'Connexion/inscription par e-mail';
@@ -811,4 +818,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsScreenNoPlayers => 'Aucun joueur trouvé !';
+
+  @override
+  String get privacyPolicyTitle => 'Politique de confidentialité';
+
+  @override
+  String get aboutScreenFeedbackPrivacyNotice =>
+      'Ton texte est enregistré comme tâche publique sur GitHub. Nous seuls voyons ton adresse e-mail et ton image.';
 }

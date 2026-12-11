@@ -1096,6 +1096,41 @@ class MockitoUserCredential extends _i1.Mock implements _i4.UserCredential {}
 /// See the documentation for Mockito's code generation for more information.
 class MockIdTokenResult extends _i1.Mock implements _i3.IdTokenResult {}
 
+/// A class which mocks [UserInfo].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockUserInfo extends _i1.Mock implements _i3.UserInfo {
+  @override
+  String get providerId =>
+      (super.noSuchMethod(
+            Invocation.getter(#providerId),
+            returnValue: _i10.dummyValue<String>(
+              this,
+              Invocation.getter(#providerId),
+            ),
+            returnValueForMissingStub: _i10.dummyValue<String>(
+              this,
+              Invocation.getter(#providerId),
+            ),
+          )
+          as String);
+}
+
+/// A class which mocks [AdditionalUserInfo].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockAdditionalUserInfo extends _i1.Mock
+    implements _i3.AdditionalUserInfo {
+  @override
+  bool get isNewUser =>
+      (super.noSuchMethod(
+            Invocation.getter(#isNewUser),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+}
+
 /// A class which mocks [GoogleSignIn].
 ///
 /// See the documentation for Mockito's code generation for more information.

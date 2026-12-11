@@ -2,6 +2,9 @@ import 'package:cabo/domain/application/auth_service.dart';
 import 'package:cabo/l10n/app_localizations.dart';
 
 extension AuthErrorL10n on AuthError {
+  // Shown as a neutral hint: nothing went wrong, the device lacks a setup.
+  bool get isHint => this == AuthError.appleAccountMissing;
+
   String message(AppLocalizations l10n) {
     switch (this) {
       case AuthError.passwordMismatch:
@@ -26,6 +29,8 @@ extension AuthErrorL10n on AuthError {
         return l10n.authScreenNetworkError;
       case AuthError.requiresRecentLogin:
         return l10n.deleteAccountRequiresRecentLogin;
+      case AuthError.appleAccountMissing:
+        return l10n.authScreenAppleAccountMissing;
       case AuthError.cancelled:
       case AuthError.unknown:
         return l10n.authScreenSignInFailed;

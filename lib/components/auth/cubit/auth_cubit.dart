@@ -31,10 +31,18 @@ class AuthCubit extends Cubit<AuthFormState> {
 
   void showRegister() => _safeEmit(state.copyWith(mode: AuthMode.register));
 
-  Future<void> signInWithGoogle() async {
+  Future<void> signInWithGoogle() =>
+      _signInWithProvider(_authService.signInWithGoogle);
+
+  Future<void> signInWithApple() =>
+      _signInWithProvider(_authService.signInWithApple);
+
+  Future<void> _signInWithProvider(
+    Future<AuthOutcome> Function() signIn,
+  ) async {
     _safeEmit(state.copyWith(isSubmitting: true));
-    final AuthOutcome outcome = await _authService.signInWithGoogle();
-    // Cancelling the Google sheet is not a failure worth showing.
+    final AuthOutcome outcome = await signIn();
+    // Cancelling the provider sheet is not a failure worth showing.
     final bool isCancelled = outcome.error == AuthError.cancelled;
     _safeEmit(
       state.copyWith(

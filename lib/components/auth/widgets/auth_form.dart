@@ -36,7 +36,6 @@ class _AuthFormContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final AuthCubit cubit = context.read<AuthCubit>();
     final AuthFormState state = context.watch<AuthCubit>().state;
     final ApplicationState appState = context.watch<ApplicationCubit>().state;
 
@@ -80,7 +79,7 @@ class _AuthFormContent extends StatelessWidget {
           if (state.isSubmitting && state.mode == AuthMode.chooser)
             CircularProgressIndicator(color: CaboTheme.m3Primary)
           else
-            _ModeContent(mode: state.mode, onGoogle: cubit.signInWithGoogle),
+            _ModeContent(mode: state.mode),
           if (state.error != null &&
               state.mode == AuthMode.chooser) ...<Widget>[
             const SizedBox(height: 12),
@@ -88,7 +87,9 @@ class _AuthFormContent extends StatelessWidget {
               state.error!.message(l10n),
               textAlign: TextAlign.center,
               style: CaboTheme.labelSmallStyle.copyWith(
-                color: CaboTheme.m3Error,
+                color: state.error!.isHint
+                    ? CaboTheme.onSurfaceVariant
+                    : CaboTheme.m3Error,
               ),
             ),
           ],
@@ -110,18 +111,19 @@ class _AuthFormContent extends StatelessWidget {
 }
 
 class _ModeContent extends StatelessWidget {
-  const _ModeContent({required this.mode, required this.onGoogle});
+  const _ModeContent({required this.mode});
 
   final AuthMode mode;
-  final Future<void> Function() onGoogle;
 
   @override
   Widget build(BuildContext context) {
     switch (mode) {
       case AuthMode.chooser:
+        final AuthCubit cubit = context.read<AuthCubit>();
         return AuthProviderChoice(
-          onGooglePressed: onGoogle,
-          onEmailPressed: context.read<AuthCubit>().showSignIn,
+          onApplePressed: cubit.signInWithApple,
+          onGooglePressed: cubit.signInWithGoogle,
+          onEmailPressed: cubit.showSignIn,
         );
       case AuthMode.signIn:
         return const EmailSignInForm();

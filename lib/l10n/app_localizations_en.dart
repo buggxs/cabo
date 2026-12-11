@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -217,10 +218,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Safe and fast. We never share your private data.';
 
   @override
+  String get authScreenSignInWithApple => 'Sign in with Apple';
+
+  @override
   String get authScreenSignInWithGoogle => 'Log in with Google';
 
   @override
   String get authScreenSignInFailed => 'Sign in failed. Please try again.';
+
+  @override
+  String get authScreenAppleAccountMissing =>
+      'Sign in to your Apple Account in the iOS Settings to use this option.';
 
   @override
   String get authScreenSignInWithEmail => 'Log in/register with e-mail';
@@ -804,4 +812,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsScreenNoPlayers => 'No players found!';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get aboutScreenFeedbackPrivacyNotice =>
+      'Your text is stored as a public issue on GitHub. Only we can see your e-mail address and image.';
 }
