@@ -87,6 +87,9 @@ class AccountDeletionCubit extends Cubit<AccountDeletionState>
         await _authService.signOut();
         await _authService.ensureSignedIn();
         _emitStatus(AccountDeletionStatus.requiresRecentLogin);
+      // The user closed the Apple confirmation: nothing was deleted.
+      case AuthError.cancelled:
+        _emitStatus(AccountDeletionStatus.idle);
       case AuthError.network:
         _emitStatus(AccountDeletionStatus.noConnection);
       default:

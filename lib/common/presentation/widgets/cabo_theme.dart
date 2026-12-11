@@ -49,6 +49,17 @@ class CaboTheme {
   // Only the alpha channel of a fade mask is used.
   static const Color edgeFadeMask = Color(0xFF000000);
 
+  // Sign in with Apple: Apple's guidelines prescribe the black button with
+  // the system font, independent of the active design.
+  static const Color appleSignInBackground = Color(0xFF000000);
+  static const Color onAppleSignIn = Color(0xFFFFFFFF);
+  static const TextStyle appleSignInLabelStyle = TextStyle(
+    fontFamily: 'CupertinoSystemText',
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
+    color: onAppleSignIn,
+  );
+
   // ---------------------------------------------------------------------------
   // Surfaces whose tone has no matching palette role in the modern design.
   // ---------------------------------------------------------------------------

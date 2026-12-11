@@ -16,6 +16,8 @@ import 'auth_service_test.mocks.dart';
   MockSpec<User>(as: #MockitoUser),
   MockSpec<UserCredential>(as: #MockitoUserCredential),
   MockSpec<IdTokenResult>(),
+  MockSpec<UserInfo>(),
+  MockSpec<AdditionalUserInfo>(),
   MockSpec<GoogleSignIn>(),
   MockSpec<GoogleSignInAccount>(),
   MockSpec<GoogleSignInAuthorizationClient>(),
@@ -263,6 +265,67 @@ void main() {
     });
   });
 
+  group('AuthService.signInWithApple', () {
+    late MockitoFirebaseAuth auth;
+    late MockitoUser anonymous;
+    late AuthService service;
+
+    setUp(() {
+      auth = MockitoFirebaseAuth();
+      anonymous = MockitoUser();
+      service = AuthService(auth: auth);
+      when(auth.currentUser).thenReturn(anonymous);
+      when(anonymous.isAnonymous).thenReturn(true);
+    });
+
+    test('links onto the anonymous user instead of replacing it', () async {
+      when(
+        anonymous.linkWithProvider(any),
+      ).thenAnswer((_) async => MockitoUserCredential());
+
+      final AuthOutcome outcome = await service.signInWithApple();
+
+      expect(outcome.isSuccess, isTrue);
+      verify(anonymous.linkWithProvider(any)).called(1);
+      verifyNever(auth.signInWithProvider(any));
+    });
+
+    test('reports a closed Apple sheet as cancelled', () async {
+      when(
+        anonymous.linkWithProvider(any),
+      ).thenThrow(FirebaseAuthException(code: 'canceled'));
+
+      final AuthOutcome outcome = await service.signInWithApple();
+
+      expect(outcome.error, AuthError.cancelled);
+    });
+
+    test('signs in with the returned credential on a conflict', () async {
+      // The Apple sheet must not open a second time: Firebase hands back the
+      // credential of the existing account with the error.
+      final AuthCredential existing = AuthCredential(
+        providerId: 'apple.com',
+        signInMethod: 'apple.com',
+        token: 1,
+      );
+      when(anonymous.linkWithProvider(any)).thenThrow(
+        FirebaseAuthException(
+          code: 'credential-already-in-use',
+          credential: existing,
+        ),
+      );
+      when(
+        auth.signInWithCredential(existing),
+      ).thenAnswer((_) async => MockitoUserCredential());
+
+      final AuthOutcome outcome = await service.signInWithApple();
+
+      expect(outcome.isSuccess, isTrue);
+      verify(auth.signInWithCredential(existing)).called(1);
+      verifyNever(auth.signInWithProvider(any));
+    });
+  });
+
   group('AuthService.signInWithEmail', () {
     test('maps wrong credentials to invalidCredentials', () async {
       final MockFirebaseAuth auth = MockFirebaseAuth();
@@ -436,5 +499,52 @@ void main() {
 
       expect(outcome.error, AuthError.requiresRecentLogin);
     });
+
+    void stubAppleReauthentication() {
+      final MockUserInfo appleInfo = MockUserInfo();
+      final MockitoUserCredential credential = MockitoUserCredential();
+      final MockAdditionalUserInfo additionalInfo = MockAdditionalUserInfo();
+      when(appleInfo.providerId).thenReturn('apple.com');
+      when(user.providerData).thenReturn(<UserInfo>[appleInfo]);
+      when(
+        user.reauthenticateWithProvider(any),
+      ).thenAnswer((_) async => credential);
+      when(credential.additionalUserInfo).thenReturn(additionalInfo);
+      when(additionalInfo.authorizationCode).thenReturn('fresh-code');
+    }
+
+    test('revokes the Apple token with a fresh code before deleting', () async {
+      // Apple accounts confirm again right before the deletion, because only
+      // that yields the authorization code needed to revoke the token.
+      stubAppleReauthentication();
+
+      final AuthOutcome check = await service.checkRecentSignIn();
+      final AuthOutcome deletion = await service.deleteAccount();
+
+      expect(check.isSuccess, isTrue);
+      expect(deletion.isSuccess, isTrue);
+      verifyInOrder(<dynamic>[
+        auth.revokeTokenWithAuthorizationCode('fresh-code'),
+        user.delete(),
+      ]);
+    });
+
+    test(
+      'deletes the account even when revoking the Apple token fails',
+      () async {
+        // Without the Apple key in Firebase the revocation always fails; the
+        // account must still be deleted.
+        stubAppleReauthentication();
+        when(
+          auth.revokeTokenWithAuthorizationCode(any),
+        ).thenThrow(FirebaseAuthException(code: 'invalid-credential'));
+
+        await service.checkRecentSignIn();
+        final AuthOutcome deletion = await service.deleteAccount();
+
+        expect(deletion.isSuccess, isTrue);
+        verify(user.delete()).called(1);
+      },
+    );
   });
 }

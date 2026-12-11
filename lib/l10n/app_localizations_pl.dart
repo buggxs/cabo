@@ -218,6 +218,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Bezpiecznie i szybko. Nigdy nie udostępniamy Twoich prywatnych danych.';
 
   @override
+  String get authScreenSignInWithApple => 'Zaloguj się przez Apple';
+
+  @override
   String get authScreenSignInWithGoogle => 'Zaloguj się przez Google';
 
   @override

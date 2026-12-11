@@ -64,6 +64,7 @@
   "authScreenSignInHeadline": "Prêt pour ta prochaine aventure ?",
   "authScreenSignInToPublish": "Inscris-toi pour publier ta partie.",
   "authScreenSignInPrivacyHint": "Sûr et rapide. Nous ne partageons jamais tes données personnelles.",
+  "authScreenSignInWithApple": "Se connecter avec Apple",
   "authScreenSignInWithGoogle": "Se connecter avec Google",
   "authScreenSignInFailed": "La connexion a échoué. Réessaie.",
   "authScreenSignInWithEmail": "Connexion/inscription par e-mail",

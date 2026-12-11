@@ -219,6 +219,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sicher und schnell. Wir teilen niemals deine privaten Daten.';
 
   @override
+  String get authScreenSignInWithApple => 'Mit Apple anmelden';
+
+  @override
   String get authScreenSignInWithGoogle => 'Mit Google anmelden';
 
   @override
