@@ -229,6 +229,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Anmeldung fehlgeschlagen. Bitte versuche es erneut.';
 
   @override
+  String get authScreenAppleAccountMissing =>
+      'Melde dich in den iOS-Einstellungen mit deinem Apple Account an, um diese Anmeldung zu nutzen.';
+
+  @override
   String get authScreenSignInWithEmail => 'Mit E-Mail anmelden/registrieren';
 
   @override

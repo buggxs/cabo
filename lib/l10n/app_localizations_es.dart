@@ -228,6 +228,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo iniciar sesión. Inténtalo de nuevo.';
 
   @override
+  String get authScreenAppleAccountMissing =>
+      'Inicia sesión con tu cuenta de Apple en los Ajustes de iOS para usar esta opción.';
+
+  @override
   String get authScreenSignInWithEmail =>
       'Iniciar sesión/registrarse con e-mail';
 

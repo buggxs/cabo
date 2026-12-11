@@ -512,6 +512,12 @@ abstract class AppLocalizations {
   /// **'Sign in failed. Please try again.'**
   String get authScreenSignInFailed;
 
+  /// No description provided for @authScreenAppleAccountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Apple Account in the iOS Settings to use this option.'**
+  String get authScreenAppleAccountMissing;
+
   /// No description provided for @authScreenSignInWithEmail.
   ///
   /// In en, this message translates to:

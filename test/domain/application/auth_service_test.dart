@@ -300,6 +300,38 @@ void main() {
       expect(outcome.error, AuthError.cancelled);
     });
 
+    test('reports a missing Apple Account instead of a failure', () async {
+      // Message format of firebase_auth for ASAuthorizationError.unknown.
+      when(anonymous.linkWithProvider(any)).thenThrow(
+        FirebaseAuthException(
+          code: 'unknown',
+          message:
+              'The operation couldn’t be completed. '
+              '(Domain=com.apple.AuthenticationServices.AuthorizationError '
+              'Code=1000)',
+        ),
+      );
+
+      final AuthOutcome outcome = await service.signInWithApple();
+
+      expect(outcome.error, AuthError.appleAccountMissing);
+    });
+
+    test('keeps other unknown errors as failures', () async {
+      when(anonymous.linkWithProvider(any)).thenThrow(
+        FirebaseAuthException(
+          code: 'unknown',
+          message:
+              'An internal error has occurred. '
+              '(Domain=FIRAuthErrorDomain Code=17999)',
+        ),
+      );
+
+      final AuthOutcome outcome = await service.signInWithApple();
+
+      expect(outcome.error, AuthError.unknown);
+    });
+
     test('signs in with the returned credential on a conflict', () async {
       // The Apple sheet must not open a second time: Firebase hands back the
       // credential of the existing account with the error.

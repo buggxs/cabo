@@ -87,7 +87,9 @@ class _AuthFormContent extends StatelessWidget {
               state.error!.message(l10n),
               textAlign: TextAlign.center,
               style: CaboTheme.labelSmallStyle.copyWith(
-                color: CaboTheme.m3Error,
+                color: state.error!.isHint
+                    ? CaboTheme.onSurfaceVariant
+                    : CaboTheme.m3Error,
               ),
             ),
           ],

@@ -227,6 +227,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authScreenSignInFailed => 'La connexion a échoué. Réessaie.';
 
   @override
+  String get authScreenAppleAccountMissing =>
+      'Connecte-toi à ton compte Apple dans les Réglages iOS pour utiliser cette option.';
+
+  @override
   String get authScreenSignInWithEmail => 'Connexion/inscription par e-mail';
 
   @override
