@@ -2,5 +2,5 @@ Cabo Board gibt es jetzt auch für das iPhone:
 • Punkte jeder Runde schnell eintragen, die App rechnet und wendet die Regeln an
 • Regelvarianten wie Kamikaze und „Exakt 100“
 • Spielhistorie, Rangliste und Statistiken
-• Spiele veröffentlichen und per QR-Code gemeinsam verfolgen
+• Spiele veröffentlichen und per QR-Code gemeinsam verfolgen, Anmeldung auch mit „Mit Apple anmelden“
 • Auf Deutsch, Englisch, Spanisch, Französisch und Polnisch
