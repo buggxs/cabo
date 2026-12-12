@@ -1,0 +1,1 @@
+kartenspiel,punkte,zählen,zähler,spielblock,rechner,runden,score,freunde,qr,spieleabend,kamikaze
