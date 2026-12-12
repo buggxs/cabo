@@ -11,18 +11,23 @@ class PrivacyPolicyTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
+    // Cards in the app draw their own background, which would hide the ink
+    // splash of a ListTile without its own Material.
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
+        ),
+        leading: Icon(Icons.privacy_tip_outlined, color: CaboTheme.m3Primary),
+        title: Text(
+          context.l10n.privacyPolicyTitle,
+          style: CaboTheme.bodyMediumStyle.copyWith(color: CaboTheme.onSurface),
+        ),
+        trailing: Icon(Icons.open_in_new, color: CaboTheme.onSurfaceVariant),
+        onTap: () => unawaited(PrivacyPolicy.open()),
       ),
-      leading: Icon(Icons.privacy_tip_outlined, color: CaboTheme.m3Primary),
-      title: Text(
-        context.l10n.privacyPolicyTitle,
-        style: CaboTheme.bodyMediumStyle.copyWith(color: CaboTheme.onSurface),
-      ),
-      trailing: Icon(Icons.open_in_new, color: CaboTheme.onSurfaceVariant),
-      onTap: () => unawaited(PrivacyPolicy.open()),
     );
   }
 }
