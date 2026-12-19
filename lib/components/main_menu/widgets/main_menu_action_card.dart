@@ -4,9 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 /// Large action card on the main menu landing page (e.g. "Start New Board",
 /// "Join a Board"): icon badge on the left, title and description on the
-/// right, colored background with a bottom accent border. An optional
-/// [attachment] replaces the accent border and hangs below the card as one
-/// shape with a shared radius and shadow.
+/// right, colored background with a bottom accent border.
 class MainMenuActionCard extends StatelessWidget {
   const MainMenuActionCard({
     required this.icon,
@@ -18,7 +16,6 @@ class MainMenuActionCard extends StatelessWidget {
     required this.onTap,
     this.titleColor,
     this.decorationAsset,
-    this.attachment,
     super.key,
   });
 
@@ -30,48 +27,10 @@ class MainMenuActionCard extends StatelessWidget {
   final Color accentColor;
   final Color? titleColor;
   final String? decorationAsset;
-  final Widget? attachment;
   final VoidCallback onTap;
-
-  static const List<BoxShadow> _shadow = <BoxShadow>[
-    BoxShadow(
-      color: CaboTheme.cardShadow, // rgba(61,58,53,0.08)
-      blurRadius: 12,
-      offset: Offset(0, 4),
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
-    return attachment == null
-        ? _buildStandaloneCard(context)
-        : _buildCardWithAttachment(context);
-  }
-
-  Widget _buildCardWithAttachment(BuildContext context) {
-    final BorderRadius borderRadius = BorderRadius.circular(
-      CaboTheme.cardRadius,
-    );
-
-    return DecoratedBox(
-      decoration: BoxDecoration(borderRadius: borderRadius, boxShadow: _shadow),
-      child: ClipRRect(
-        borderRadius: borderRadius,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Material(
-              color: backgroundColor,
-              child: InkWell(onTap: onTap, child: _buildContent(context)),
-            ),
-            attachment!,
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStandaloneCard(BuildContext context) {
     return Material(
       color: backgroundColor,
       borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
@@ -83,46 +42,47 @@ class MainMenuActionCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(CaboTheme.cardRadius),
             border: Border(bottom: BorderSide(color: accentColor, width: 4)),
-            boxShadow: _shadow,
+            boxShadow: const <BoxShadow>[
+              BoxShadow(
+                color: CaboTheme.cardShadow, // rgba(61,58,53,0.08)
+                blurRadius: 12,
+                offset: Offset(0, 4),
+              ),
+            ],
           ),
-          child: _buildContent(context),
+          child: Stack(
+            children: <Widget>[
+              if (decorationAsset != null) _buildDecoration(),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    _buildIconBadge(),
+                    const SizedBox(width: 16),
+                    Expanded(child: _buildTexts(context)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  // The stack clips the decoration, so it never bleeds into an attachment.
-  Widget _buildContent(BuildContext context) {
-    return Stack(
-      children: <Widget>[
-        if (decorationAsset != null) _buildDecoration(),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              _buildIconBadge(),
-              const SizedBox(width: 16),
-              Expanded(child: _buildTexts(context)),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  // Subtle translucent accent that bleeds out of the bottom right corner and
-  // is clipped at the card edge.
+  // Subtle translucent accent in the bottom right corner, fully inside the
+  // card.
   Widget _buildDecoration() {
     return Positioned(
-      right: -16,
-      bottom: -16,
+      right: 12,
+      bottom: 8,
       child: IgnorePointer(
         child: Opacity(
           opacity: 0.12,
           child: SvgPicture.asset(
             decorationAsset!,
-            height: 120,
+            height: 96,
             colorFilter: ColorFilter.mode(foregroundColor, BlendMode.srcIn),
           ),
         ),
