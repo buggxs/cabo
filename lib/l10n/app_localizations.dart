@@ -176,6 +176,24 @@ abstract class AppLocalizations {
   /// **'Join an existing game to sync points with other players.'**
   String get mainMenuJoinBoardDescription;
 
+  /// No description provided for @mainMenuRunningGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue game'**
+  String get mainMenuRunningGameTitle;
+
+  /// No description provided for @mainMenuRunningGameRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No round played yet} =1{1 round played} other{{count} rounds played}}'**
+  String mainMenuRunningGameRounds(int count);
+
+  /// No description provided for @mainMenuRunningGameStartedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Started {dateTime}'**
+  String mainMenuRunningGameStartedAt(String dateTime);
+
   /// No description provided for @playerAmountDialogTitle.
   ///
   /// In en, this message translates to:

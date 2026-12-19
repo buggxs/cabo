@@ -7,8 +7,10 @@ import 'package:cabo/components/main_menu/cubit/main_menu_cubit.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_action_card.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_header.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_utility_tile.dart';
+import 'package:cabo/components/main_menu/widgets/running_game_tab.dart';
 import 'package:cabo/components/rule_set/rule_set_screen.dart';
 import 'package:cabo/components/settings/settings_screen.dart';
+import 'package:cabo/domain/game/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,6 +22,7 @@ class MainMenuScreenList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MainMenuCubit cubit = context.watch<MainMenuCubit>();
+    final Widget? runningGameTab = _buildRunningGameTab(cubit);
 
     return SafeArea(
       child: ScrollEdgeFade(
@@ -38,17 +41,8 @@ class MainMenuScreenList extends StatelessWidget {
                   children: <Widget>[
                     const MainMenuHeader(),
                     const SizedBox(height: 32),
-                    MainMenuActionCard(
-                      icon: Icons.add_circle,
-                      title: context.l10n.menuEntryTrackStats,
-                      description: context.l10n.mainMenuStartBoardDescription,
-                      backgroundColor: CaboTheme.primaryContainer,
-                      foregroundColor: CaboTheme.onPrimaryContainer,
-                      accentColor: CaboTheme.m3Primary,
-                      decorationAsset:
-                          'assets/images/background_button_icon.svg',
-                      onTap: () => cubit.showChoosePlayerScreen(),
-                    ),
+                    _buildStartCard(context, cubit, runningGameTab != null),
+                    ?runningGameTab,
                     const SizedBox(height: 16),
                     MainMenuActionCard(
                       icon: Icons.group_add,
@@ -69,6 +63,62 @@ class MainMenuScreenList extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildStartCard(
+    BuildContext context,
+    MainMenuCubit cubit,
+    bool hasRunningGameTab,
+  ) {
+    final Widget card = MainMenuActionCard(
+      icon: Icons.add_circle,
+      title: context.l10n.menuEntryTrackStats,
+      description: context.l10n.mainMenuStartBoardDescription,
+      backgroundColor: CaboTheme.primaryContainer,
+      foregroundColor: CaboTheme.onPrimaryContainer,
+      accentColor: CaboTheme.m3Primary,
+      decorationAsset: 'assets/images/background_button_icon.svg',
+      onTap: () => cubit.showChoosePlayerScreen(),
+    );
+    if (!hasRunningGameTab) {
+      return card;
+    }
+    // The tab's side edges continue behind the rounded bottom corners of the
+    // card, so both join without a gap while the card stays in front.
+    return Stack(
+      fit: StackFit.passthrough,
+      children: <Widget>[
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: CaboTheme.cardRadius,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: RunningGameTab.borderSide,
+                  right: RunningGameTab.borderSide,
+                ),
+              ),
+            ),
+          ),
+        ),
+        card,
+      ],
+    );
+  }
+
+  Widget? _buildRunningGameTab(MainMenuCubit cubit) {
+    final MainMenuState state = cubit.state;
+    final Game? runningGame = state is MainMenu ? state.runningGame : null;
+    if (runningGame == null) {
+      return null;
+    }
+    return RunningGameTab(
+      game: runningGame,
+      onTap: () => cubit.continueRunningGame(),
     );
   }
 

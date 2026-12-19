@@ -5,8 +5,12 @@ abstract class MainMenuState extends Equatable {
 }
 
 class MainMenu extends MainMenuState {
+  const MainMenu({this.runningGame});
+
+  final Game? runningGame;
+
   @override
-  List<Object> get props => <Object>[];
+  List<Object?> get props => <Object?>[runningGame];
 }
 
 class ChoosePlayers extends MainMenuState {

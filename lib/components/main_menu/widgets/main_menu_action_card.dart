@@ -71,18 +71,18 @@ class MainMenuActionCard extends StatelessWidget {
     );
   }
 
-  // Subtle translucent accent that bleeds out of the bottom right corner and
-  // is clipped at the card edge.
+  // Subtle translucent accent in the bottom right corner, fully inside the
+  // card.
   Widget _buildDecoration() {
     return Positioned(
-      right: -16,
-      bottom: -16,
+      right: 12,
+      bottom: 8,
       child: IgnorePointer(
         child: Opacity(
           opacity: 0.12,
           child: SvgPicture.asset(
             decorationAsset!,
-            height: 120,
+            height: 96,
             colorFilter: ColorFilter.mode(foregroundColor, BlendMode.srcIn),
           ),
         ),

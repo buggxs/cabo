@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -47,6 +46,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get mainMenuJoinBoardDescription =>
       'Tritt einem bestehenden Spiel bei, um Punkte mit anderen Spielern zu synchronisieren.';
+
+  @override
+  String get mainMenuRunningGameTitle => 'Spiel fortsetzen';
+
+  @override
+  String mainMenuRunningGameRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Runden gespielt',
+      one: '1 Runde gespielt',
+      zero: 'Noch keine Runde gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mainMenuRunningGameStartedAt(String dateTime) {
+    return 'Gestartet $dateTime';
+  }
 
   @override
   String get playerAmountDialogTitle => 'Spieler Anzahl';

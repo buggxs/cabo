@@ -11,6 +11,23 @@
   "mainMenuSubtitle": "Your digital scorepad for the physical card game.",
   "mainMenuStartBoardDescription": "Create a scoreboard for your game with friends in person.",
   "mainMenuJoinBoardDescription": "Join an existing game to sync points with other players.",
+  "mainMenuRunningGameTitle": "Continue game",
+  "mainMenuRunningGameRounds": "{count, plural, =0{No round played yet} =1{1 round played} other{{count} rounds played}}",
+  "@mainMenuRunningGameRounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mainMenuRunningGameStartedAt": "Started {dateTime}",
+  "@mainMenuRunningGameStartedAt": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
   "playerAmountDialogTitle": "Player Amount",
   "continueText": "Continue",
   "loadedOwnRules": "Own rules loaded.",
@@ -66,7 +83,7 @@
   "publishDialogPublish": "Publish game",
   "publishDialogNextSteps": "Enter the points after every round — your fellow players see them right away.",
   "publishDialogContinueToGame": "Continue to the game",
-  "publishDialogCodeStaysAvailable": "You can find the code again anytime via \u201cPublic\u201d.",
+  "publishDialogCodeStaysAvailable": "You can find the code again anytime via “Public”.",
   "publishDialogFailedToPublish": "Game could not be published.",
   "authScreenSignInHeadline": "Ready for your next adventure?",
   "authScreenSignInToPublish": "Sign up to publish your game.",
