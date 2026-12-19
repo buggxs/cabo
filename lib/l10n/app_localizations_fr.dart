@@ -63,6 +63,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String mainMenuRunningGameStartedAt(String dateTime) {
+    return 'Commencée $dateTime';
+  }
+
+  @override
   String get playerAmountDialogTitle => 'Nombre de joueurs';
 
   @override

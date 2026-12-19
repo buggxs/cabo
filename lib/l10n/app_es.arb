@@ -13,6 +13,7 @@
   "mainMenuJoinBoardDescription": "Únete a una partida existente para sincronizar los puntos con otros jugadores.",
   "mainMenuRunningGameTitle": "Continuar partida",
   "mainMenuRunningGameRounds": "{count, plural, =0{Aún no se ha jugado ninguna ronda} =1{1 ronda jugada} other{{count} rondas jugadas}}",
+  "mainMenuRunningGameStartedAt": "Iniciada {dateTime}",
   "playerAmountDialogTitle": "Número de jugadores",
   "continueText": "Continuar",
   "loadedOwnRules": "Reglas propias cargadas.",

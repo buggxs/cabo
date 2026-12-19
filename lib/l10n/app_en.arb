@@ -20,6 +20,14 @@
       }
     }
   },
+  "mainMenuRunningGameStartedAt": "Started {dateTime}",
+  "@mainMenuRunningGameStartedAt": {
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      }
+    }
+  },
   "playerAmountDialogTitle": "Player Amount",
   "continueText": "Continue",
   "loadedOwnRules": "Own rules loaded.",

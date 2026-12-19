@@ -22,6 +22,7 @@ class MainMenuScreenList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MainMenuCubit cubit = context.watch<MainMenuCubit>();
+    final Widget? runningGameTab = _buildRunningGameTab(cubit);
 
     return SafeArea(
       child: ScrollEdgeFade(
@@ -40,18 +41,8 @@ class MainMenuScreenList extends StatelessWidget {
                   children: <Widget>[
                     const MainMenuHeader(),
                     const SizedBox(height: 32),
-                    MainMenuActionCard(
-                      icon: Icons.add_circle,
-                      title: context.l10n.menuEntryTrackStats,
-                      description: context.l10n.mainMenuStartBoardDescription,
-                      backgroundColor: CaboTheme.primaryContainer,
-                      foregroundColor: CaboTheme.onPrimaryContainer,
-                      accentColor: CaboTheme.m3Primary,
-                      decorationAsset:
-                          'assets/images/background_button_icon.svg',
-                      onTap: () => cubit.showChoosePlayerScreen(),
-                      attachment: _buildRunningGameTab(cubit),
-                    ),
+                    _buildStartCard(context, cubit, runningGameTab != null),
+                    ?runningGameTab,
                     const SizedBox(height: 16),
                     MainMenuActionCard(
                       icon: Icons.group_add,
@@ -72,6 +63,50 @@ class MainMenuScreenList extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildStartCard(
+    BuildContext context,
+    MainMenuCubit cubit,
+    bool hasRunningGameTab,
+  ) {
+    final Widget card = MainMenuActionCard(
+      icon: Icons.add_circle,
+      title: context.l10n.menuEntryTrackStats,
+      description: context.l10n.mainMenuStartBoardDescription,
+      backgroundColor: CaboTheme.primaryContainer,
+      foregroundColor: CaboTheme.onPrimaryContainer,
+      accentColor: CaboTheme.m3Primary,
+      decorationAsset: 'assets/images/background_button_icon.svg',
+      onTap: () => cubit.showChoosePlayerScreen(),
+    );
+    if (!hasRunningGameTab) {
+      return card;
+    }
+    // The tab's side edges continue behind the rounded bottom corners of the
+    // card, so both join without a gap while the card stays in front.
+    return Stack(
+      fit: StackFit.passthrough,
+      children: <Widget>[
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: CaboTheme.cardRadius,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: RunningGameTab.borderSide,
+                  right: RunningGameTab.borderSide,
+                ),
+              ),
+            ),
+          ),
+        ),
+        card,
+      ],
     );
   }
 

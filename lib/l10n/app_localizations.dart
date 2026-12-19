@@ -188,6 +188,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No round played yet} =1{1 round played} other{{count} rounds played}}'**
   String mainMenuRunningGameRounds(int count);
 
+  /// No description provided for @mainMenuRunningGameStartedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Started {dateTime}'**
+  String mainMenuRunningGameStartedAt(String dateTime);
+
   /// No description provided for @playerAmountDialogTitle.
   ///
   /// In en, this message translates to:
