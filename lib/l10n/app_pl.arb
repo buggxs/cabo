@@ -11,6 +11,8 @@
   "mainMenuSubtitle": "Twój cyfrowy notes punktów do prawdziwej gry karcianej.",
   "mainMenuStartBoardDescription": "Utwórz tablicę wyników do gry ze znajomymi przy stole.",
   "mainMenuJoinBoardDescription": "Dołącz do istniejącej gry, aby synchronizować punkty z innymi graczami.",
+  "mainMenuRunningGameTitle": "Kontynuuj grę",
+  "mainMenuRunningGameRounds": "{count, plural, =0{Nie rozegrano jeszcze żadnej rundy} =1{Rozegrano 1 rundę} few{Rozegrano {count} rundy} many{Rozegrano {count} rund} other{Rozegrano {count} rundy}}",
   "playerAmountDialogTitle": "Liczba graczy",
   "continueText": "Dalej",
   "loadedOwnRules": "Wczytano własne zasady.",

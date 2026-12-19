@@ -18,7 +18,7 @@ import 'package:equatable/equatable.dart';
 part 'main_menu_state.dart';
 
 class MainMenuCubit extends Cubit<MainMenuState> with LoggerMixin {
-  MainMenuCubit() : super(MainMenu());
+  MainMenuCubit() : super(const MainMenu());
 
   static const int _maxRecentGroups = 5;
 
@@ -49,6 +49,32 @@ class MainMenuCubit extends Cubit<MainMenuState> with LoggerMixin {
         const JoinGameScreen(),
       ),
     );
+  }
+
+  Future<void> loadRunningGame() async {
+    final Game? runningGame = await _findRunningGame();
+    // The user may have opened the player selection while loading.
+    if (isClosed || state is! MainMenu) {
+      return;
+    }
+    emit(MainMenu(runningGame: runningGame));
+  }
+
+  void continueRunningGame() {
+    final MainMenuState currentState = state;
+    final Game? runningGame = currentState is MainMenu
+        ? currentState.runningGame
+        : null;
+    if (runningGame == null) {
+      return;
+    }
+    _pushToStatsScreen(runningGame.players, game: runningGame);
+  }
+
+  Future<Game?> _findRunningGame() async {
+    final Game? game = await app<GameService>().getLastPlayedGame();
+    final bool isRunning = game != null && !game.isGameFinished;
+    return isRunning ? game : null;
   }
 
   Future<void> checkForPossibleGame() async {
@@ -117,9 +143,14 @@ class MainMenuCubit extends Cubit<MainMenuState> with LoggerMixin {
     await repository.saveAll(groups.take(_maxRecentGroups).toList());
   }
 
-  void onWillPop() {
-    if (state is ChoosePlayers) {
-      emit(MainMenu());
+  Future<void> onWillPop() async {
+    if (state is! ChoosePlayers) {
+      return;
     }
+    final Game? runningGame = await _findRunningGame();
+    if (isClosed) {
+      return;
+    }
+    emit(MainMenu(runningGame: runningGame));
   }
 }

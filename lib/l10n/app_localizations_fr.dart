@@ -48,6 +48,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Rejoins une partie existante pour synchroniser les points avec les autres joueurs.';
 
   @override
+  String get mainMenuRunningGameTitle => 'Reprendre la partie';
+
+  @override
+  String mainMenuRunningGameRounds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count manches jouées',
+      one: '1 manche jouée',
+      zero: 'Aucune manche jouée',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get playerAmountDialogTitle => 'Nombre de joueurs';
 
   @override

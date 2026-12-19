@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cabo/common/presentation/widgets/cabo_theme.dart';
 import 'package:cabo/components/main_menu/cubit/main_menu_cubit.dart';
 import 'package:cabo/components/main_menu/widgets/choose_players.dart';
@@ -13,7 +15,11 @@ class MainMenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MainMenuCubit>(
-      create: (_) => MainMenuCubit(),
+      create: (_) {
+        final MainMenuCubit cubit = MainMenuCubit();
+        unawaited(cubit.loadRunningGame());
+        return cubit;
+      },
       child: const _MainMenuScreenContent(),
     );
   }
@@ -32,7 +38,7 @@ class _MainMenuScreenContent extends StatelessWidget {
         if (didPop) {
           return;
         }
-        cubit.onWillPop();
+        unawaited(cubit.onWillPop());
       },
       canPop: state is MainMenu,
       child: _buildBody(state),

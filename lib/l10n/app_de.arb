@@ -11,6 +11,8 @@
   "mainMenuSubtitle": "Dein digitaler Punkteblock für das echte Kartenspiel.",
   "mainMenuStartBoardDescription": "Erstelle ein Punkteboard für dein Spiel mit Freunden vor Ort.",
   "mainMenuJoinBoardDescription": "Tritt einem bestehenden Spiel bei, um Punkte mit anderen Spielern zu synchronisieren.",
+  "mainMenuRunningGameTitle": "Spiel fortsetzen",
+  "mainMenuRunningGameRounds": "{count, plural, =0{Noch keine Runde gespielt} =1{1 Runde gespielt} other{{count} Runden gespielt}}",
   "playerAmountDialogTitle": "Spieler Anzahl",
   "continueText": "Weiter",
   "loadedOwnRules": "Eigene Regeln geladen.",
