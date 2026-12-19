@@ -7,7 +7,7 @@ import 'package:cabo/components/main_menu/cubit/main_menu_cubit.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_action_card.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_header.dart';
 import 'package:cabo/components/main_menu/widgets/main_menu_utility_tile.dart';
-import 'package:cabo/components/main_menu/widgets/running_game_card.dart';
+import 'package:cabo/components/main_menu/widgets/running_game_tab.dart';
 import 'package:cabo/components/rule_set/rule_set_screen.dart';
 import 'package:cabo/components/settings/settings_screen.dart';
 import 'package:cabo/domain/game/game.dart';
@@ -50,8 +50,8 @@ class MainMenuScreenList extends StatelessWidget {
                       decorationAsset:
                           'assets/images/background_button_icon.svg',
                       onTap: () => cubit.showChoosePlayerScreen(),
+                      attachment: _buildRunningGameTab(cubit),
                     ),
-                    ..._buildRunningGameCard(cubit),
                     const SizedBox(height: 16),
                     MainMenuActionCard(
                       icon: Icons.group_add,
@@ -75,19 +75,16 @@ class MainMenuScreenList extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildRunningGameCard(MainMenuCubit cubit) {
+  Widget? _buildRunningGameTab(MainMenuCubit cubit) {
     final MainMenuState state = cubit.state;
     final Game? runningGame = state is MainMenu ? state.runningGame : null;
     if (runningGame == null) {
-      return <Widget>[];
+      return null;
     }
-    return <Widget>[
-      const SizedBox(height: 12),
-      RunningGameCard(
-        game: runningGame,
-        onTap: () => cubit.continueRunningGame(),
-      ),
-    ];
+    return RunningGameTab(
+      game: runningGame,
+      onTap: () => cubit.continueRunningGame(),
+    );
   }
 
   List<Widget> _buildUtilityTiles(BuildContext context, MainMenuCubit cubit) {
